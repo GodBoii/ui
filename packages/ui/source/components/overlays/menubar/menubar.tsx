@@ -73,7 +73,7 @@ function MenubarPopup({
 }
 
 const MenubarRoot = forwardRef<HTMLDivElement, MenubarProps>(function MenubarRoot(
-  { children, className, onPointerOver, onPointerLeave, onFocus, ...props },
+  { children, className, fill = false, onPointerOver, onPointerLeave, onFocus, ...props },
   ref,
 ) {
   // One popup for the whole bar, so it travels from menu to menu instead of closing and opening.
@@ -86,6 +86,7 @@ const MenubarRoot = forwardRef<HTMLDivElement, MenubarProps>(function MenubarRoo
         {...props}
         ref={ref}
         className={classNames('m4x-menubar', className)}
+        data-fill={fill || undefined}
         onPointerOver={(event) => {
           onPointerOver?.(event)
           setPinned(isPinned(event.currentTarget))

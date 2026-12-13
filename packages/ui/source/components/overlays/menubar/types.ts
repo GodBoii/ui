@@ -13,6 +13,11 @@ export type MenubarProps = Omit<ComponentPropsWithoutRef<'div'>, 'className'> & 
    * @default false
    */
   disabled?: boolean | undefined
+  /**
+   * Whether the bar spans the width of its container. The menus keep their size, and the extra room is left after them.
+   * @default false
+   */
+  fill?: boolean | undefined
 }
 
 /** One menu of the bar: its name, and what it holds. */
