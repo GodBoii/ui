@@ -50,6 +50,11 @@ export const SelectValue = forwardRef<HTMLSpanElement, SelectValueProps>(functio
 
       // The swap adds its own layer here, which leaves the value as it was.
       if (value && text !== shown) {
+        // The width AutoSize set fits the old label and clips a longer one, so the container measures again.
+        if (container.current) {
+          container.current.style.width = ''
+        }
+
         end?.()
         end = swapValue(value, shown, text)
         shown = text
