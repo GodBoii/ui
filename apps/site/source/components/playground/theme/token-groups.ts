@@ -16,6 +16,7 @@ const rules: readonly [TabId, string, RegExp][] = [
   ['colors', 'Status', /color-(?:on-)?(?:danger|success|warning|info)/],
   ['colors', 'Charts', /color-chart/],
   ['colors', 'More colors', /--m4x-color-/],
+  ['colors', 'Palette', /--m4x-(?:gray-\d+|black|white)$/],
   ['typography', 'Families', /--m4x-font-family/],
   ['typography', 'Sizes', /--m4x-font-size/],
   ['typography', 'Weights', /--m4x-font-weight/],
@@ -23,12 +24,15 @@ const rules: readonly [TabId, string, RegExp][] = [
   ['layout', 'Corners', /--m4x-radius/],
   ['layout', 'Spacing', /--m4x-spacing/],
   ['layout', 'Control sizes', /--m4x-(?:control-size|icon-size|item-height)/],
+  ['layout', 'Icon stroke', /--m4x-icon-stroke/],
+  ['layout', 'Containers', /--m4x-container-/],
+  ['layout', 'Layers', /--m4x-layer-/],
   ['layout', 'Borders and focus', /--m4x-(?:border|focus)/],
   ['effects', 'Shadows', /--m4x-shadow/],
   ['effects', 'Blur', /--m4x-blur/],
   ['effects', 'Durations', /--m4x-duration/],
   ['effects', 'Easing', /--m4x-easing/],
-  ['effects', 'The rest', /./],
+  ['layout', 'Other', /./],
 ]
 
 /** The variables of one tab, by group, narrowed to the names that hold the query. */

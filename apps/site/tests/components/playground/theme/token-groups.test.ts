@@ -23,6 +23,12 @@ it('puts every variable in exactly one tab', () => {
   expect([...placed].sort()).toEqual([...names].sort())
 })
 
+it('keeps the icon stroke in the layout tab', () => {
+  expect(groupTokens(['--m4x-icon-stroke'], 'layout')).toEqual([
+    { id: 'layout:Icon stroke', title: 'Icon stroke', names: ['--m4x-icon-stroke'] },
+  ])
+})
+
 it('narrows a tab to the query', () => {
   expect(groupTokens(names, 'colors', 'PRIM').flatMap((group) => group.names)).toEqual([
     '--m4x-color-primary',
