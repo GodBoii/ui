@@ -1,0 +1,64 @@
+import {
+  File,
+  FileCode,
+  FileJson,
+  FileText,
+  Palette,
+  TabStrip,
+  type TabStripGroup,
+} from '@dotm4x/ui'
+import { type ReactElement, useState } from 'react'
+
+const icons: { [name: string]: ReactElement } = {
+  'index.tsx': <FileCode />,
+  'styles.css': <Palette />,
+  'readme.md': <FileText />,
+  'package.json': <FileJson />,
+}
+
+export default function Editor() {
+  const [order, setOrder] = useState(['package.json', 'index.tsx', 'styles.css', 'readme.md'])
+  const [value, setValue] = useState<string | null>('index.tsx')
+  const [pinned, setPinned] = useState<string[]>(['package.json'])
+  const [groups, setGroups] = useState<TabStripGroup[]>([])
+  const [count, setCount] = useState(1)
+
+  function close(values: string[]) {
+    const next = order.filter((current) => !values.includes(current))
+    setOrder(next)
+    setPinned(pinned.filter((current) => !values.includes(current)))
+    setGroups(
+      groups
+        .map((group) => ({ ...group, tabs: group.tabs.filter((tab) => !values.includes(tab)) }))
+        .filter((group) => group.tabs.length > 0),
+    )
+    if (value !== null && values.includes(value)) {
+      setValue(next[0] ?? null)
+    }
+  }
+
+  return (
+    <TabStrip
+      aria-label="Files"
+      groups={groups}
+      order={order}
+      pinned={pinned}
+      value={value}
+      onAdd={() => {
+        const name = `untitled-${String(count)}.txt`
+        setCount(count + 1)
+        setOrder([...order, name])
+        setValue(name)
+      }}
+      onClose={close}
+      onGroupsChange={setGroups}
+      onOrderChange={setOrder}
+      onPinnedChange={setPinned}
+      onValueChange={setValue}
+    >
+      {order.map((name) => (
+        <TabStrip.Tab key={name} icon={icons[name] ?? <File />} label={name} value={name} />
+      ))}
+    </TabStrip>
+  )
+}
