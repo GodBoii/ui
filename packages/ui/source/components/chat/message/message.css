@@ -1,0 +1,155 @@
+@layer m4x {
+  .m4x-message {
+    --_message-surface: var(--m4x-color-surface-raised);
+    --_message-text: var(--m4x-color-text);
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--m4x-spacing-3);
+    min-inline-size: 0;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-message[data-from='self'] {
+    --_message-surface: var(--m4x-color-primary);
+    --_message-text: var(--m4x-color-on-primary);
+
+    flex-direction: row-reverse;
+  }
+
+  .m4x-message[data-from='system'] {
+    justify-content: center;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    text-align: center;
+  }
+
+  .m4x-message__avatar {
+    flex: none;
+  }
+
+  .m4x-message__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--m4x-spacing-1);
+    min-inline-size: 0;
+    max-inline-size: min(100%, 42rem);
+  }
+
+  .m4x-message[data-from='self'] .m4x-message__body {
+    align-items: flex-end;
+  }
+
+  .m4x-message[data-from='system'] .m4x-message__body {
+    align-items: center;
+  }
+
+  .m4x-message__header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--m4x-spacing-2);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-medium);
+  }
+
+  .m4x-message__time {
+    color: var(--m4x-color-text-subtle);
+    font-weight: var(--m4x-font-weight-regular);
+  }
+
+  .m4x-message__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-2);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    color: var(--_message-text);
+    font-size: var(--m4x-font-size-md);
+    line-height: var(--m4x-line-height-normal);
+    overflow-wrap: anywhere;
+  }
+
+  .m4x-message[data-variant='bubble']:not([data-from='system']) .m4x-message__content {
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-2xl);
+    background-color: var(--_message-surface);
+  }
+
+  .m4x-message[data-variant='bubble'][data-from='self'] .m4x-message__content {
+    border-color: transparent;
+  }
+
+  .m4x-message[data-variant='plain'] .m4x-message__content {
+    --_message-text: var(--m4x-color-text);
+  }
+
+  .m4x-message__parts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-2);
+    min-inline-size: 0;
+  }
+
+  .m4x-message__text {
+    margin: 0;
+    white-space: pre-wrap;
+  }
+
+  .m4x-message__image {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--m4x-radius-lg);
+  }
+
+  .m4x-message__file {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    max-inline-size: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a.m4x-message__file:hover .m4x-message__file-name {
+    text-decoration: underline;
+  }
+
+  .m4x-message__file-name {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .m4x-message__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    opacity: 0;
+    transition: opacity var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-message:hover .m4x-message__actions,
+  .m4x-message:focus-within .m4x-message__actions {
+    opacity: 1;
+  }
+
+  /* Without a pointer to hover with, the actions are always there. */
+  @media (hover: none) {
+    .m4x-message__actions {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-message__actions {
+      transition: none;
+    }
+  }
+}

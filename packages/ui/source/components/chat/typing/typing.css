@@ -1,0 +1,66 @@
+@layer m4x {
+  .m4x-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    color: var(--m4x-color-text-muted);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  /* Whole pixels, so the dots stay round on screens that cannot draw half of one. */
+  .m4x-typing__dots {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    block-size: calc(var(--m4x-spacing-1) * 4);
+  }
+
+  .m4x-typing__dot {
+    flex: none;
+    inline-size: calc(var(--m4x-spacing-1) * 1.5);
+    block-size: calc(var(--m4x-spacing-1) * 1.5);
+    border-radius: var(--m4x-radius-full);
+    background-color: currentColor;
+    animation: m4x-typing-rise var(--m4x-duration-loop-quick) var(--m4x-easing-standard) infinite;
+  }
+
+  .m4x-typing__dot:nth-child(2) {
+    animation-delay: calc(var(--m4x-duration-loop-quick) * 0.15);
+  }
+
+  .m4x-typing__dot:nth-child(3) {
+    animation-delay: calc(var(--m4x-duration-loop-quick) * 0.3);
+  }
+
+  @keyframes m4x-typing-rise {
+    0%,
+    60%,
+    100% {
+      opacity: 0.4;
+      transform: translateY(0);
+    }
+
+    30% {
+      opacity: 1;
+      transform: translateY(calc(var(--m4x-spacing-1) * -1));
+    }
+  }
+
+  /* Still, the dots keep telling the status: they fade in turn instead of rising. */
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-typing__dot {
+      animation: none;
+      opacity: 0.4;
+    }
+
+    .m4x-typing__dot:nth-child(2) {
+      opacity: 0.7;
+    }
+
+    .m4x-typing__dot:nth-child(3) {
+      opacity: 1;
+    }
+  }
+}

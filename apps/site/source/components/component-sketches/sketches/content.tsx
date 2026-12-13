@@ -295,6 +295,20 @@ export const content: Sketches = {
       <span className="sketch__lens sketch-wander" />
     </span>
   ),
+  markdown: () => (
+    <Col gap={6} w="78%">
+      <B w="45%" h={8} ink />
+      <Lines of={['100%', '82%']} />
+      <Row gap={6} style={{ alignItems: 'center' }}>
+        <C s={5} ink />
+        <B w="55%" />
+      </Row>
+      <Row gap={6} style={{ alignItems: 'center' }}>
+        <C s={5} ink />
+        <B w="40%" />
+      </Row>
+    </Col>
+  ),
   'media-player': () => <Player video />,
   'model-viewer': () => (
     <svg className="sketch__cube sketch-turn-cube" viewBox="0 0 48 48">

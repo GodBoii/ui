@@ -1,0 +1,66 @@
+@layer m4x {
+  .m4x-composer {
+    margin: 0;
+  }
+
+  .m4x-composer__box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--m4x-spacing-1);
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    border-radius: var(--m4x-radius-2xl);
+  }
+
+  .m4x-composer__box[data-disabled] {
+    background: var(--m4x-color-disabled);
+    color: var(--m4x-color-on-disabled);
+  }
+
+  .m4x-composer__input {
+    box-sizing: border-box;
+    max-block-size: 12rem;
+    padding-inline: 0;
+    field-sizing: content;
+    overflow-y: auto;
+    resize: none;
+  }
+
+  .m4x-composer__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+  }
+
+  .m4x-composer__submit {
+    margin-inline-start: auto;
+  }
+
+  .m4x-composer__attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--m4x-spacing-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .m4x-composer__attachment {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    max-inline-size: 100%;
+    padding-inline: var(--m4x-spacing-2) var(--m4x-spacing-1);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-lg);
+    background-color: var(--m4x-color-surface-sunken);
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  .m4x-composer__attachment-name {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,138 @@
+---
+title: Message
+description: One message of a conversation, made of parts that you can extend.
+tags: [chat, message, bubble, assistant, parts, renderers]
+---
+
+## Usage
+
+```tsx
+import { Avatar, Message } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Message from="other">
+      <Message.Avatar>
+        <Avatar>
+          <Avatar.Fallback>AL</Avatar.Fallback>
+        </Avatar>
+      </Message.Avatar>
+      <Message.Body>
+        <Message.Header>
+          Ada Lovelace <Message.Time value="2026-03-02T09:41:00Z" />
+        </Message.Header>
+        <Message.Content>The engine is ready.</Message.Content>
+      </Message.Body>
+    </Message>
+  )
+}
+```
+
+A message lays out who said it, what was said, and what can be done with it. `from` sets the side and the colors: `self` is the person looking at the conversation, `other` is anyone else, and `system` is the conversation itself, for notices such as someone leaving.
+
+Use `variant="plain"` to leave the content on the page instead of on a surface, which is how assistants usually answer.
+
+## Parts of a message
+
+What a message holds is described by data, not by markup. `Message.Parts` takes a list of parts, each with a `type`, and shows each one with the renderer of its type. `text`, `image`, and `file` are built in. Anything else, such as a tool call, a poll, or a card, is a type that you register.
+
+Register a renderer for one list with `renderers`, or once for every list below a point with `Message.Renderers`. The closest registration wins, then the built-in one. A part with no renderer is left out, or shown by `fallback`.
+
+Nothing here depends on where the messages come from. Map what your service returns to parts, and the same components show it.
+
+## Anatomy
+
+```tsx
+<Message>
+  <Message.Avatar />
+  <Message.Body>
+    <Message.Header>
+      <Message.Time />
+    </Message.Header>
+    <Message.Content>
+      <Message.Parts />
+    </Message.Content>
+    <Message.Actions />
+  </Message.Body>
+</Message>
+```
+
+## Examples
+
+### Default
+
+An avatar, a header with the time, and the content.
+
+<Demo name="default" />
+
+### Sides
+
+`self` sits at the end in the primary color, `other` at the start, and `system` is centered and quiet.
+
+<Demo name="sides" />
+
+### Plain
+
+The content stays on the page, without a surface.
+
+<Demo name="plain" />
+
+### Actions
+
+The actions appear when the message is hovered or holds the focus, and are always visible without a pointer.
+
+<Demo name="actions" />
+
+### Parts
+
+Text, image, and file parts are shown without any setup.
+
+<Demo name="parts" />
+
+### Your own parts
+
+A `poll` type that the library does not know, shown with a renderer passed in `renderers`.
+
+<Demo name="extending" />
+
+## Parts
+
+### Message
+
+It accepts the attributes of a `div`.
+
+<ApiProps of="Message" />
+
+### Message.Avatar, Message.Body, Message.Header, Message.Content, Message.Actions
+
+Each accepts the attributes of a `div`.
+
+### Message.Time
+
+It accepts the attributes of a `time`. The text follows the language of the page, and `title` shows the full date.
+
+<ApiProps of="Message.Time" />
+
+### Message.Parts
+
+It accepts the attributes of a `div`. It is generic: pass the type of your parts and the renderers are checked against it.
+
+<ApiProps of="Message.Parts" />
+
+### Message.Renderers
+
+<ApiProps of="Message.Renderers" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+<Callout title="Describe images">
+  An `image` part needs its `alt`. Leave it empty only when the picture decorates.
+</Callout>
+
+- Actions stay reachable by keyboard: they appear when anything inside the message has the focus.
+- `Message.Time` is a `time` element with its machine-readable `datetime`.
+- Give each action button an accessible name, since they usually show only an icon.

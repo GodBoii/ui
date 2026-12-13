@@ -1,0 +1,80 @@
+---
+title: Conversation
+description: A list of messages that follows the latest one, until someone scrolls up to read.
+tags: [chat, messages, scroll, log, stick to bottom]
+---
+
+## Usage
+
+```tsx
+import { Conversation, Message } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <div style={{ height: 320 }}>
+      <Conversation>
+        <Message from="other">
+          <Message.Body>
+            <Message.Content>Did the deploy finish?</Message.Content>
+          </Message.Body>
+        </Message>
+        <Conversation.ScrollButton />
+      </Conversation>
+    </div>
+  )
+}
+```
+
+A conversation scrolls inside the height it is given, and opens at the latest message. While messages arrive or grow, as an answer does while it streams, it stays at the end. When someone scrolls up to read, it lets go, and `Conversation.ScrollButton` offers the way back.
+
+Give the conversation a height, such as a flex item that fills what is left. It takes the whole height of its parent.
+
+## Anatomy
+
+```tsx
+<Conversation>
+  <Conversation.ScrollButton />
+</Conversation>
+```
+
+## Examples
+
+### Default
+
+It opens at the end. Scroll up to see the button.
+
+<Demo name="default" />
+
+### A chat
+
+The three components of the category together. Send a message and the answer arrives while the list follows it.
+
+<Demo name="chat" />
+
+## Parts
+
+### Conversation
+
+It accepts the props of [Scroll area](/documentation/components/scroll-area), except `orientation`, and its ref reaches the element that scrolls. Scrolling that element to its end by hand, with `scrollTo`, makes the conversation follow again.
+
+<ApiProps of="Conversation" />
+
+### Conversation.ScrollButton
+
+It accepts the attributes of a `button`. It is hidden, and out of the focus order, while the conversation is at its end.
+
+<ApiProps of="Conversation.ScrollButton" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+<Callout title="Name the conversation">
+  The list is a log named `Conversation`. When a page has more than one, give each its own `label`.
+</Callout>
+
+- New messages are announced politely, without taking the focus from the field.
+- The button has an accessible name, in the language of the page, and leaves the tab order while it is hidden.
+- The animation to the end is skipped for people who ask for reduced motion.

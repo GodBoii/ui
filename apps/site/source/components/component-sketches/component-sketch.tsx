@@ -2,6 +2,7 @@ import { type ReactElement, useRef } from 'react'
 
 import { actions } from './sketches/actions.tsx'
 import { backgrounds } from './sketches/backgrounds.tsx'
+import { chat } from './sketches/chat.tsx'
 import { content } from './sketches/content.tsx'
 import { effects } from './sketches/effects.tsx'
 import { feedback } from './sketches/feedback.tsx'
@@ -19,6 +20,7 @@ import './component-sketches.css'
 export const sketches: Sketches = {
   ...actions,
   ...backgrounds,
+  ...chat,
   ...content,
   ...effects,
   ...feedback,
@@ -53,6 +55,7 @@ export const still: ReadonlySet<string> = new Set([
   'inline',
   'item',
   'label',
+  'markdown',
   'meter',
   'pager',
   'paragraph',

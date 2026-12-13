@@ -1,5 +1,6 @@
 export * from './actions/index.js'
 export * from './backgrounds/index.js'
+export * from './chat/index.js'
 export * from './content/index.js'
 export * from './effects/index.js'
 export * from './feedback/index.js'

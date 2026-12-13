@@ -1,0 +1,50 @@
+@layer m4x {
+  .m4x-conversation {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
+  .m4x-conversation__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-4);
+    box-sizing: border-box;
+    padding: var(--m4x-spacing-4);
+  }
+
+  /* It sits at the end of the content without height, so it floats over the last messages. */
+  .m4x-conversation__scroll {
+    position: sticky;
+    inset-block-end: var(--m4x-spacing-4);
+    z-index: var(--m4x-layer-sticky);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    block-size: 0;
+    margin-block-start: calc(var(--m4x-spacing-4) * -1);
+    transition:
+      opacity var(--m4x-duration-enter) var(--m4x-easing-standard),
+      translate var(--m4x-duration-enter) var(--m4x-easing-standard),
+      visibility var(--m4x-duration-enter) var(--m4x-easing-standard);
+  }
+
+  .m4x-conversation__scroll[data-hidden] {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 var(--m4x-spacing-2);
+    transition-duration: var(--m4x-duration-exit);
+  }
+
+  .m4x-conversation__scroll-button {
+    position: absolute;
+    inset-block-end: 0;
+    box-shadow: var(--m4x-shadow-md);
+    background-color: var(--m4x-color-surface-raised);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-conversation__scroll {
+      transition: none;
+    }
+  }
+}
