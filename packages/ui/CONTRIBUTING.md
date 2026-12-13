@@ -268,7 +268,8 @@ the component that first needed them.
   `metadata.generated.ts` by hand.
 - Draw on the 24-unit grid. The SVG carries the stroke, caps, and joins for designers, and the
   `Icon` primitive applies the same icon tokens at runtime; a component never sets its own stroke,
-  cap, or size.
+  cap, or size. A theme changes the weight of the stroke with `--m4x-icon-stroke` (default `2`)
+  and keeps the shapes as they are.
 - Size icons with the named scale (`--m4x-icon-size-inline`, `-control`, `-standalone`) instead
   of raw pixels. Icons inside controls take `control` by themselves; set `--m4x-icon-size` on a
   control for another step, and give an icon a `size` only when it must not follow the scale.
@@ -499,9 +500,8 @@ change.
 Releases use [Changesets](https://github.com/changesets/changesets). Everything starts on `develop`
 and reaches `main` through a pull request.
 
-1. A change that people who use the package will notice needs a changeset. Run `pnpm changeset`,
-   choose `patch` for a fix or `minor` for something new, write one line for whoever uses the
-   library, and commit the file with the change.
+1. A change that people who use the package will notice needs a changeset, written as described in
+   [Writing changesets](#writing-changesets). Run `pnpm changeset`, and commit the file with the change.
 2. To release, run `pnpm release:version` on `develop`. It sets the next `version`, writes
    [CHANGELOG.md](./CHANGELOG.md), marks the changesets as released, and refreshes the contributors of the
    credits page from GitHub. Commit and push the result.
@@ -521,3 +521,49 @@ changeset: it is deployed, and nothing is published.
 The repository is in prerelease mode (`.changeset/pre.json`): versions are `x.y.z-alpha.n`. Leave
 it with `pnpm changeset pre exit`. Until there is a stable version, each alpha goes out under the
 `latest` dist-tag. After that, prereleases go out under their own tag, such as `alpha`.
+
+## Writing changesets
+
+A changeset is the release note of one change. The changelog is built from these notes, so each one
+is written for the person who uses the library, not for the maintainers.
+
+### Choosing the bump
+
+Ask what the change does for someone who uses the package today:
+
+- **`patch`**: a fix. Something worked as the documentation says it should, and now it does. No new
+  export, prop, token, or option is added.
+- **`minor`**: anything new or changed, while the version is `0.x`. That includes a new component,
+  prop, token, export, or behavior, and any breaking change. A breaking change starts with
+  `**Breaking:**` and says what to use instead.
+- **`major`**: only after `1.0.0`, for a breaking change.
+
+Never mark a new thing as `patch`, and never mark a fix as `minor`. A change that does both is two
+changesets.
+
+### Writing the summary
+
+- One to three sentences, in the present tense, saying what the person can now do or what now
+  behaves differently. Start with the component, token, or export in backticks when there is one.
+- Describe the outcome, not the code: no file names, no internal functions, no "refactored" or
+  "now uses".
+- A fix says what was wrong and what it does now, in one sentence, such as "`Select` no longer
+  overlaps its options when they have a description."
+- A breaking change gives the migration in its second sentence: what was removed and what replaces
+  it.
+- Put a long example in a code block only when a sentence cannot say it.
+- One change, one changeset. A changeset that lists several unrelated things is split.
+
+### What needs no changeset
+
+Work that does not reach people who use `@dotm4x/ui` needs none: tests, the site, the MCP server,
+the themes package, documentation of the site, and internal refactors that change no behavior.
+
+### Structure
+
+The changelog sections follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) in spirit:
+`Minor Changes` holds what is added or changed, `Patch Changes` holds what is fixed. Removed and
+security items are written as breaking or as a fix, in the section their bump gives them.
+
+Sources: [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and
+[Changesets: adding a changeset](https://github.com/changesets/changesets/blob/main/docs/adding-a-changeset.md).
