@@ -1,5 +1,16 @@
 # @dotm4x/ui
 
+## 0.1.0-alpha.11
+
+### Minor Changes
+
+- 4d91010: `Menubar` takes a `fill` prop that makes the bar span the width of its container. The menus keep their size, and the extra room is left after them.
+
+### Patch Changes
+
+- d625f8e: `Select` shows the whole label when a longer option replaces a shorter one, instead of cutting it off.
+- 549b15c: `Sidebar` in the mobile sheet drops its desktop frame, so its footer is no longer cut off at the bottom of the screen.
+
 ## 0.1.0-alpha.10
 
 ### Minor Changes
