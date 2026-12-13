@@ -6,6 +6,8 @@
   --m4x-icon-size-inline: 1.125rem;
   --m4x-icon-size-control: 1.125rem;
   --m4x-icon-size-standalone: 1.5rem;
+  /* The weight of every icon's stroke, in the units of its 24-unit grid. */
+  --m4x-icon-stroke: 2;
 
   --m4x-item-height: 2.25rem;
 
