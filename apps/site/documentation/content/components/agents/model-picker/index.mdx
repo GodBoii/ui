@@ -1,0 +1,56 @@
+---
+title: Model picker
+description: A button that opens the list of models to choose from, grouped by provider.
+tags: [agent, model, select, picker, llm, provider]
+---
+
+## Usage
+
+```tsx
+import { ModelPicker } from '@dotm4x/ui'
+
+const models = [
+  { label: 'Haiku', provider: 'Anthropic', value: 'haiku' },
+  { label: 'Sonnet', provider: 'Anthropic', value: 'sonnet' },
+]
+
+export function Example() {
+  return <ModelPicker defaultValue="sonnet" models={models} />
+}
+```
+
+A model picker is a [Select](/documentation/components/select) made for choosing the model that answers. Pass the `models` in order: each has a `value`, a `label`, and, if you want, a `description` that says what it is good at and a `provider`. Models of the same provider are grouped under its name. The button shows the name of the chosen model, or a hint while nothing is chosen.
+
+It takes the state props of a select: `value` and `onValueChange` to hold the choice, or `defaultValue` to start with one. It is small enough to sit in the toolbar of a [Composer](/documentation/components/composer).
+
+## Examples
+
+### Default
+
+Nothing is chosen, so the button shows a hint.
+
+<Demo name="default" />
+
+### Controlled
+
+Hold the chosen model in your own state.
+
+<Demo name="controlled" />
+
+## Parts
+
+### ModelPicker
+
+Its ref reaches the button.
+
+<ApiProps of="ModelPicker" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+- The button is named `Model`, in the language of the page, and says which model is chosen.
+- The list follows the keyboard behavior of a select: arrows, typing to jump, Enter, and Escape.
+- The line under each model is read with it.

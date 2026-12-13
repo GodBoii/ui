@@ -1,0 +1,63 @@
+---
+title: Steps
+description: The steps of a task in order, each with its own status.
+tags: [agent, steps, progress, task list, timeline, checklist]
+---
+
+## Usage
+
+```tsx
+import { Steps } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Steps aria-label="Task">
+      <Steps.Step status="complete" title="Read the component" />
+      <Steps.Step status="running" title="Write the test" />
+      <Steps.Step title="Run the suite" />
+    </Steps>
+  )
+}
+```
+
+Steps show the parts of a task and where each is, joined by a line from one to the next. A step with detail, passed as its children, can be opened. A step with none is plain text. Use [Plan](/documentation/components/plan) to put the steps in a titled card with a count.
+
+The status of a step is yours to set: the component draws what you tell it. A step that has not started is `pending`, which is also the default.
+
+## Anatomy
+
+```tsx
+<Steps>
+  <Steps.Step />
+</Steps>
+```
+
+## Examples
+
+### Default
+
+A task that is half done.
+
+<Demo name="default" />
+
+## Parts
+
+### Steps
+
+It accepts the attributes of an `ol`, and puts each step in its own list item.
+
+### Steps.Step
+
+It accepts the props of a [Trace](/documentation/components/trace), except `expandable`: it can be opened when it has children.
+
+<ApiProps of="Steps.Step" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+- The steps are an ordered list, so a screen reader counts them.
+- The status of each step is named, in the language of the page, before its title.
+- A step with no detail is not a button.

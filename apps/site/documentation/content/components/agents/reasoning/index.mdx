@@ -1,0 +1,53 @@
+---
+title: Reasoning
+description: The thinking of an assistant, open while it thinks and closed when it is done.
+tags: [agent, thinking, chain of thought, assistant, streaming]
+---
+
+## Usage
+
+```tsx
+import { Reasoning } from '@dotm4x/ui'
+
+export function Example() {
+  return <Reasoning duration={4}>I should check the component first.</Reasoning>
+}
+```
+
+Reasoning shows what an assistant thought before it answered, for the people who want to read it and out of the way for those who do not. While the assistant thinks, the section is open and has a spinner, and the title reads `Thinking…`. When it ends, the section closes by itself and the title reads `Thought for 4 seconds`.
+
+Set `streaming` while the thinking arrives, and `duration` once you know how long it took. The time is written in the language of the page. Someone who opens the section keeps it open until the next thinking starts. Put a [Markdown](/documentation/components/markdown) inside to show formatted thoughts.
+
+## Examples
+
+### Default
+
+Closed after the thinking ends. Press the title to read it.
+
+<Demo name="default" />
+
+### Streaming
+
+While the assistant thinks, the section is open.
+
+<Demo name="streaming" />
+
+### Its life
+
+Start the thinking, and end it: the section closes by itself and counts the seconds.
+
+<Demo name="lifecycle" />
+
+## Parts
+
+### Reasoning
+
+It accepts the props of a [Trace](/documentation/components/trace), except `status` and `expandable`, which it sets itself.
+
+<ApiProps of="Reasoning" />
+
+## Accessibility
+
+- The title states whether the assistant is thinking or has thought, and for how long.
+- The section is a disclosure: the button says if it is open, and the thoughts are read only when it is.
+- The spinner is named `Running`, and stops for people who ask for reduced motion.

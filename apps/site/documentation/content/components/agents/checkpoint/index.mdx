@@ -1,0 +1,51 @@
+---
+title: Checkpoint
+description: A mark in a conversation that people can go back to.
+tags: [agent, checkpoint, restore, undo, history, bookmark]
+---
+
+## Usage
+
+```tsx
+import { Checkpoint } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Checkpoint meta="10:42" onRestore={() => {}}>
+      Before the migration
+    </Checkpoint>
+  )
+}
+```
+
+An assistant that changes things should leave a way back. A checkpoint marks the state of the work at one moment, and crosses the conversation like a bookmark in a page. When it has an `onRestore`, it offers a button to go back to that moment. What restoring means is yours to define: it only reports that someone asked.
+
+Without children it reads `Checkpoint`. Name it for what it saves, such as `Before the migration`, when you can.
+
+## Examples
+
+### Default
+
+A checkpoint that can be restored.
+
+<Demo name="default" />
+
+### Plain
+
+Without a function to restore, it is only a mark.
+
+<Demo name="plain" />
+
+## Parts
+
+### Checkpoint
+
+It accepts the attributes of a `div`.
+
+<ApiProps of="Checkpoint" />
+
+## Accessibility
+
+- It is a group, so the mark and its button are read together.
+- The button is a real button with a visible name in the language of the page.
+- The lines on its sides are decoration and are not announced.

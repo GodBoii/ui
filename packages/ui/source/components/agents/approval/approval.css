@@ -1,0 +1,86 @@
+@layer m4x {
+  .m4x-approval {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-3);
+    box-sizing: border-box;
+    padding: var(--m4x-spacing-4);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-xl);
+    background-color: var(--m4x-color-surface-raised);
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  .m4x-approval[data-state='pending'] {
+    border-color: var(--m4x-color-warning-border);
+  }
+
+  .m4x-approval__header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--m4x-spacing-3);
+  }
+
+  .m4x-approval__icon {
+    --m4x-icon-size: var(--m4x-icon-size-standalone);
+
+    flex: none;
+    color: var(--m4x-color-warning);
+  }
+
+  .m4x-approval[data-state='approved'] .m4x-approval__icon {
+    color: var(--m4x-color-success);
+  }
+
+  .m4x-approval[data-state='denied'] .m4x-approval__icon {
+    color: var(--m4x-color-danger);
+  }
+
+  .m4x-approval__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    min-inline-size: 0;
+  }
+
+  .m4x-approval__title {
+    font-size: var(--m4x-font-size-md);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-approval__description {
+    color: var(--m4x-color-text-muted);
+    line-height: var(--m4x-line-height-relaxed);
+  }
+
+  .m4x-approval__detail {
+    min-inline-size: 0;
+  }
+
+  .m4x-approval__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--m4x-spacing-2);
+  }
+
+  .m4x-approval__result {
+    --m4x-icon-size: var(--m4x-icon-size-inline);
+
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: var(--m4x-spacing-2);
+    font-weight: var(--m4x-font-weight-medium);
+  }
+
+  .m4x-approval[data-state='approved'] .m4x-approval__result {
+    color: var(--m4x-color-success);
+  }
+
+  .m4x-approval[data-state='denied'] .m4x-approval__result {
+    color: var(--m4x-color-danger);
+  }
+}

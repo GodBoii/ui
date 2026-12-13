@@ -1,0 +1,72 @@
+---
+title: Tool call
+description: A call that an assistant made to a tool, with what it sent and what came back.
+tags: [agent, tool, function call, mcp, json, assistant]
+---
+
+## Usage
+
+```tsx
+import { ToolCall } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <ToolCall
+      duration={1.4}
+      input={{ query: 'dotm4x ui' }}
+      name="search_web"
+      output={{ results: 3 }}
+      status="complete"
+    />
+  )
+}
+```
+
+A tool call shows one use of a tool in a row: its name, where it is, and how long it took. Open it to read what the tool was called with, under `Input`, and what it returned, under `Output`. A text is shown as it is, and anything else is shown as formatted, highlighted JSON, with a button to copy it.
+
+When the call fails, pass `error`. It replaces the output, the status turns to `error`, and the call opens by itself, so a failure is never hidden in a closed row. Pass `children` for what comes after, such as a preview of what the tool made.
+
+Give the call the `status` that your service reports: `pending` before it starts, `running` while it goes on, and `complete` or `error` after.
+
+## Examples
+
+### Default
+
+A call that went well. Open it to see both sides.
+
+<Demo name="default" />
+
+### Running
+
+While the tool runs there is only the input.
+
+<Demo name="running" />
+
+### Failed
+
+A failed call opens by itself and says why.
+
+<Demo name="failed" />
+
+## Parts
+
+### ToolCall
+
+It accepts the props of a [Trace](/documentation/components/trace), except `status` and `expandable`.
+
+<ApiProps of="ToolCall" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+<Callout title="A failure is announced">
+  The error is an alert, and the section opens when a call fails, so it is read without anyone
+  having to look for it.
+</Callout>
+
+- The name of the tool is a `code` element, read as it is written.
+- The status is named in the language of the page.
+- The blocks of JSON can be scrolled by keyboard and wrap their lines.

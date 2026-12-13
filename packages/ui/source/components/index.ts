@@ -1,4 +1,5 @@
 export * from './actions/index.js'
+export * from './agents/index.js'
 export * from './backgrounds/index.js'
 export * from './chat/index.js'
 export * from './content/index.js'

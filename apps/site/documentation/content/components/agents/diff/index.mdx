@@ -1,0 +1,55 @@
+---
+title: Diff
+description: A change to a text, line by line, with the lines around it.
+tags: [agent, diff, patch, code review, changes, git]
+---
+
+## Usage
+
+```tsx
+import { Diff } from '@dotm4x/ui'
+
+export function Example() {
+  return <Diff after={'a\nx'} before={'a\nb'} filename="notes.txt" />
+}
+```
+
+A diff shows what changed in a file, so people can review what an assistant did before they accept it. Give it a unified diff in `patch`, such as the output of `git diff`, or the two texts in `before` and `after`, and it finds the changes line by line.
+
+Added lines have a `+` and removed lines a `−`, as well as their color, and the header counts both. When it compares two texts, it shows only `context` unchanged lines around each change, three by default, and a line with `⋯` where it left more out. Pass `context={Infinity}` to show everything. The file headers of a patch are left out, and the hunks are kept.
+
+## Examples
+
+### Default
+
+Two texts to compare.
+
+<Demo name="default" />
+
+### Patch
+
+A unified diff, as `git diff` writes it.
+
+<Demo name="patch" />
+
+## Parts
+
+### Diff
+
+It accepts the props of a [Code block](/documentation/components/code-block), except `variant`.
+
+<ApiProps of="Diff" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+<Callout title="A change is not only a color">
+  Each changed line has a sign, and the counts in the header are written in words for assistive
+  technology, such as `2 added, 1 removed`.
+</Callout>
+
+- The text can be scrolled by keyboard, and wrapped with `wrap`.
+- Comparing two texts needs time that grows with their length, so very long texts are shown as all removed and all added.

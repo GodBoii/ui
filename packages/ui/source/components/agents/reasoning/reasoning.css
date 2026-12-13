@@ -1,0 +1,14 @@
+@layer m4x {
+  .m4x-reasoning__body {
+    padding-inline-start: var(--m4x-spacing-3);
+    border-inline-start: var(--m4x-border-width) solid var(--m4x-color-border);
+    color: var(--m4x-color-text-muted);
+    line-height: var(--m4x-line-height-relaxed);
+    white-space: pre-wrap;
+  }
+
+  /* A text that is already formatted, such as Markdown, keeps its own spacing. */
+  .m4x-reasoning__body:has(> :not(:only-child), > [class]) {
+    white-space: normal;
+  }
+}

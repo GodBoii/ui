@@ -1,0 +1,40 @@
+@layer m4x {
+  .m4x-context-meter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-2);
+    min-inline-size: 12rem;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  .m4x-context-meter__usage {
+    color: var(--m4x-color-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .m4x-context-meter__breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    margin: 0;
+    padding-block-start: var(--m4x-spacing-2);
+    border-block-start: var(--m4x-border-width) solid var(--m4x-color-border);
+  }
+
+  .m4x-context-meter__part {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--m4x-spacing-3);
+  }
+
+  .m4x-context-meter__part dt {
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-context-meter__part dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}

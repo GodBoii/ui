@@ -1,0 +1,60 @@
+---
+title: Sources
+description: The pages an answer is based on, folded under a line that counts them.
+tags: [agent, sources, references, links, citations, search]
+---
+
+## Usage
+
+```tsx
+import { Sources } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Sources>
+      <Sources.Item href="https://ui.dotm4x.com" title="dotm4x/ui" />
+      <Sources.Item href="https://example.com/report" title="Annual report" />
+    </Sources>
+  )
+}
+```
+
+Sources list the pages an answer was built from. They are folded under a line that counts them, such as `Used 2 sources`, so they do not push the answer away. Each source links to its page in a new tab and shows its site, and can carry a line about what the page says. Pair them with [Citation](/documentation/components/citation) to point from a sentence to its source.
+
+The count is written with the plural of the language of the page. An address that could run code, such as `javascript:`, is never followed: the source is shown as plain text.
+
+## Anatomy
+
+```tsx
+<Sources>
+  <Sources.Item />
+</Sources>
+```
+
+## Examples
+
+### Default
+
+Open the line to see the sources.
+
+<Demo name="default" />
+
+## Parts
+
+### Sources
+
+It accepts the props of a [Trace](/documentation/components/trace), except `status` and `expandable`.
+
+<ApiProps of="Sources" />
+
+### Sources.Item
+
+It accepts the attributes of an `a`.
+
+<ApiProps of="Sources.Item" />
+
+## Accessibility
+
+- The line is a button that says if the list is open and counts the sources.
+- Each source is a link that opens in a new tab with `rel="noopener noreferrer"`.
+- The site is written under the name of the page, so a link is never only a title.

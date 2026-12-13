@@ -1,0 +1,5 @@
+@layer m4x {
+  .m4x-model-picker {
+    min-inline-size: 10rem;
+  }
+}

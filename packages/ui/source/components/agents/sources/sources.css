@@ -1,0 +1,60 @@
+@layer m4x {
+  .m4x-sources__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The highlight glides under the items, so they sit above it and keep no hover of their own. */
+  .m4x-sources__scroll {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .m4x-sources__item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--m4x-spacing-2);
+    padding: var(--m4x-spacing-2);
+    border-radius: var(--m4x-radius-md);
+    color: var(--m4x-color-text);
+    text-decoration: none;
+  }
+
+  a.m4x-sources__item:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .m4x-sources__icon {
+    --m4x-icon-size: var(--m4x-icon-size-inline);
+
+    flex: none;
+    margin-block-start: 0.125rem;
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-sources__text {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .m4x-sources__title {
+    font-weight: var(--m4x-font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .m4x-sources__site {
+    color: var(--m4x-color-text-subtle);
+    font-size: var(--m4x-font-size-xs);
+  }
+
+  .m4x-sources__description {
+    color: var(--m4x-color-text-muted);
+  }
+}

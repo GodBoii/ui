@@ -1,0 +1,17 @@
+@layer m4x {
+  .m4x-diff__summary {
+    display: inline-flex;
+    gap: var(--m4x-spacing-2);
+    font-family: var(--m4x-font-family-mono);
+    font-size: var(--m4x-font-size-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .m4x-diff__added {
+    color: var(--m4x-color-success);
+  }
+
+  .m4x-diff__removed {
+    color: var(--m4x-color-danger);
+  }
+}

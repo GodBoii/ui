@@ -1,0 +1,57 @@
+---
+title: Context meter
+description: How much of the memory of a model a conversation has taken.
+tags: [agent, context, tokens, usage, meter, limit]
+---
+
+## Usage
+
+```tsx
+import { ContextMeter } from '@dotm4x/ui'
+
+export function Example() {
+  return <ContextMeter max={200000} used={62400} />
+}
+```
+
+A model can hold a limited amount of text, counted in tokens. The context meter shows how much of it the conversation has taken: a bar, the share, and the tokens used of those available, written short, such as `62.4K of 200K tokens`. When the share reaches `warnAt`, 90% by default, the bar turns to the color of danger, so people can start a new conversation before the model forgets the beginning.
+
+Pass `breakdown` to list what takes the room, such as the messages, the tools, and the files. The numbers follow the language of the page.
+
+## Examples
+
+### Default
+
+The share used, with room to spare.
+
+<Demo name="default" />
+
+### Breakdown
+
+List what takes the room under the bar.
+
+<Demo name="breakdown" />
+
+### Full
+
+Near the limit, the bar turns to danger.
+
+<Demo name="full" />
+
+## Parts
+
+### ContextMeter
+
+It accepts the attributes of a `div`.
+
+<ApiProps of="ContextMeter" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+- The bar is a `meter` named `Context`, with its value as a share of the whole.
+- The tokens are written in words beside the bar, so the state does not depend on the color of the bar.
+- The breakdown is a description list: each part is a name with its value.

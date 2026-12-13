@@ -1,0 +1,107 @@
+---
+title: Trace
+description: One entry of what an agent does, with a status, a title, and a detail that opens.
+tags: [agent, status, step, collapsible, timeline, progress]
+---
+
+## Usage
+
+```tsx
+import { Trace } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Trace status="complete">
+      <Trace.Trigger meta="1.2s">Read src/header.tsx</Trace.Trigger>
+      <Trace.Content>The file has 84 lines.</Trace.Content>
+    </Trace>
+  )
+}
+```
+
+A trace is the unit of work that the other agent components are built from. [Reasoning](/documentation/components/reasoning), [Tool call](/documentation/components/tool-call), [Steps](/documentation/components/steps), and [Sources](/documentation/components/sources) are traces with their own content. Use it directly when none of them fits, for any entry that has a status, a name, and something more to say.
+
+## Statuses
+
+Every agent component uses the same six statuses, so a run reads the same wherever it is shown. Each has its own icon and its own name for assistive technology, so none depends on color alone.
+
+| Status      | It means                                  |
+| ----------- | ----------------------------------------- |
+| `pending`   | It has not started                        |
+| `running`   | It is in progress, with a spinner         |
+| `waiting`   | It waits for someone, such as an approval |
+| `complete`  | It ended well                             |
+| `error`     | It failed                                 |
+| `cancelled` | It was stopped before it ended            |
+
+## Anatomy
+
+```tsx
+<Trace>
+  <Trace.Trigger />
+  <Trace.Content />
+</Trace>
+```
+
+## Examples
+
+### Default
+
+Press the row to open the detail.
+
+<Demo name="default" />
+
+### Statuses
+
+The six statuses on their own, with the name written beside the icon.
+
+<Demo name="statuses" />
+
+### A chain
+
+`Trace.List` joins the entries with a line that runs from one status to the next, and an entry with nothing to open is plain text.
+
+<Demo name="chain" />
+
+## Parts
+
+### Trace
+
+It accepts the attributes of a `div`, and the `open`, `defaultOpen`, and `onOpenChange` of a [Collapsible](/documentation/components/collapsible).
+
+<ApiProps of="Trace" />
+
+### Trace.Trigger
+
+It accepts the attributes of a `button`, and is a plain row when the trace is not `expandable`.
+
+<ApiProps of="Trace.Trigger" />
+
+### Trace.Content
+
+It accepts the attributes of a `div`.
+
+### Trace.List
+
+It accepts the attributes of an `ol`, and puts each child in its own list item.
+
+### Trace.Status
+
+It accepts the attributes of a `span`.
+
+<ApiProps of="Trace.Status" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+<Callout title="The status is read, not only seen">
+  The icon of a status is named for assistive technology, in the language of the page, and the name
+  comes before the title when the row is read.
+</Callout>
+
+- The row is a button that states if the detail is open.
+- A row with nothing to open is not a button and is not in the tab order.
+- The spinner of `running` stops for people who ask for reduced motion, and the chevron stops turning.

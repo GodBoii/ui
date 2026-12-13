@@ -1,0 +1,85 @@
+@layer m4x {
+  .m4x-plan {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-3);
+    box-sizing: border-box;
+    padding: var(--m4x-spacing-4);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-xl);
+    background-color: var(--m4x-color-surface-raised);
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  /* The row reaches a little past the content, so its hover has room around it. */
+  .m4x-plan__trigger {
+    gap: var(--m4x-spacing-3);
+    box-sizing: border-box;
+    inline-size: calc(100% + var(--m4x-spacing-2) * 2);
+    margin: calc(var(--m4x-spacing-2) * -1);
+    padding: var(--m4x-spacing-2);
+    border-radius: var(--m4x-radius-lg);
+    transition: background-color var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-plan__trigger:hover {
+    background-color: var(--m4x-color-surface-hover);
+  }
+
+  .m4x-plan__icon {
+    --m4x-icon-size: var(--m4x-icon-size-standalone);
+
+    flex: none;
+    color: var(--m4x-color-text-muted);
+  }
+
+  .m4x-plan__text {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    min-inline-size: 0;
+  }
+
+  .m4x-plan__title {
+    font-size: var(--m4x-font-size-md);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-plan__description {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-relaxed);
+  }
+
+  .m4x-plan__count {
+    flex: none;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A chevron drawn with borders, so it turns with the section and costs no icon. */
+  .m4x-plan__chevron {
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    margin-inline: var(--m4x-spacing-1);
+    border-inline-end: 2px solid var(--m4x-color-text-muted);
+    border-block-end: 2px solid var(--m4x-color-text-muted);
+    transform: translateY(-25%) rotate(45deg);
+    transition: transform var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-plan__trigger[data-panel-open] .m4x-plan__chevron {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-plan__chevron,
+    .m4x-plan__trigger {
+      transition: none;
+    }
+  }
+}
