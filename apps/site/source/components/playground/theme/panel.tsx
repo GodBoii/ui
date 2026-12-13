@@ -17,6 +17,7 @@ import {
   corners,
   customAccent,
   density,
+  icons,
   motion,
   shadows,
   withAccent,
@@ -214,6 +215,7 @@ export function Panel({
                 </ChoiceGrid>
               </Section>
               {segmented(density)}
+              {segmented(icons)}
               <Heading className="theme-editor__all">All variables</Heading>
               <Variables {...variables} groups={groupTokens(names, 'layout')} />
             </div>

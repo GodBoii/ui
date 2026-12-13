@@ -35,6 +35,10 @@ function byUnit(name: string, unit: string): Range {
     return { min: 1, max: 2.5, step: 0.05 }
   }
 
+  if (name.includes('icon-stroke')) {
+    return { min: 0.5, max: 4, step: 0.25 }
+  }
+
   return { min: name.includes('offset') ? -8 : 0, max: 32, step: 1 }
 }
 

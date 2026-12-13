@@ -2,6 +2,8 @@
   .m4x-icon {
     display: block;
     flex: none;
+    /* The weight of the stroke. A theme sets `--m4x-icon-stroke`; the shapes keep their form. */
+    stroke-width: var(--m4x-icon-stroke, 2);
   }
 
   /* Size. Inside a control an icon takes its size from the scale, not from the grid it is drawn

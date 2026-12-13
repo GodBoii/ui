@@ -1,9 +1,28 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { Sidebar } from '../../../../source/components/navigation/sidebar/index.js'
 import { Folder, Home } from '../../../../source/icons/index.js'
+
+function stubMatchMedia(matches: boolean): void {
+  vi.stubGlobal(
+    'matchMedia',
+    vi.fn().mockImplementation((query: string) => ({
+      matches,
+      media: query,
+      onchange: null,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    })),
+  )
+}
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -210,6 +229,49 @@ describe('Sidebar', () => {
     await waitFor(() => {
       expect(screen.queryByRole('dialog', { name: 'Sidebar' })).not.toBeInTheDocument()
     })
+  })
+
+  it('drops the desktop frame of the navigation inside the mobile sheet', async () => {
+    const user = userEvent.setup()
+    const style = document.createElement('style')
+    style.textContent = readFileSync(
+      path.join(
+        import.meta.dirname,
+        '../../../../source/components/navigation/sidebar/sidebar.css',
+      ),
+      'utf8',
+    )
+    document.head.append(style)
+    stubMatchMedia(true)
+
+    render(
+      <Sidebar>
+        <Sidebar.Content>
+          <Sidebar.Menu>
+            <Sidebar.MenuItem>
+              <Sidebar.Item href="#overview">Overview</Sidebar.Item>
+            </Sidebar.MenuItem>
+          </Sidebar.Menu>
+        </Sidebar.Content>
+        <Sidebar.Footer>
+          <Sidebar.Item href="#settings">Settings</Sidebar.Item>
+        </Sidebar.Footer>
+        <Sidebar.Inset>
+          <Sidebar.Trigger />
+          <main>Page</main>
+        </Sidebar.Inset>
+      </Sidebar>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Open sidebar' }))
+    const navigation = await screen.findByRole('navigation', { name: 'Sidebar' })
+    const computed = getComputedStyle(navigation)
+
+    expect(computed.position).toBe('relative')
+    expect(computed.marginInlineStart).toBe('0px')
+    expect(computed.borderTopWidth).toBe('0px')
+
+    style.remove()
   })
 
   it('toggles from the platform keyboard shortcut', async () => {

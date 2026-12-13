@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef, useState } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -319,6 +319,58 @@ describe('Select animated highlight', () => {
 })
 
 describe('Select value change', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('measures the value again when a longer label replaces a shorter one', async () => {
+    const observed: {
+      callback: (entries: { contentRect: DOMRectReadOnly }[]) => void
+      target: Element
+    }[] = []
+
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        public readonly callback: (entries: { contentRect: DOMRectReadOnly }[]) => void
+
+        public constructor(callback: (entries: { contentRect: DOMRectReadOnly }[]) => void) {
+          this.callback = callback
+        }
+
+        public observe(target: Element): void {
+          observed.push({ callback: this.callback, target })
+        }
+
+        public unobserve(): void {
+          return undefined
+        }
+
+        public disconnect(): void {
+          return undefined
+        }
+      },
+    )
+    const user = userEvent.setup()
+    render(<BasicSelect defaultValue="apple" />)
+    const container = screen
+      .getByRole('combobox', { name: 'Fruit' })
+      .querySelector<HTMLElement>('.m4x-select__value-container')
+    const content = container?.querySelector('.m4x-auto-size__content')
+    const measure = observed.find((entry) => entry.target === content)
+
+    act(() => {
+      measure?.callback([{ contentRect: { width: 37, height: 20 } as DOMRectReadOnly }])
+    })
+    expect(container?.style.width).toBe('37px')
+
+    await user.click(screen.getByRole('combobox', { name: 'Fruit' }))
+    await user.click(await screen.findByRole('option', { name: 'Banana' }))
+
+    await waitFor(() => {
+      expect(container?.style.width).toBe('')
+    })
+  })
   it('swaps to the new value, and not the first one', async () => {
     const animate = vi.fn().mockReturnValue({ cancel: vi.fn() })
     HTMLElement.prototype.animate = animate

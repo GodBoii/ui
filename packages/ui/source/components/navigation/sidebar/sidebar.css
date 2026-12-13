@@ -707,7 +707,11 @@
     padding-block: 0;
   }
 
-  .m4x-sidebar__mobile-sheet .m4x-sheet__body > .m4x-sidebar {
+  .m4x-sidebar__mobile-sheet .m4x-sheet__stack {
+    padding-block: 0;
+  }
+
+  .m4x-sidebar__mobile-sheet .m4x-sheet__body .m4x-sidebar {
     position: relative;
     inset-block-start: auto;
     flex: 1 1 auto;

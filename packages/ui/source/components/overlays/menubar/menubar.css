@@ -13,6 +13,11 @@
     font-family: var(--m4x-font-family);
   }
 
+  .m4x-menubar[data-fill] {
+    display: flex;
+    width: 100%;
+  }
+
   .m4x-menubar__trigger {
     position: relative;
     z-index: 1;

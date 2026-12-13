@@ -1,9 +1,48 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { type ReactElement, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { Menubar } from '../../../../source/components/overlays/menubar/index.js'
+
+describe('Menubar fill', () => {
+  it('marks the bar only when it is asked to fill its container', () => {
+    const { container, unmount } = render(
+      <Menubar aria-label="Editor" fill>
+        <Menubar.Menu label="File">
+          <Menubar.Item>New file</Menubar.Item>
+        </Menubar.Menu>
+      </Menubar>,
+    )
+
+    expect(container.querySelector('.m4x-menubar')).toHaveAttribute('data-fill')
+    expect(container.querySelector('.m4x-menubar')).not.toHaveAttribute('fill')
+    unmount()
+
+    const plain = render(
+      <Menubar aria-label="Editor">
+        <Menubar.Menu label="File">
+          <Menubar.Item>New file</Menubar.Item>
+        </Menubar.Menu>
+      </Menubar>,
+    )
+
+    expect(plain.container.querySelector('.m4x-menubar')).not.toHaveAttribute('data-fill')
+  })
+
+  it('stretches the bar across the container and keeps its menus at their size', () => {
+    const styles = readFileSync(
+      path.join(import.meta.dirname, '../../../../source/components/overlays/menubar/menubar.css'),
+      'utf8',
+    )
+
+    expect(styles).toMatch(/\.m4x-menubar\[data-fill\]\s*\{\s*display: flex;\s*width: 100%;/)
+    expect(styles).not.toMatch(/\[data-fill\][^}]*__trigger/)
+  })
+})
 
 const bar = (onSave: () => void = () => undefined) =>
   render(
