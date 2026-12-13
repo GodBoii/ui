@@ -130,6 +130,15 @@ export const density: Choice = {
   ],
 }
 
+export const icons: Choice = {
+  label: 'Icons',
+  options: [
+    { label: 'Thin', value: 'thin', tokens: { '--m4x-icon-stroke': '1.5' } },
+    { label: 'Regular', value: 'default', tokens: {} },
+    { label: 'Bold', value: 'bold', tokens: { '--m4x-icon-stroke': '2.5' } },
+  ],
+}
+
 export const shadows: Choice = {
   label: 'Shadows',
   options: [
@@ -342,6 +351,7 @@ export const catalog: readonly CatalogTheme[] = [
       [typefaces, 'serif'],
       [corners, 'small'],
       [motion, 'calm'],
+      [icons, 'thin'],
     ]),
   ),
   entry(
@@ -350,6 +360,7 @@ export const catalog: readonly CatalogTheme[] = [
     preset('candy', '#a21caf', [
       [corners, 'large'],
       [density, 'roomy'],
+      [icons, 'bold'],
     ]),
   ),
   entry(

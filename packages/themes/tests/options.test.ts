@@ -6,6 +6,7 @@ import {
   catalog,
   corners,
   findThemes,
+  icons,
   presets,
   relatedThemes,
   shuffled,
@@ -22,6 +23,15 @@ describe('theme editor choices', () => {
     expect(answerOf(sharp, corners)).toBe('none')
     expect(answerOf({ ...sharp, shared: { '--m4x-radius-lg': '3px' } }, corners)).toBe(undefined)
     expect(withAnswer(sharp, corners, 'default').shared).toEqual({})
+  })
+
+  it('sets the icon stroke only where a theme asks for it', () => {
+    const bold = withAnswer(emptyTheme, icons, 'bold')
+
+    expect(bold.shared).toEqual({ '--m4x-icon-stroke': '2.5' })
+    expect(answerOf(bold, icons)).toBe('bold')
+    expect(answerOf(emptyTheme, icons)).toBe('default')
+    expect(catalog.find(({ theme }) => theme.name === 'ocean')?.theme.shared).toEqual({})
   })
 
   it('swaps the accent without losing other colors', () => {
