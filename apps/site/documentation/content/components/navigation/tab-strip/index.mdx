@@ -1,0 +1,94 @@
+---
+title: Tab Strip
+description: A row of tabs that people put in order, pin, group, close, and open a menu on.
+tags: [tabs, drag and drop, reorder, pin, group, context menu, editor]
+---
+
+## Usage
+
+```tsx
+import { TabStrip } from '@dotm4x/ui'
+import { useState } from 'react'
+
+export function Example() {
+  const [order, setOrder] = useState(['index.tsx', 'styles.css'])
+
+  return (
+    <TabStrip aria-label="Files" defaultValue="index.tsx" order={order} onOrderChange={setOrder}>
+      {order.map((name) => (
+        <TabStrip.Tab key={name} label={name} value={name} />
+      ))}
+    </TabStrip>
+  )
+}
+```
+
+A tab strip is the row of open documents of an editor or a browser: people select a tab, drag it to a new place, pin it, put it in a group, close it alone or with others, and create another. Use [Tabs](/documentation/components/navigation/tabs) when the tabs are fixed and their panels are part of the component.
+
+The strip is controlled: keep the order in your state, and render one `TabStrip.Tab` for each value, in that order. It does not render the content of the tabs; show it for the selected value.
+
+Pinning, grouping, and closing are controlled too. Pass `pinned` and `groups` with their `onPinnedChange` and `onGroupsChange`, and `onClose` with the values of the tabs to close. Each callback also adds its items to the menu of the tabs, so a strip shows only the actions it can do. Remove the closed values from `order`, `pinned`, and `groups` yourself.
+
+Pinned tabs always come first and show only their icon, and the tabs of a group stay together, so `onOrderChange` receives an order that already follows both rules.
+
+## Anatomy
+
+```tsx
+<TabStrip>
+  <TabStrip.Tab />
+</TabStrip>
+```
+
+## Examples
+
+### Default
+
+Give every tab a stable value, and keep the new order in your state when it changes.
+
+<Demo name="default" />
+
+### Editor
+
+Tabs with icons that close, pin, and join groups, and a button that creates a new one. Right click a tab to open its menu: it pins the tab, adds it to a group, closes it, or closes several at once with **Close multiple tabs**: the other tabs, or the tabs to its right or left.
+
+<Demo name="editor" />
+
+## Parts
+
+### TabStrip
+
+It accepts the attributes of a `div`.
+
+<ApiProps of="TabStrip" />
+
+### TabStrip.Tab
+
+It accepts the attributes of a `button`. Pass the parts of `ContextMenu` to `menu` to add items after the ones of the strip.
+
+<ApiProps of="TabStrip.Tab" />
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key              | Action                                |
+| ---------------- | ------------------------------------- |
+| Arrow keys       | Move the focus to a tab and select it |
+| Home, End        | Select the first or the last tab      |
+| Alt + Arrow keys | Move the tab one place                |
+| Alt + Home, End  | Take the tab to an end                |
+| Delete           | Close the tab, when it has `onClose`  |
+
+## Accessibility
+
+<Callout title="Name every tab">
+  `label` names the tab for its close button, and is what screen readers hear while it moves.
+</Callout>
+
+- The strip is a tab list, so the arrow keys move between the tabs and select them.
+- Each move is announced, in the language of the page.
+- The close button is out of the tab order. Delete closes the focused tab instead.
+- A pinned tab is named by its `label`, and a tab in a group is named with its group.
+- Closing the others leaves the pinned tabs open.

@@ -1,0 +1,59 @@
+---
+title: Terminal output
+description: The output of a command, with its colors, in a window that follows it.
+tags: [agent, terminal, command, shell, ansi, logs, output]
+---
+
+## Usage
+
+```tsx
+import { TerminalOutput } from '@dotm4x/ui'
+
+export function Example() {
+  return <TerminalOutput command="pnpm test" exitCode={0} output="16 tests passed" />
+}
+```
+
+Terminal output shows what a command wrote, inside a [Code block](/documentation/components/code-block): the command in the header, after a prompt, and the output below. It reads the colors, bold, dim, and underline that commands write as ANSI sequences, keeps what a progress line wrote last, and drops the sequences that move the cursor. The button to copy gives the text without any of them.
+
+While the command runs, set `streaming`: a spinner is shown and the view follows the last line. When it ends, pass its `exitCode`. Zero is shown as a success, and any other number turns the window to the color of danger.
+
+It does not run anything. Pass the output you already have, whole or as it arrives.
+
+## Examples
+
+### Default
+
+A command that ended well. Its colors come from the output.
+
+<Demo name="default" />
+
+### Failed
+
+A command that failed.
+
+<Demo name="failed" />
+
+### Running
+
+While it runs, a spinner is shown and the view follows the last line.
+
+<Demo name="running" />
+
+## Parts
+
+### TerminalOutput
+
+It accepts the props of a [Code block](/documentation/components/code-block), except `variant`.
+
+<ApiProps of="TerminalOutput" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+- The output can be scrolled by keyboard.
+- The result of the command is written, as `Exit code 1`, and not only shown with a color.
+- While it runs, the window is `aria-busy`.

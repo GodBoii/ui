@@ -1,0 +1,61 @@
+---
+title: Run status
+description: Where a run of an agent is, how long it has taken, and a way to stop it.
+tags: [agent, status, run, stop, progress, elapsed]
+---
+
+## Usage
+
+```tsx
+import { RunStatus } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <RunStatus elapsed={12.4} status="running" onStop={() => {}}>
+      Searching the web
+    </RunStatus>
+  )
+}
+```
+
+A run status is the line that says what the agent is doing as a whole: an icon, what it is doing now, and how long it has taken. Without children, it writes the name of the status, such as `Running`. While the status is `running` and there is an `onStop`, it offers a button to stop it.
+
+It is a status, so each change is announced politely. The time comes from you, in seconds, so it follows your clock and not the render of the component.
+
+## Examples
+
+### Default
+
+A run that goes on, with its time and a button to stop it.
+
+<Demo name="default" />
+
+### What it is doing
+
+Say what the agent does now in place of the name of the status.
+
+<Demo name="doing" />
+
+### Ended
+
+When it ends, the button goes away and the time stays.
+
+<Demo name="ended" />
+
+## Parts
+
+### RunStatus
+
+It accepts the attributes of a `div`.
+
+<ApiProps of="RunStatus" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+- It is a `status` region, so a change of status is announced without taking the focus.
+- When there are children, they carry the meaning and the icon is hidden from assistive technology.
+- The stop button has a visible name, in the language of the page.

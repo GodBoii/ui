@@ -4,6 +4,7 @@ import {
   type HTMLAttributes,
   type ReactElement,
   type ReactNode,
+  type RefObject,
   useContext,
   useLayoutEffect,
   useRef,
@@ -78,6 +79,7 @@ export interface SortableItemProps<TValue> {
 }
 
 interface SortableState {
+  bounds: RefObject<HTMLUListElement | null>
   disabled: boolean
   grabbed: unknown
   orientation: SortableOrientation
@@ -104,6 +106,7 @@ function SortableRoot<TValue>({
 
   const [grabbed, setGrabbed] = useState<unknown>(nothing)
   const [announcement, setAnnouncement] = useState('')
+  const bounds = useRef<HTMLUListElement>(null)
   const before = useRef<readonly TValue[]>(value)
   const moving = useRef(false)
 
@@ -118,6 +121,7 @@ function SortableRoot<TValue>({
 
   // shortcut: the announcements are English only, add a prop for them when someone translates.
   const context: SortableState = {
+    bounds,
     disabled,
     grabbed: disabled ? nothing : grabbed,
     orientation,
@@ -181,6 +185,7 @@ function SortableRoot<TValue>({
     <SortableContext.Provider value={context}>
       <Reorder.Group
         {...omitUndefined(props)}
+        ref={bounds}
         axis={orientation === 'horizontal' ? 'x' : 'y'}
         className={classNames('m4x-sortable', `m4x-sortable--${orientation}`, className)}
         data-disabled={disabled || undefined}
@@ -226,7 +231,10 @@ function SortableItem<TValue>({
     <Reorder.Item
       className={classNames('m4x-sortable__item', className)}
       data-dragging={dragging || grabbed || undefined}
+      // The item stays inside the list: past its edges it would only spring back.
+      dragConstraints={context.bounds}
       dragControls={controls}
+      dragElastic={0}
       dragListener={false}
       // The handle is what takes the focus, not the item.
       tabIndex={-1}

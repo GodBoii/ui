@@ -98,6 +98,8 @@ const panels: { [href: string]: Panel | undefined } = {
           category('Overlays', 'layers', 'overlays', 'Appear above the page.'),
           category('Feedback', 'bell', 'feedback', 'Progress, status, and results.'),
           category('Content', 'file-text', 'content', 'Present and organize.'),
+          category('Chat', 'message-square', 'chat', 'Write, read, and follow a conversation.'),
+          category('Agents', 'bot', 'agents', 'What an assistant does, asks, and shows.'),
           category('Layout', 'ruler', 'layout', 'Arrange what is inside.'),
         ],
       },

@@ -1,0 +1,50 @@
+---
+title: Citation
+description: A mark inside a sentence that points to its source.
+tags: [agent, citation, reference, footnote, source, link]
+---
+
+## Usage
+
+```tsx
+import { Citation } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <p>
+      It grew twelve percent{' '}
+      <Citation href="https://example.com/report" index={1} title="Annual report" />
+    </p>
+  )
+}
+```
+
+A citation sits inside a sentence, as a small numbered mark, and points to where the claim comes from. The mark is a link to the page. When it is hovered or focused, a card shows the name of the page, its site, and what it says about the claim.
+
+Use the same `index` as in your [Sources](/documentation/components/sources), so each mark leads to a line of the list. An address that could run code is not followed: the mark stays, but is not a link.
+
+## Examples
+
+### Default
+
+Hover or focus a mark to see the page.
+
+<Demo name="default" />
+
+## Parts
+
+### Citation
+
+It accepts the attributes of an `a`.
+
+<ApiProps of="Citation" />
+
+## Accessibility
+
+<Callout title="The number is not the name">
+  A bare `1` says nothing to a screen reader, so the link is named `Source 1: Annual report`, in the
+  language of the page.
+</Callout>
+
+- The card opens on focus too, not only on hover.
+- The link opens in a new tab with `rel="noopener noreferrer"`.

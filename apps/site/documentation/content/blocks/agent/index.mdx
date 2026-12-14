@@ -1,0 +1,35 @@
+---
+title: Agent
+description: A conversation with an assistant that thinks, asks, runs commands, changes files, and cites its sources.
+tags: [agent, chat, assistant, tools, approval, diff, terminal]
+---
+
+The assistant works through a task you send it, and you can follow each part: what it thinks, what it asks, the plan, the tools it calls, the commands it runs, the change it wants to make, and the answer with its sources. It asks you twice, which test runner to use and whether it may edit the file, and waits for each answer. Nothing runs and no file changes: it is a script. [Open it full screen](/blocks/agent).
+
+<Demo name="default" />
+
+In your app, keep the `phase` of this demo as the state that your service reports: each piece is shown from the data that arrives, and the components do not know where it comes from.
+
+## Components
+
+- [Approval](/documentation/components/approval)
+- [Avatar](/documentation/components/avatar)
+- [Checkpoint](/documentation/components/checkpoint)
+- [Citation](/documentation/components/citation)
+- [Composer](/documentation/components/composer)
+- [Context meter](/documentation/components/context-meter)
+- [Conversation](/documentation/components/conversation)
+- [Diff](/documentation/components/diff)
+- [Dropdown menu](/documentation/components/dropdown-menu)
+- [Markdown](/documentation/components/markdown)
+- [Message](/documentation/components/message)
+- [Model picker](/documentation/components/model-picker)
+- [Plan](/documentation/components/plan)
+- [Questionnaire](/documentation/components/questionnaire)
+- [Reasoning](/documentation/components/reasoning)
+- [Run status](/documentation/components/run-status)
+- [Sources](/documentation/components/sources)
+- [Steps](/documentation/components/steps)
+- [Terminal output](/documentation/components/terminal-output)
+- [Tool call](/documentation/components/tool-call)
+- [Typing](/documentation/components/typing)

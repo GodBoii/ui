@@ -1,0 +1,74 @@
+---
+title: Questionnaire
+description: Questions that an assistant needs answered before it goes on.
+tags: [agent, questions, form, choices, human in the loop, input]
+---
+
+## Usage
+
+```tsx
+import { Questionnaire } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Questionnaire title="Before I start" onSubmit={(answers) => console.log(answers)}>
+      <Questionnaire.Question label="Which framework?" name="framework" required>
+        <Questionnaire.Option label="React" value="react" />
+        <Questionnaire.Option label="Vue" value="vue" />
+      </Questionnaire.Question>
+    </Questionnaire>
+  )
+}
+```
+
+When an assistant is missing something that it should not guess, it can ask. A questionnaire puts the questions in one card and gives the answers back together, by the `name` of each question: a string for a question of one choice or a text, and a list of strings for a question of several choices.
+
+Each question has a `kind`. `single`, the default, takes one of its options and shows them as rows with a name and a line that says what each means. `multiple` takes several, as checkboxes. `text` takes a free answer in a field. A question is `required` when the questionnaire cannot be sent without it: the button stays disabled until all of them have an answer.
+
+Pass `onSkip` to offer not answering, and `disabled` once the answers were sent, so the card stays in the conversation as a record.
+
+## Anatomy
+
+```tsx
+<Questionnaire>
+  <Questionnaire.Question>
+    <Questionnaire.Option />
+  </Questionnaire.Question>
+</Questionnaire>
+```
+
+## Examples
+
+### Default
+
+Answer the required question to enable the button.
+
+<Demo name="default" />
+
+## Parts
+
+### Questionnaire
+
+It accepts the attributes of a `form`, except `onSubmit`, which receives the answers.
+
+<ApiProps of="Questionnaire" />
+
+### Questionnaire.Question
+
+It accepts the attributes of a `fieldset`.
+
+<ApiProps of="Questionnaire.Question" />
+
+### Questionnaire.Option
+
+<ApiProps of="Questionnaire.Option" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+- The form is named by its title, and each question is a group named by its label.
+- A question of one choice is a list of buttons that state which is chosen. A question of several is a group of checkboxes.
+- The submit button is disabled, not hidden, while a required question has no answer.

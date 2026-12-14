@@ -19,4 +19,26 @@ describe('request guard', () => {
     expect((await refusal(request(), full))?.status).toBe(429)
     expect((await refusal(request({ 'content-length': '100000' }), undefined))?.status).toBe(413)
   })
+
+  it('turns away an oversized body without a content length', async () => {
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new Uint8Array(65 * 1024))
+        controller.close()
+      },
+    })
+
+    expect(
+      (
+        await refusal(
+          new Request('http://x/mcp', {
+            method: 'POST',
+            body,
+            duplex: 'half',
+          } as RequestInit),
+          undefined,
+        )
+      )?.status,
+    ).toBe(413)
+  })
 })

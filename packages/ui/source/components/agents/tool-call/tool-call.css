@@ -1,0 +1,37 @@
+@layer m4x {
+  .m4x-tool-call__name {
+    font-family: var(--m4x-font-family-mono);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  .m4x-tool-call__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-3);
+  }
+
+  .m4x-tool-call__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-1);
+    min-inline-size: 0;
+  }
+
+  .m4x-tool-call__label {
+    margin: 0;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-xs);
+    font-weight: var(--m4x-font-weight-medium);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .m4x-tool-call__error {
+    padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
+    border: var(--m4x-border-width) solid var(--m4x-color-danger-border);
+    border-radius: var(--m4x-radius-lg);
+    background-color: var(--m4x-color-danger-subtle);
+    color: var(--m4x-color-danger);
+    overflow-wrap: anywhere;
+  }
+}

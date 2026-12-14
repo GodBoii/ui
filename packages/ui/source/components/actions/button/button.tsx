@@ -68,6 +68,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         whileTap={motionDisabled ? undefined : whileTap}
         transition={transition ?? springInteractive}
         onClick={(event: MouseEvent) => {
+          if (disabled) {
+            event.preventDefault()
+            event.stopPropagation()
+
+            return
+          }
+
           handleElementClick?.(event)
           handlePropsClick?.(event)
         }}

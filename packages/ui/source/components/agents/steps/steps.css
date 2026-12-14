@@ -1,0 +1,5 @@
+@layer m4x {
+  .m4x-steps__step {
+    padding-block-end: var(--m4x-spacing-1);
+  }
+}

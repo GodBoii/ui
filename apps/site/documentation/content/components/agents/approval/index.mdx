@@ -1,0 +1,69 @@
+---
+title: Approval
+description: Asks people to allow something before an assistant does it, and keeps the answer.
+tags: [agent, confirm, permission, human in the loop, consent]
+---
+
+## Usage
+
+```tsx
+import { Approval } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Approval
+      description="It deletes the build folder and cannot be undone."
+      title="Run rm -rf build?"
+      onApprove={() => {}}
+      onDeny={() => {}}
+    />
+  )
+}
+```
+
+Use an approval before an assistant does something that people should decide: deleting files, running a command, spending money, or sending a message. It says what the assistant wants to do, why, and offers two buttons.
+
+It does not decide anything by itself. Keep what was decided in your state and pass it back as `state`. Once it is `approved` or `denied`, the buttons are replaced by the answer, so the request stays in the conversation as a record of who allowed what. Put the detail of what will happen between the question and the buttons, such as the command, a [Diff](/documentation/components/diff), or a [Tool call](/documentation/components/tool-call).
+
+## Examples
+
+### Default
+
+Press a button and the answer replaces the buttons.
+
+<Demo name="default" />
+
+### Decided
+
+Once decided, the request stays, without buttons.
+
+<Demo name="decided" />
+
+### With detail
+
+Show what will happen before people choose.
+
+<Demo name="detail" />
+
+## Parts
+
+### Approval
+
+It accepts the attributes of a `div`.
+
+<ApiProps of="Approval" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+<Callout title="Write the question so it can be answered">
+  The title names the group, and the buttons say what they do. Write the title as a question that
+  approving or denying answers, such as `Run rm -rf build?`.
+</Callout>
+
+- The request is a group named by its title, so a screen reader says what the buttons are for.
+- The answer is a status, so it is announced when it replaces the buttons.
+- The state is shown with an icon and a word, not only a color.

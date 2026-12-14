@@ -1,0 +1,84 @@
+---
+title: Markdown
+description: Shows Markdown text as the components of the library, also while it is still arriving.
+tags: [markdown, text, rich text, chat, streaming, code, table]
+---
+
+## Usage
+
+```tsx
+import { Markdown } from '@dotm4x/ui'
+
+export function Example() {
+  return <Markdown>{'# Title\n\nSome **bold** text and a [link](https://example.com).'}</Markdown>
+}
+```
+
+Markdown reads the text itself and shows it with the components you already use: headings, paragraphs, [Link](/documentation/components/link), [Code block](/documentation/components/code-block) with highlighting and a copy button, [Table](/documentation/components/table), and [Separator](/documentation/components/separator). Because it takes the type and the color of the theme, text that comes from outside, such as an answer or a note, looks like the rest of the page.
+
+What it reads: headings, paragraphs, emphasis, strong text, strikethrough, inline code, links, images, addresses written as they are, ordered, bulleted, and nested lists, task lists, quotes, tables with alignment, rules, and fenced code. It does not read raw HTML, footnotes, or reference-style links.
+
+## It is safe to show a text from anyone
+
+Markdown never writes HTML. Raw HTML stays as text, and a link or an image whose address could run code, such as `javascript:`, shows its text alone. Links accept `http`, `https`, `mailto`, and `tel`, and images accept `http` and `https`. Links to another site open in a new tab with `rel="noopener noreferrer"`.
+
+## While the text arrives
+
+Set `streaming` while the text is still being written, as an answer that streams. Without it, a `**` that has not closed yet is shown as two asterisks and then jumps to bold when it does. With it, what is open at the end is shown closed from the start: bold and emphasized text, strikethrough, inline code, and the text of a link whose address has not arrived yet. Only the end of the text changes: a symbol in the middle stays a symbol.
+
+Code that has not been closed yet is shown without color and gets it when its closing fence arrives, so the block does not flash with every piece. The element is marked `aria-busy` meanwhile.
+
+## Show an element your way
+
+Pass `components` to replace how an element is shown: `heading`, `paragraph`, `link`, `image`, `inlineCode`, `codeBlock`, `blockquote`, or `table`. Each is rendered as a component, so it can use hooks. `codeBlock` also receives `closed`, which is `false` while the code is still being written. This is how a block of code can become a card, or a link a preview.
+
+## Examples
+
+### Default
+
+A document with the elements that Markdown reads.
+
+<Demo name="default" />
+
+### Streaming
+
+The text arrives a few characters at a time. Press the button to see the open symbols close at the end.
+
+<Demo name="streaming" />
+
+### Your own components
+
+A heading, a link, and a code block shown in other ways.
+
+<Demo name="custom" />
+
+### Line breaks
+
+By default a line break inside a paragraph is a space, as in a document. Use `breaks` for text that people write in a field, where a line break means a line break.
+
+<Demo name="breaks" />
+
+## Parts
+
+### Markdown
+
+It accepts the attributes of a `div`.
+
+<ApiProps of="Markdown" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+<Callout title="Keep the text in order">
+  Headings keep the level they have in the text, so write them in order. Markdown does not change
+  the level to fit the page.
+</Callout>
+
+- The elements are the native ones: headings, lists, tables, quotes, and links.
+- Task lists show a disabled checkbox that states the task, and they are not interactive.
+- Images need their text, written between the brackets, and Markdown uses it as the `alt`.
+- While `streaming`, the element is `aria-busy`, so assistive technology waits for the text to be whole.
+- The code block can be reached by keyboard to scroll it, and has its own copy button.

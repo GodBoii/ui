@@ -1,0 +1,33 @@
+@layer m4x {
+  .m4x-checkpoint {
+    display: flex;
+    align-items: center;
+    gap: var(--m4x-spacing-2);
+    color: var(--m4x-color-text-muted);
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  .m4x-checkpoint::before,
+  .m4x-checkpoint::after {
+    content: '';
+    flex: 1 1 var(--m4x-spacing-4);
+    block-size: var(--m4x-border-width);
+    background-color: var(--m4x-color-border);
+  }
+
+  .m4x-checkpoint__icon {
+    --m4x-icon-size: var(--m4x-icon-size-inline);
+
+    flex: none;
+  }
+
+  .m4x-checkpoint__label {
+    font-weight: var(--m4x-font-weight-medium);
+  }
+
+  .m4x-checkpoint__meta {
+    color: var(--m4x-color-text-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+}

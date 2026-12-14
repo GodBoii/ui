@@ -155,6 +155,21 @@ export const navigation: Sketches = {
       </Col>
     </Row>
   ),
+  'tab-strip': () => (
+    <Col gap={8} w={140}>
+      <Row gap={4}>
+        {times(3).map((tab) => (
+          <Panel key={tab} w={40} className={['sketch-swap', 'sketch-swap-back', ''][tab]}>
+            <B w={20} ink={tab === 0} />
+          </Panel>
+        ))}
+        <B w={10} h={10} r="xs" />
+      </Row>
+      <Panel>
+        <Lines of={['80%', '60%']} />
+      </Panel>
+    </Col>
+  ),
   tabs: () => (
     <Col gap={8} w={140}>
       <span className="sketch__segments">

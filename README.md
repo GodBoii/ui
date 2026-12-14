@@ -104,6 +104,8 @@ The [editor](https://ui.dotm4x.com/playground) writes this file for you, and the
 | [Overlays](https://ui.dotm4x.com/documentation/components/overlays)           | Dialog, popover, dropdown menu, tooltip, command                 |
 | [Feedback](https://ui.dotm4x.com/documentation/components/feedback)           | Toast, banner, progress, spinner, empty                          |
 | [Content](https://ui.dotm4x.com/documentation/components/content)             | Card, data table, chart, carousel, video player                  |
+| [Chat](https://ui.dotm4x.com/documentation/components/chat)                   | Conversation, message, composer                                  |
+| [Agents](https://ui.dotm4x.com/documentation/components/agents)               | Trace, tool call, plan, approval, diff, terminal output          |
 | [Backgrounds](https://ui.dotm4x.com/documentation/components/backgrounds)     | Aurora, mesh, dots, constellations                               |
 | [Text](https://ui.dotm4x.com/documentation/components/text)                   | Reveals, counters, and other ways for words to arrive            |
 | [Effects](https://ui.dotm4x.com/documentation/components/effects)             | Tilt, spotlight, shine, magnetic                                 |

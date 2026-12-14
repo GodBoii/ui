@@ -1,5 +1,19 @@
 # @dotm4x/ui
 
+## 0.1.0-alpha.12
+
+### Minor Changes
+
+- ed595db: The agent components show what an assistant does in a conversation. `Trace` is their base: an entry with a status, a title, and a detail that opens, which `Reasoning`, `ToolCall`, `Steps`, and `Sources` fill with their own content and motion. `Plan`, `Approval`, `Questionnaire`, `Checkpoint`, and `RunStatus` show what it intends, asks, and where it is, with state changes that move smoothly. `Citation`, `Diff`, `TerminalOutput`, `ContextMeter`, and `ModelPicker` show its sources, its changes, its commands, its memory, and the model that answers.
+- 76dc99b: `Conversation`, `Message`, and `Composer` add the first chat components. `Conversation` follows the latest message with motion until someone scrolls up. `Message` shows content as extensible parts, enters and exits the conversation, and highlights its actions as focus moves. `Composer` sends with Enter, takes attachments, and transitions into a stop button while an answer is on its way. They carry no idea of who answers, so they serve a chat between people as well as one with an assistant.
+- 76dc99b: `Markdown` shows Markdown text with the components of the library: headings, emphasis, links, lists with tasks, quotes, tables, images, and highlighted code. It never writes HTML and refuses addresses that run code, so a text from anyone can be shown. Set `streaming` while an answer arrives so what is still open at the end is shown closed, and pass `components` to show any element your way.
+- 7ab1723: `TabStrip` is a row of tabs that people put in order by dragging them or with Alt and the arrow keys. Its tabs have an icon, can be pinned, joined in groups, and closed alone or with the others, from their context menu, and a button after them creates a new one.
+- 76dc99b: `Typing` shows that someone, or an assistant, is writing an answer, with three dots that rise in turn and stop for people who ask for reduced motion. It can carry text, such as `Ada is typing`, and is announced as a status.
+
+### Patch Changes
+
+- 2f4592d: `Sortable` keeps an item inside the list while it is dragged, instead of letting it leave the edges and spring back.
+
 ## 0.1.0-alpha.11
 
 ### Minor Changes

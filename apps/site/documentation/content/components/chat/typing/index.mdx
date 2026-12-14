@@ -1,0 +1,58 @@
+---
+title: Typing
+description: Shows that someone, or an assistant, is writing an answer.
+tags: [chat, typing, loading, assistant, status, indicator]
+---
+
+## Usage
+
+```tsx
+import { Typing } from '@dotm4x/ui'
+
+export function Example() {
+  return <Typing />
+}
+```
+
+Three dots that rise in turn tell people that an answer is on its way. Put it where the answer will appear: inside the content of a message, as the assistant starts to write, or after the last message of a conversation, with the name of whoever is writing.
+
+Use [Spinner](/documentation/components/spinner) for work that is not a person or an assistant answering, and [Skeleton](/documentation/components/skeleton) when you already know the shape of what will arrive.
+
+## Examples
+
+### Default
+
+The dots alone.
+
+<Demo name="default" />
+
+### Named
+
+Text beside the dots says who is writing.
+
+<Demo name="named" />
+
+### In a message
+
+The dots in the place that the answer takes, until the first words arrive.
+
+<Demo name="message" />
+
+## Parts
+
+### Typing
+
+It accepts the attributes of a `span`.
+
+<ApiProps of="Typing" />
+
+## Accessibility
+
+<Callout title="Say who is writing">
+  With no text, the status is named `Typing` in the language of the page. In a conversation with
+  more than one person, add the name as the `children`: `Ada is typing`.
+</Callout>
+
+- It is a `status`, so people who use a screen reader hear it appear without losing their place.
+- The dots are hidden from assistive technology: the name or the text carries the meaning.
+- For people who ask for reduced motion, the dots stop and fade from light to strong instead of rising, so they still read as a sequence.

@@ -1,0 +1,49 @@
+---
+title: Plan
+description: What an assistant intends to do, how far it has got, and the steps.
+tags: [agent, plan, todo, progress, steps, task]
+---
+
+## Usage
+
+```tsx
+import { Plan, Steps } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Plan completed={1} title="Fix the header" total={3}>
+      <Steps aria-label="Fix the header">
+        <Steps.Step status="complete" title="Find the component" />
+        <Steps.Step status="running" title="Change its height" />
+        <Steps.Step title="Run the tests" />
+      </Steps>
+    </Plan>
+  )
+}
+```
+
+A plan puts the intention of an assistant in one card: a title, a line about it, how many steps are done, and the steps, which people can fold away. Pass `completed` and `total` to show the count and a bar. The count comes from you because only you know which steps count.
+
+It is open at first. Set `defaultOpen={false}` for a plan that is already done.
+
+## Examples
+
+### Default
+
+A plan that is half done. Press its title to fold it.
+
+<Demo name="default" />
+
+## Parts
+
+### Plan
+
+It accepts the attributes of a `div`, and the `open`, `defaultOpen`, and `onOpenChange` of a [Collapsible](/documentation/components/collapsible).
+
+<ApiProps of="Plan" />
+
+## Accessibility
+
+- The title is a button that says if the steps are shown.
+- The bar is a meter named `Progress`, and the count is written beside it, so it does not depend on the bar.
+- The count follows the language of the page.

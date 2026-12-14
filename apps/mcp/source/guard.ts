@@ -15,6 +15,35 @@ export async function refusal(
     return new Response('The request is too large.', { status: 413 })
   }
 
+  const body = request.body
+
+  if (body) {
+    let bytes = 0
+    const limited = body.pipeThrough(
+      new TransformStream<Uint8Array, Uint8Array>({
+        transform(chunk, controller) {
+          bytes += chunk.byteLength
+
+          if (bytes > maximumBytes) {
+            throw new RangeError('The request is too large.')
+          }
+
+          controller.enqueue(chunk)
+        },
+      }),
+    )
+
+    try {
+      await new Response(limited).arrayBuffer()
+    } catch (error) {
+      if (error instanceof RangeError) {
+        return new Response('The request is too large.', { status: 413 })
+      }
+
+      throw error
+    }
+  }
+
   // The server is public and without accounts, so the address is what there is to count by.
   const key = request.headers.get('cf-connecting-ip') ?? 'unknown'
 
