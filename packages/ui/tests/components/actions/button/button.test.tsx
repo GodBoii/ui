@@ -114,6 +114,25 @@ describe('Button', () => {
     expect(link).toHaveAttribute('href', 'https://github.com')
     expect(link).toHaveClass('m4x-button', 'm4x-button--outline')
   })
+
+  it('does not activate a disabled rendered link with the keyboard', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    const onElementClick = vi.fn()
+
+    render(
+      <Button disabled onClick={onClick} render={<a href="#target" onClick={onElementClick} />}>
+        Continue
+      </Button>,
+    )
+
+    const link = screen.getByRole('link', { name: 'Continue' })
+    link.focus()
+    await user.keyboard('{Enter}')
+
+    expect(onClick).not.toHaveBeenCalled()
+    expect(onElementClick).not.toHaveBeenCalled()
+  })
 })
 
 describe('Button ref', () => {

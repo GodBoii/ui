@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import { Composer, type ComposerProps } from '../../../../source/components/chat/composer/index.js'
 import { LocaleProvider } from '../../../../source/components/content/locale-provider/index.js'
+import { DropdownMenu } from '../../../../source/components/overlays/dropdown-menu/index.js'
 
 function Example(props: Partial<ComposerProps>): ReactElement {
   return (
@@ -157,30 +158,89 @@ describe('Composer', () => {
     expect(screen.getByRole('textbox', { name: 'Question' })).toHaveAttribute('placeholder', 'Ask')
   })
 
-  it('passes the chosen files from the attach button', async () => {
+  it('has a plus button that does what your app says', async () => {
     const user = userEvent.setup()
-    const onFiles = vi.fn()
-    const file = new File(['content'], 'notes.txt', { type: 'text/plain' })
-    const { container } = render(
+    const onClick = vi.fn()
+    render(
       <Composer onSubmit={vi.fn()}>
         <Composer.Input />
         <Composer.Actions>
-          <Composer.Attach onFiles={onFiles} />
+          <Composer.Add onClick={onClick} />
         </Composer.Actions>
       </Composer>,
     )
 
-    expect(screen.getByRole('button', { name: 'Attach files' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Add' }))
 
-    const picker = container.querySelector<HTMLInputElement>('input[type="file"]')
+    expect(onClick).toHaveBeenCalledOnce()
+  })
 
-    expect(picker).not.toBeNull()
+  it('lets the plus have another name and another content', () => {
+    render(
+      <Composer onSubmit={vi.fn()}>
+        <Composer.Add label="Attach a file">
+          <span data-testid="clip" />
+        </Composer.Add>
+      </Composer>,
+    )
 
-    if (picker) {
-      await user.upload(picker, file)
-    }
+    expect(screen.getByRole('button', { name: 'Attach a file' })).toContainElement(
+      screen.getByTestId('clip'),
+    )
+  })
 
-    expect(onFiles).toHaveBeenCalledExactlyOnceWith([file])
+  it('names the plus in the language of the page', () => {
+    render(
+      <LocaleProvider locale="es">
+        <Composer onSubmit={vi.fn()}>
+          <Composer.Add />
+        </Composer>
+      </LocaleProvider>,
+    )
+
+    expect(screen.getByRole('button', { name: 'Añadir' })).toBeInTheDocument()
+  })
+
+  it('is disabled with the composer, unless it says otherwise', () => {
+    const { rerender } = render(
+      <Composer disabled onSubmit={vi.fn()}>
+        <Composer.Add />
+      </Composer>,
+    )
+
+    expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled()
+
+    rerender(
+      <Composer disabled onSubmit={vi.fn()}>
+        <Composer.Add disabled={false} />
+      </Composer>,
+    )
+
+    expect(screen.getByRole('button', { name: 'Add' })).toBeEnabled()
+  })
+
+  it('is the trigger of a menu that is yours', async () => {
+    const user = userEvent.setup()
+    const onUpload = vi.fn()
+    render(
+      <Composer onSubmit={vi.fn()}>
+        <Composer.Actions>
+          <DropdownMenu>
+            <DropdownMenu.Trigger>
+              <Composer.Add />
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content>
+              <DropdownMenu.Item onClick={onUpload}>Upload files</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>
+        </Composer.Actions>
+      </Composer>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Add' }))
+    await user.click(await screen.findByRole('menuitem', { name: 'Upload files' }))
+
+    expect(onUpload).toHaveBeenCalledOnce()
   })
 
   it('lists attachments with a named remove button', async () => {

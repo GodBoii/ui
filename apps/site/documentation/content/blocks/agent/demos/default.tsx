@@ -8,6 +8,7 @@ import {
   ContextMeter,
   Conversation,
   Diff,
+  DropdownMenu,
   Markdown,
   Message,
   ModelPicker,
@@ -393,7 +394,15 @@ export default function Agent() {
       >
         <Composer.Input placeholder="Fix the header height" />
         <Composer.Actions>
-          <Composer.Attach onFiles={() => undefined} />
+          <DropdownMenu>
+            <DropdownMenu.Trigger>
+              <Composer.Add />
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content side="top">
+              <DropdownMenu.Item>Upload files</DropdownMenu.Item>
+              <DropdownMenu.Item>Take a screenshot</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>
           <Composer.Submit />
         </Composer.Actions>
       </Composer>

@@ -1,8 +1,9 @@
-import { Composer } from '@dotm4x/ui'
-import { useState } from 'react'
+import { Composer, DropdownMenu } from '@dotm4x/ui'
+import { useRef, useState } from 'react'
 
 export default function Attachments() {
   const [files, setFiles] = useState<string[]>(['report-q1.pdf'])
+  const picker = useRef<HTMLInputElement>(null)
 
   return (
     <div style={{ width: 'min(32rem, 100%)' }}>
@@ -27,9 +28,31 @@ export default function Attachments() {
         )}
         <Composer.Input />
         <Composer.Actions>
-          <Composer.Attach
-            onFiles={(chosen) => {
-              setFiles([...files, ...chosen.map((file) => file.name)])
+          <DropdownMenu>
+            <DropdownMenu.Trigger>
+              <Composer.Add />
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content side="top">
+              <DropdownMenu.Item
+                onClick={() => {
+                  picker.current?.click()
+                }}
+              >
+                Upload files
+              </DropdownMenu.Item>
+              <DropdownMenu.Item>Take a screenshot</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>
+          <input
+            ref={picker}
+            hidden
+            multiple
+            type="file"
+            onChange={(event) => {
+              const chosen = Array.from(event.currentTarget.files ?? []).map((file) => file.name)
+
+              setFiles([...files, ...chosen])
+              event.currentTarget.value = ''
             }}
           />
           <Composer.Submit />

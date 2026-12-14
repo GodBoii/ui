@@ -69,21 +69,9 @@ export type ComposerSubmitProps = Omit<
   stopLabel?: string | undefined
 }
 
-/** Props for {@link Composer.Attach}, in addition to native `button` attributes. */
-export type ComposerAttachProps = Omit<
-  ButtonProps,
-  'children' | 'onClick' | 'size' | 'type' | 'variant'
-> & {
-  /** Called with the files people chose. */
-  onFiles: (files: File[]) => void
-  /** The kinds of file that can be chosen, as the `accept` of a native file input. */
-  accept?: string | undefined
-  /**
-   * Whether more than one file can be chosen at once.
-   * @default `true`
-   */
-  multiple?: boolean | undefined
-  /** Accessible name of the button. Defaults to the translated `Attach files`. */
+/** Props for {@link Composer.Add}, in addition to native `button` attributes. */
+export type ComposerAddProps = Omit<ButtonProps, 'size' | 'type' | 'variant'> & {
+  /** Accessible name of the button. Defaults to the translated `Add`. */
   label?: string | undefined
 }
 

@@ -1,13 +1,6 @@
-import {
-  forwardRef,
-  type HTMLAttributes,
-  type KeyboardEvent,
-  useContext,
-  useRef,
-  useState,
-} from 'react'
+import { forwardRef, type HTMLAttributes, type KeyboardEvent, useContext, useState } from 'react'
 
-import { ArrowUp, File as FileIcon, Paperclip, Square, X } from '../../../../icons/index.js'
+import { ArrowUp, File as FileIcon, Plus, Square, X } from '../../../../icons/index.js'
 import { Button } from '../../../actions/button/button.js'
 import { Field } from '../../../fields/field/field.js'
 import { assertDefined } from '../../../internal/helpers/assert-defined.js'
@@ -17,9 +10,9 @@ import { useMessages } from '../../../internal/i18n/messages.js'
 import { composerContext, type ComposerState } from '../context.js'
 import { messages } from '../messages.js'
 import type {
+  ComposerAddProps,
   ComposerAttachmentProps,
   ComposerAttachmentsProps,
-  ComposerAttachProps,
   ComposerInputProps,
   ComposerProps,
   ComposerSubmitProps,
@@ -171,53 +164,28 @@ export const ComposerSubmit = forwardRef<HTMLButtonElement, ComposerSubmitProps>
   },
 )
 
-export const ComposerAttach = forwardRef<HTMLButtonElement, ComposerAttachProps>(
-  function ComposerAttach(
-    { accept, className, disabled, label, multiple = true, onFiles, ...props },
-    ref,
-  ) {
-    const text = useMessages(messages)
-    const composer = useComposer('Attach')
-    const input = useRef<HTMLInputElement>(null)
+export const ComposerAdd = forwardRef<HTMLButtonElement, ComposerAddProps>(function ComposerAdd(
+  { children, className, disabled, label, ...props },
+  ref,
+) {
+  const text = useMessages(messages)
+  const composer = useComposer('Add')
 
-    return (
-      <>
-        <Button
-          {...props}
-          ref={ref}
-          aria-label={label ?? text.attach}
-          className={classNames('m4x-composer__attach', className)}
-          disabled={disabled ?? composer.disabled}
-          size="icon-small"
-          type="button"
-          variant="ghost"
-          onClick={() => {
-            input.current?.click()
-          }}
-        >
-          <Paperclip aria-hidden="true" />
-        </Button>
-        <input
-          ref={input}
-          hidden
-          multiple={multiple}
-          tabIndex={-1}
-          type="file"
-          {...omitUndefined({ accept })}
-          onChange={(event) => {
-            const files = Array.from(event.currentTarget.files ?? [])
-
-            event.currentTarget.value = ''
-
-            if (files.length > 0) {
-              onFiles(files)
-            }
-          }}
-        />
-      </>
-    )
-  },
-)
+  return (
+    <Button
+      {...props}
+      ref={ref}
+      aria-label={label ?? text.add}
+      className={classNames('m4x-composer__add', className)}
+      disabled={disabled ?? composer.disabled}
+      size="icon-small"
+      type="button"
+      variant="ghost"
+    >
+      {children ?? <Plus aria-hidden="true" />}
+    </Button>
+  )
+})
 
 export const ComposerAttachments = forwardRef<HTMLUListElement, ComposerAttachmentsProps>(
   function ComposerAttachments({ className, ...props }, ref) {

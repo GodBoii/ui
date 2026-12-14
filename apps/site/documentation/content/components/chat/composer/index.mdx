@@ -1,7 +1,7 @@
 ---
 title: Composer
-description: Where a message is written and sent, with attachments and a stop button for answers on their way.
-tags: [chat, input, prompt, send, attachments, textarea]
+description: Where a message is written and sent, with slots for the controls that your app chooses.
+tags: [chat, input, prompt, send, attachments, textarea, slots]
 ---
 
 ## Usage
@@ -31,9 +31,15 @@ The text is uncontrolled by default. Hold it yourself with `value` and `onValueC
 
 Set `busy` while an answer is being produced. The send button becomes a stop button that calls `onStop`, and Enter sends nothing until the answer ends. People can keep writing the next message meanwhile.
 
+## Your controls
+
+The composer gives the layout and the slots, and what goes in them is yours. Below the field there is a row, `Composer.Actions`, that holds any controls you put in it, in the order you put them: a plus, a button that turns on web search, a model picker, a microphone. Only the send button keeps its place, at the end.
+
+`Composer.Add` is a button with a plus, ready for the most common one. It does nothing by itself: give it an `onClick`, or make it the trigger of a [Dropdown menu](/documentation/components/dropdown-menu) with the options your app has, such as uploading a file or taking a screenshot. Give it `children` to draw something other than the plus.
+
 ## Attachments
 
-`Composer.Attach` opens the file picker and hands the files to `onFiles`. The composer does not store files: keep them in your state, show them with `Composer.Attachments` and `Composer.Attachment`, and send them with the text in `onSubmit`.
+The composer does not store files. Keep them in your state, show them above the field with `Composer.Attachments` and `Composer.Attachment`, and send them with the text in `onSubmit`.
 
 ## Anatomy
 
@@ -42,7 +48,7 @@ Set `busy` while an answer is being produced. The send button becomes a stop but
   <Composer.Input />
   <Composer.Actions>
     <Composer.Submit />
-    <Composer.Attach />
+    <Composer.Add />
   </Composer.Actions>
   <Composer.Attachments>
     <Composer.Attachment />
@@ -64,11 +70,17 @@ While `busy`, the button stops the answer. Send something, then press stop.
 
 <Demo name="busy" />
 
-### Attachments
+### A menu behind the plus
 
-Attach files, remove them, and send with no text.
+The plus opens a menu of your own. Here it picks files, which are listed above the field and can be sent with no text.
 
 <Demo name="attachments" />
+
+### Other controls
+
+The row holds what your app needs. Here, a plus and a button that turns on a search.
+
+<Demo name="controls" />
 
 ### Controlled
 
@@ -92,7 +104,7 @@ It accepts the attributes of a `textarea`, except the ones the composer owns: `v
 
 ### Composer.Actions, Composer.Attachments
 
-They accept the attributes of a `div` and a `ul`.
+They accept the attributes of a `div` and a `ul`. The actions are a row of whatever you put in it.
 
 ### Composer.Submit
 
@@ -100,11 +112,11 @@ It accepts the attributes of a `button`. It is disabled while there is nothing t
 
 <ApiProps of="Composer.Submit" />
 
-### Composer.Attach
+### Composer.Add
 
-It accepts the attributes of a `button`.
+It accepts the attributes of a `button`, and its ref reaches the button, so it can be the trigger of a menu.
 
-<ApiProps of="Composer.Attach" />
+<ApiProps of="Composer.Add" />
 
 ### Composer.Attachment
 
@@ -129,4 +141,5 @@ It accepts the attributes of an `li`.
 
 - The send button changes its accessible name to `Stop` while busy, so the change is announced when it takes the focus.
 - Each attachment has a remove button named after the file.
+- The plus is named `Add` in the language of the page. Give a more exact `label` when it does one thing, such as `Attach a file`.
 - The button names, the placeholder, and the field name follow the language of the page.

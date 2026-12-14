@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+
+import { Button } from '../../actions/button/button.js'
+import { DropdownMenu } from '../../overlays/dropdown-menu/dropdown-menu.js'
 
 import { Composer } from './composer.js'
 
@@ -82,12 +85,13 @@ export const Attachments: StoryCase = {
     docs: {
       description: {
         story:
-          'The files travel with the message, so `allowEmpty` lets someone send them without text.',
+          'The plus opens a menu that is yours. Here it picks files, which travel with the message, so `allowEmpty` lets someone send them without text.',
       },
     },
   },
   render: (args) => {
     const [files, setFiles] = useState<string[]>(['report-q1.pdf'])
+    const picker = useRef<HTMLInputElement>(null)
 
     return (
       <Composer {...args} allowEmpty={files.length > 0}>
@@ -106,11 +110,68 @@ export const Attachments: StoryCase = {
         )}
         <Composer.Input />
         <Composer.Actions>
-          <Composer.Attach
-            onFiles={(chosen) => {
-              setFiles([...files, ...chosen.map((file) => file.name)])
+          <DropdownMenu>
+            <DropdownMenu.Trigger>
+              <Composer.Add label="Add" />
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Content side="top">
+              <DropdownMenu.Item
+                onClick={() => {
+                  picker.current?.click()
+                }}
+              >
+                Upload files
+              </DropdownMenu.Item>
+              <DropdownMenu.Item>Take a screenshot</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu>
+          <input
+            ref={picker}
+            hidden
+            multiple
+            type="file"
+            onChange={(event) => {
+              setFiles([
+                ...files,
+                ...Array.from(event.currentTarget.files ?? []).map((file) => file.name),
+              ])
+              event.currentTarget.value = ''
             }}
           />
+          <Composer.Submit />
+        </Composer.Actions>
+      </Composer>
+    )
+  },
+}
+
+export const Controls: StoryCase = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The row below the field holds whatever controls your app needs, in any order. Only the send button keeps its place, at the end.',
+      },
+    },
+  },
+  render: (args) => {
+    const [search, setSearch] = useState(false)
+
+    return (
+      <Composer {...args}>
+        <Composer.Input />
+        <Composer.Actions>
+          <Composer.Add onClick={() => undefined} />
+          <Button
+            aria-pressed={search}
+            size="small"
+            variant={search ? 'secondary' : 'ghost'}
+            onClick={() => {
+              setSearch(!search)
+            }}
+          >
+            Search the web
+          </Button>
           <Composer.Submit />
         </Composer.Actions>
       </Composer>

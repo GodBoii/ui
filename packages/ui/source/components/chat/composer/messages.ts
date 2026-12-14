@@ -5,7 +5,7 @@ export interface Texts {
   placeholder: string
   send: string
   stop: string
-  attach: string
+  add: string
   remove: (name: string) => string
 }
 
@@ -15,7 +15,7 @@ export const messages: Messages<Texts> = {
     placeholder: 'اكتب رسالة…',
     send: 'إرسال',
     stop: 'إيقاف',
-    attach: 'إرفاق ملفات',
+    add: 'إضافة',
     remove: (name: string) => `إزالة ${name}`,
   },
   de: {
@@ -23,7 +23,7 @@ export const messages: Messages<Texts> = {
     placeholder: 'Nachricht schreiben …',
     send: 'Senden',
     stop: 'Stopp',
-    attach: 'Dateien anhängen',
+    add: 'Hinzufügen',
     remove: (name: string) => `${name} entfernen`,
   },
   en: {
@@ -31,7 +31,7 @@ export const messages: Messages<Texts> = {
     placeholder: 'Write a message…',
     send: 'Send',
     stop: 'Stop',
-    attach: 'Attach files',
+    add: 'Add',
     remove: (name: string) => `Remove ${name}`,
   },
   es: {
@@ -39,7 +39,7 @@ export const messages: Messages<Texts> = {
     placeholder: 'Escribe un mensaje…',
     send: 'Enviar',
     stop: 'Detener',
-    attach: 'Adjuntar archivos',
+    add: 'Añadir',
     remove: (name: string) => `Quitar ${name}`,
   },
   fr: {
@@ -47,7 +47,7 @@ export const messages: Messages<Texts> = {
     placeholder: 'Écrire un message…',
     send: 'Envoyer',
     stop: 'Arrêter',
-    attach: 'Joindre des fichiers',
+    add: 'Ajouter',
     remove: (name: string) => `Retirer ${name}`,
   },
   it: {
@@ -55,7 +55,7 @@ export const messages: Messages<Texts> = {
     placeholder: 'Scrivi un messaggio…',
     send: 'Invia',
     stop: 'Interrompi',
-    attach: 'Allega file',
+    add: 'Aggiungi',
     remove: (name: string) => `Rimuovi ${name}`,
   },
   ja: {
@@ -63,7 +63,7 @@ export const messages: Messages<Texts> = {
     placeholder: 'メッセージを入力…',
     send: '送信',
     stop: '停止',
-    attach: 'ファイルを添付',
+    add: '追加',
     remove: (name: string) => `${name}を削除`,
   },
   ko: {
@@ -71,7 +71,7 @@ export const messages: Messages<Texts> = {
     placeholder: '메시지 입력…',
     send: '보내기',
     stop: '중지',
-    attach: '파일 첨부',
+    add: '추가',
     remove: (name: string) => `${name} 제거`,
   },
   'pt-BR': {
@@ -79,7 +79,7 @@ export const messages: Messages<Texts> = {
     placeholder: 'Escreva uma mensagem…',
     send: 'Enviar',
     stop: 'Parar',
-    attach: 'Anexar arquivos',
+    add: 'Adicionar',
     remove: (name: string) => `Remover ${name}`,
   },
   ru: {
@@ -87,7 +87,7 @@ export const messages: Messages<Texts> = {
     placeholder: 'Напишите сообщение…',
     send: 'Отправить',
     stop: 'Остановить',
-    attach: 'Прикрепить файлы',
+    add: 'Добавить',
     remove: (name: string) => `Удалить ${name}`,
   },
   'zh-CN': {
@@ -95,7 +95,7 @@ export const messages: Messages<Texts> = {
     placeholder: '输入消息…',
     send: '发送',
     stop: '停止',
-    attach: '添加附件',
+    add: '添加',
     remove: (name: string) => `移除 ${name}`,
   },
 }
