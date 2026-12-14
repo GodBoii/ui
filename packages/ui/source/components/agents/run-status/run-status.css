@@ -20,5 +20,24 @@
 
   .m4x-run-status__stop {
     margin-inline-start: var(--m4x-spacing-2);
+    animation: m4x-run-status-stop-enter var(--m4x-duration-enter) var(--m4x-easing-spring) both;
+  }
+
+  @keyframes m4x-run-status-stop-enter {
+    from {
+      opacity: 0;
+      transform: translateX(var(--m4x-spacing-1));
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-run-status__stop {
+      animation: none;
+    }
   }
 }

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
 
 import { RefreshCw, ThumbsDown, ThumbsUp } from '../../../icons/index.js'
 import { Button } from '../../actions/button/button.js'
@@ -30,6 +31,11 @@ const meta = {
       control: 'inline-radio',
       description: 'Whether the content sits on a surface or on the page.',
       options: ['bubble', 'plain'],
+    },
+    presence: {
+      control: 'inline-radio',
+      description: 'Whether the message is leaving the conversation.',
+      options: ['present', 'exiting'],
     },
   },
   args: { from: 'other', variant: 'bubble' },
@@ -102,6 +108,61 @@ export const Sides: StoryCase = {
   ),
 }
 
+export const Presence: StoryCase = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Mount the notice to see it enter, then remove it and bring it back to see both motions.',
+      },
+    },
+  },
+  render: () => {
+    const [visible, setVisible] = useState(true)
+    const [presence, setPresence] = useState<'present' | 'exiting'>('present')
+
+    return (
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 16,
+          inlineSize: 'min(32rem, 90vw)',
+        }}
+      >
+        <Button
+          size="small"
+          style={{ alignSelf: 'flex-start' }}
+          variant="outline"
+          onClick={() => {
+            if (visible) {
+              setPresence('exiting')
+            } else {
+              setPresence('present')
+              setVisible(true)
+            }
+          }}
+        >
+          {visible ? 'Remove notice' : 'Show notice'}
+        </Button>
+        {visible && (
+          <Message
+            from="system"
+            onExitComplete={() => {
+              setVisible(false)
+            }}
+            presence={presence}
+          >
+            <Message.Body>
+              <Message.Content>Ada left the conversation</Message.Content>
+            </Message.Body>
+          </Message>
+        )}
+      </div>
+    )
+  },
+}
+
 export const Plain: StoryCase = {
   args: { variant: 'plain' },
   parameters: {
@@ -133,7 +194,7 @@ export const Actions: StoryCase = {
     docs: {
       description: {
         story:
-          'The actions appear when the message is hovered or holds the focus, and stay visible without a pointer.',
+          'The actions appear when the message is hovered or holds the focus, and a highlight follows each action. They stay visible without a pointer.',
       },
     },
   },

@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
 import { Message, type MessagePart } from '../../../../source/components/chat/message/index.js'
@@ -33,6 +34,30 @@ describe('Message', () => {
 
     expect(screen.getByText('Hello')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Copy' })).toBeInTheDocument()
+  })
+
+  it('moves one animated highlight between hovered actions', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <Message.Actions>
+        <button type="button">Copy</button>
+        <button type="button">Delete</button>
+      </Message.Actions>,
+    )
+    const copy = screen.getByRole('button', { name: 'Copy' })
+    const deleteButton = screen.getByRole('button', { name: 'Delete' })
+
+    expect(container.querySelectorAll('.m4x-animated-highlight')).toHaveLength(1)
+
+    await user.hover(copy)
+
+    expect(copy).toHaveAttribute('data-highlighted')
+    expect(deleteButton).not.toHaveAttribute('data-highlighted')
+
+    await user.hover(deleteButton)
+
+    expect(deleteButton).toHaveAttribute('data-highlighted')
+    expect(copy).not.toHaveAttribute('data-highlighted')
   })
 
   describe('Parts', () => {

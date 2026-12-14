@@ -6,6 +6,9 @@ export type MessageFrom = 'self' | 'other' | 'system'
 /** `bubble` puts the content on a surface. `plain` leaves it on the page, as most assistants do. */
 export type MessageVariant = 'bubble' | 'plain'
 
+/** Whether a message is present or leaving the conversation. */
+export type MessagePresence = 'present' | 'exiting'
+
 /** Props for {@link Message}, in addition to native `div` attributes. */
 export type MessageProps = HTMLAttributes<HTMLDivElement> & {
   /**
@@ -18,6 +21,10 @@ export type MessageProps = HTMLAttributes<HTMLDivElement> & {
    * @default `'bubble'`
    */
   variant?: MessageVariant | undefined
+  /** Whether the message is leaving. Keep it mounted until its opacity transition ends. */
+  presence?: MessagePresence | undefined
+  /** Called when the exit motion finishes, so the parent can remove the message. */
+  onExitComplete?: (() => void) | undefined
 }
 
 /** Props for {@link Message.Time}, in addition to native `time` attributes. */

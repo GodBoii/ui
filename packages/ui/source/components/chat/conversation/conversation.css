@@ -23,9 +23,9 @@
     block-size: 0;
     margin-block-start: calc(var(--m4x-spacing-4) * -1);
     transition:
-      opacity var(--m4x-duration-enter) var(--m4x-easing-standard),
-      translate var(--m4x-duration-enter) var(--m4x-easing-standard),
-      visibility var(--m4x-duration-enter) var(--m4x-easing-standard);
+      opacity var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate),
+      translate var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate),
+      visibility var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate);
   }
 
   .m4x-conversation__scroll[data-hidden] {
@@ -33,6 +33,7 @@
     opacity: 0;
     translate: 0 var(--m4x-spacing-2);
     transition-duration: var(--m4x-duration-exit);
+    transition-timing-function: var(--m4x-easing-emphasized-accelerate);
   }
 
   .m4x-conversation__scroll-button {

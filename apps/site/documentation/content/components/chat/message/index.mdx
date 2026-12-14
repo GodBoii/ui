@@ -67,7 +67,7 @@ An avatar, a header with the time, and the content.
 
 ### Sides
 
-`self` sits at the end in the primary color, `other` at the start, and `system` is centered and quiet.
+`self` sits at the end in the primary color, `other` at the start, and `system` is centered and quiet. Remove and restore the notice to see its exit and entrance.
 
 <Demo name="sides" />
 
@@ -79,7 +79,7 @@ The content stays on the page, without a surface.
 
 ### Actions
 
-The actions appear when the message is hovered or holds the focus, and are always visible without a pointer.
+The actions appear when the message is hovered or holds the focus. The highlight follows the hovered action or the action with keyboard focus, and the row is always visible without a pointer.
 
 <Demo name="actions" />
 
@@ -135,4 +135,7 @@ It accepts the attributes of a `div`. It is generic: pass the type of your parts
 
 - Actions stay reachable by keyboard: they appear when anything inside the message has the focus.
 - `Message.Time` is a `time` element with its machine-readable `datetime`.
+- New messages settle into the conversation when they mount. Set `presence="exiting"` to animate a
+  message away, then remove it from the list in `onExitComplete`. The callback runs immediately
+  when reduced motion is enabled.
 - Give each action button an accessible name, since they usually show only an icon.

@@ -9,6 +9,24 @@
     min-inline-size: 0;
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);
+    transition:
+      opacity var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate),
+      transform var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate);
+  }
+
+  @starting-style {
+    .m4x-message:not([data-presence='exiting']) {
+      opacity: 0;
+      transform: translateY(var(--m4x-spacing-2)) scale(0.985);
+    }
+  }
+
+  .m4x-message[data-presence='exiting'] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(calc(var(--m4x-spacing-1) * -1)) scale(0.985);
+    transition-duration: var(--m4x-duration-exit);
+    transition-timing-function: var(--m4x-easing-emphasized-accelerate);
   }
 
   .m4x-message[data-from='self'] {
@@ -128,11 +146,18 @@
   }
 
   .m4x-message__actions {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: center;
     gap: var(--m4x-spacing-1);
     opacity: 0;
     transition: opacity var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-message__actions > :not(.m4x-animated-highlight) {
+    position: relative;
+    z-index: 1;
   }
 
   .m4x-message:hover .m4x-message__actions,
@@ -148,8 +173,20 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .m4x-message,
     .m4x-message__actions {
       transition: none;
+    }
+
+    .m4x-message[data-presence='exiting'] {
+      transform: none;
+    }
+
+    @starting-style {
+      .m4x-message:not([data-presence='exiting']) {
+        opacity: 1;
+        transform: none;
+      }
     }
   }
 }

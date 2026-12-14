@@ -1,14 +1,20 @@
+import { useReducedMotion } from 'motion/react'
 import {
   forwardRef,
   Fragment,
   type HTMLAttributes,
   type ReactElement,
+  useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useRef,
 } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useLocale } from '../../../internal/i18n/context.js'
+import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
+import { useHighlightTarget } from '../../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { renderersContext } from '../context.js'
 import { builtIn, lookupOf, renderPart } from '../helpers/renderers.js'
 import type {
@@ -21,16 +27,51 @@ import type {
 } from '../types.js'
 
 export const MessageRoot = forwardRef<HTMLDivElement, MessageProps>(function MessageRoot(
-  { className, from = 'other', variant = 'bubble', ...props },
+  {
+    className,
+    from = 'other',
+    onExitComplete,
+    onTransitionEnd,
+    presence = 'present',
+    variant = 'bubble',
+    ...props
+  },
   ref,
 ) {
+  const reduceMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (presence !== 'exiting' || !reduceMotion || !onExitComplete) {
+      return undefined
+    }
+
+    const frame = requestAnimationFrame(onExitComplete)
+
+    return () => {
+      cancelAnimationFrame(frame)
+    }
+  }, [onExitComplete, presence, reduceMotion])
+
   return (
     <div
       {...props}
       ref={ref}
       className={classNames('m4x-message', className)}
       data-from={from}
+      data-presence={presence}
       data-variant={variant}
+      inert={presence === 'exiting'}
+      onTransitionEnd={(event) => {
+        onTransitionEnd?.(event)
+
+        if (
+          presence === 'exiting' &&
+          event.target === event.currentTarget &&
+          event.propertyName === 'opacity'
+        ) {
+          onExitComplete?.()
+        }
+      }}
     />
   )
 })
@@ -48,7 +89,44 @@ export const MessageAvatar = section('avatar')
 export const MessageBody = section('body')
 export const MessageHeader = section('header')
 export const MessageContent = section('content')
-export const MessageActions = section('actions')
+
+export const MessageActions = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
+  function MessageActions({ children, className, ...props }, ref) {
+    const container = useRef<HTMLDivElement>(null)
+    const highlight = useHighlightTarget({
+      containerRef: container,
+      enabled: true,
+      selector: 'button, a[href], [role="button"]',
+    })
+    const attach = useCallback(
+      (element: HTMLDivElement | null) => {
+        container.current = element
+
+        if (typeof ref === 'function') {
+          ref(element)
+        } else if (ref) {
+          ref.current = element
+        }
+      },
+      [ref],
+    )
+
+    return (
+      <div
+        {...props}
+        ref={attach}
+        className={classNames('m4x-message__actions', className)}
+        onBlurCapture={highlight.handleBlurCapture}
+        onFocusCapture={highlight.handleFocusCapture}
+        onPointerLeave={highlight.handlePointerLeave}
+        onPointerOver={highlight.handlePointerOver}
+      >
+        <AnimatedHighlight followTargetShape />
+        {children}
+      </div>
+    )
+  },
+)
 
 export const MessageTime = forwardRef<HTMLTimeElement, MessageTimeProps>(function MessageTime(
   { className, format = { timeStyle: 'short' }, locale, value, ...props },
