@@ -13,7 +13,15 @@ import type { ConversationProps, ConversationScrollButtonProps } from '../types.
 
 export const ConversationRoot = forwardRef<HTMLDivElement, ConversationProps>(
   function ConversationRoot(
-    { children, className, label, onAtBottomChange, smooth = true, ...props },
+    {
+      'aria-label': ariaLabel,
+      children,
+      className,
+      label,
+      onAtBottomChange,
+      smooth = true,
+      ...props
+    },
     ref,
   ) {
     const text = useMessages(messages)
@@ -40,7 +48,7 @@ export const ConversationRoot = forwardRef<HTMLDivElement, ConversationProps>(
           {...props}
           ref={attach}
           role="log"
-          aria-label={label ?? text.label}
+          aria-label={ariaLabel ?? label ?? text.label}
           className={classNames('m4x-conversation', className)}
         >
           <div ref={contentRef} className="m4x-conversation__content">
@@ -55,7 +63,7 @@ export const ConversationRoot = forwardRef<HTMLDivElement, ConversationProps>(
 export const ConversationScrollButton = forwardRef<
   HTMLButtonElement,
   ConversationScrollButtonProps
->(function ConversationScrollButton({ className, label, ...props }, ref) {
+>(function ConversationScrollButton({ 'aria-label': ariaLabel, className, label, ...props }, ref) {
   const text = useMessages(messages)
   const { atBottom, scrollToBottom } = assertDefined(
     useContext(conversationContext),
@@ -67,7 +75,7 @@ export const ConversationScrollButton = forwardRef<
       <Button
         {...props}
         ref={ref}
-        aria-label={label ?? text.scrollToBottom}
+        aria-label={ariaLabel ?? label ?? text.scrollToBottom}
         className={classNames('m4x-conversation__scroll-button', className)}
         size="icon"
         variant="outline"

@@ -54,7 +54,7 @@ export type ComposerInputProps = Omit<
   TextareaHTMLAttributes<HTMLTextAreaElement>,
   'defaultValue' | 'disabled' | 'onChange' | 'rows' | 'value'
 > & {
-  /** Accessible name of the field. Defaults to the translated `Message`. */
+  /** Accessible name of the field. `aria-label` takes precedence; defaults to the translated `Message`. */
   label?: string | undefined
 }
 
@@ -63,13 +63,13 @@ export type ComposerSubmitProps = Omit<
   ButtonProps,
   'children' | 'onClick' | 'size' | 'type' | 'variant'
 > & {
-  /** Accessible name of the button while it sends. Defaults to the translated `Send`. */
+  /** Accessible name of the button while it sends. `aria-label` takes precedence; defaults to the translated `Send`. */
   label?: string | undefined
-  /** Accessible name of the button while it stops. Defaults to the translated `Stop`. */
+  /** Accessible name of the button while it stops. `aria-label` takes precedence; defaults to the translated `Stop`. */
   stopLabel?: string | undefined
 }
 
-/** Props for {@link Composer.Add}, in addition to native `button` attributes. */
+/** Props for {@link Composer.Add}, in addition to native `button` attributes. `aria-label` takes precedence over `label`. */
 export type ComposerAddProps = Omit<ButtonProps, 'size' | 'type' | 'variant'> & {
   /** Accessible name of the button. Defaults to the translated `Add`. */
   label?: string | undefined

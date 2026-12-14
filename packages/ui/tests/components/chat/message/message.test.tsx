@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { Message, type MessagePart } from '../../../../source/components/chat/message/index.js'
 import { LocaleProvider } from '../../../../source/components/content/locale-provider/index.js'
@@ -16,6 +16,39 @@ describe('Message', () => {
 
     expect(screen.getByTestId('message')).toHaveAttribute('data-from', 'self')
     expect(screen.getByTestId('message')).toHaveAttribute('data-variant', 'plain')
+  })
+
+  it('waits for its exit opacity transition before calling the completion handlers', () => {
+    const onExitComplete = vi.fn()
+    const onTransitionEnd = vi.fn()
+    const { rerender } = render(
+      <Message
+        data-testid="message"
+        onExitComplete={onExitComplete}
+        onTransitionEnd={onTransitionEnd}
+      />,
+    )
+    const message = screen.getByTestId('message')
+
+    rerender(
+      <Message
+        data-testid="message"
+        onExitComplete={onExitComplete}
+        onTransitionEnd={onTransitionEnd}
+        presence="exiting"
+      />,
+    )
+
+    expect(message).toHaveAttribute('inert')
+
+    fireEvent.transitionEnd(message, { propertyName: 'transform' })
+
+    expect(onExitComplete).not.toHaveBeenCalled()
+
+    fireEvent.transitionEnd(message, { propertyName: 'opacity' })
+
+    expect(onExitComplete).toHaveBeenCalledOnce()
+    expect(onTransitionEnd).toHaveBeenCalledTimes(2)
   })
 
   it('composes its parts', () => {
@@ -38,8 +71,17 @@ describe('Message', () => {
 
   it('moves one animated highlight between hovered actions', async () => {
     const user = userEvent.setup()
+    const onBlurCapture = vi.fn()
+    const onFocusCapture = vi.fn()
+    const onPointerLeave = vi.fn()
+    const onPointerOver = vi.fn()
     const { container } = render(
-      <Message.Actions>
+      <Message.Actions
+        onBlurCapture={onBlurCapture}
+        onFocusCapture={onFocusCapture}
+        onPointerLeave={onPointerLeave}
+        onPointerOver={onPointerOver}
+      >
         <button type="button">Copy</button>
         <button type="button">Delete</button>
       </Message.Actions>,
@@ -53,11 +95,20 @@ describe('Message', () => {
 
     expect(copy).toHaveAttribute('data-highlighted')
     expect(deleteButton).not.toHaveAttribute('data-highlighted')
+    expect(onPointerOver).toHaveBeenCalled()
 
     await user.hover(deleteButton)
 
     expect(deleteButton).toHaveAttribute('data-highlighted')
     expect(copy).not.toHaveAttribute('data-highlighted')
+
+    await user.unhover(deleteButton)
+    await user.tab()
+    await user.tab()
+
+    expect(onPointerLeave).toHaveBeenCalled()
+    expect(onFocusCapture).toHaveBeenCalled()
+    expect(onBlurCapture).toHaveBeenCalled()
   })
 
   describe('Parts', () => {

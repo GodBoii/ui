@@ -38,6 +38,17 @@ describe('Conversation', () => {
     expect(screen.getByRole('log', { name: 'Support chat' })).toBeInTheDocument()
   })
 
+  it('lets native accessible names take precedence over label props', () => {
+    render(
+      <Conversation aria-label="Messages from Ada" label="Support chat">
+        <Conversation.ScrollButton aria-label="Jump to newest" label="Go to latest" />
+      </Conversation>,
+    )
+
+    expect(screen.getByRole('log', { name: 'Messages from Ada' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Jump to newest', hidden: true })).toBeInTheDocument()
+  })
+
   it('forwards its ref to the element that scrolls', () => {
     let element: HTMLDivElement | null = null
     render(

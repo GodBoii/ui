@@ -97,7 +97,10 @@ export const ComposerRoot = forwardRef<HTMLFormElement, ComposerProps>(function 
 })
 
 export const ComposerInput = forwardRef<HTMLTextAreaElement, ComposerInputProps>(
-  function ComposerInput({ className, label, onKeyDown, placeholder, ...props }, ref) {
+  function ComposerInput(
+    { 'aria-label': ariaLabel, className, label, onKeyDown, placeholder, ...props },
+    ref,
+  ) {
     const text = useMessages(messages)
     const composer = useComposer('Input')
 
@@ -120,7 +123,7 @@ export const ComposerInput = forwardRef<HTMLTextAreaElement, ComposerInputProps>
       <textarea
         {...omitUndefined(props)}
         ref={ref}
-        aria-label={label ?? text.label}
+        aria-label={ariaLabel ?? label ?? text.label}
         className={classNames('m4x-field__control', 'm4x-composer__input', className)}
         disabled={composer.disabled}
         placeholder={placeholder ?? text.placeholder}
@@ -142,7 +145,7 @@ export const ComposerActions = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDiv
 )
 
 export const ComposerSubmit = forwardRef<HTMLButtonElement, ComposerSubmitProps>(
-  function ComposerSubmit({ className, label, stopLabel, ...props }, ref) {
+  function ComposerSubmit({ 'aria-label': ariaLabel, className, label, stopLabel, ...props }, ref) {
     const text = useMessages(messages)
     const composer = useComposer('Submit')
 
@@ -151,7 +154,7 @@ export const ComposerSubmit = forwardRef<HTMLButtonElement, ComposerSubmitProps>
         disabled={composer.busy ? false : !composer.canSubmit}
         {...props}
         ref={ref}
-        aria-label={composer.busy ? (stopLabel ?? text.stop) : (label ?? text.send)}
+        aria-label={ariaLabel ?? (composer.busy ? (stopLabel ?? text.stop) : (label ?? text.send))}
         className={classNames('m4x-composer__submit', className)}
         size="icon"
         type={composer.busy ? 'button' : 'submit'}
@@ -165,7 +168,7 @@ export const ComposerSubmit = forwardRef<HTMLButtonElement, ComposerSubmitProps>
 )
 
 export const ComposerAdd = forwardRef<HTMLButtonElement, ComposerAddProps>(function ComposerAdd(
-  { children, className, disabled, label, ...props },
+  { 'aria-label': ariaLabel, children, className, disabled, label, ...props },
   ref,
 ) {
   const text = useMessages(messages)
@@ -175,7 +178,7 @@ export const ComposerAdd = forwardRef<HTMLButtonElement, ComposerAddProps>(funct
     <Button
       {...props}
       ref={ref}
-      aria-label={label ?? text.add}
+      aria-label={ariaLabel ?? label ?? text.add}
       className={classNames('m4x-composer__add', className)}
       disabled={disabled ?? composer.disabled}
       size="icon-small"

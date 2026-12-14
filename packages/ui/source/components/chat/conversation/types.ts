@@ -8,7 +8,7 @@ export type ConversationProps = Omit<ScrollAreaProps, 'orientation'> & {
    */
   onAtBottomChange?: ((atBottom: boolean) => void) | undefined
   /**
-   * Accessible name of the conversation. Defaults to the translated `Conversation`.
+   * Accessible name of the conversation. `aria-label` takes precedence; defaults to the translated `Conversation`.
    */
   label?: string | undefined
   /**
@@ -25,7 +25,7 @@ export type ConversationScrollButtonProps = Omit<
   'children' | 'onClick' | 'size' | 'variant'
 > & {
   /**
-   * Accessible name of the button. Defaults to the translated `Scroll to the latest message`.
+   * Accessible name of the button. `aria-label` takes precedence; defaults to the translated `Scroll to the latest message`.
    */
   label?: string | undefined
 }

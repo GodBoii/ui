@@ -158,6 +158,22 @@ describe('Composer', () => {
     expect(screen.getByRole('textbox', { name: 'Question' })).toHaveAttribute('placeholder', 'Ask')
   })
 
+  it('lets native accessible names take precedence over its label props', () => {
+    render(
+      <Composer defaultValue="Hi" onSubmit={vi.fn()}>
+        <Composer.Input aria-label="Question for Ada" label="Question" />
+        <Composer.Actions>
+          <Composer.Add aria-label="Attach a document" label="Add" />
+          <Composer.Submit aria-label="Send this question" label="Send" />
+        </Composer.Actions>
+      </Composer>,
+    )
+
+    expect(screen.getByRole('textbox', { name: 'Question for Ada' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Attach a document' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Send this question' })).toBeInTheDocument()
+  })
+
   it('has a plus button that does what your app says', async () => {
     const user = userEvent.setup()
     const onClick = vi.fn()

@@ -91,7 +91,10 @@ export const MessageHeader = section('header')
 export const MessageContent = section('content')
 
 export const MessageActions = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
-  function MessageActions({ children, className, ...props }, ref) {
+  function MessageActions(
+    { children, className, onBlurCapture, onFocusCapture, onPointerLeave, onPointerOver, ...props },
+    ref,
+  ) {
     const container = useRef<HTMLDivElement>(null)
     const highlight = useHighlightTarget({
       containerRef: container,
@@ -116,10 +119,22 @@ export const MessageActions = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivE
         {...props}
         ref={attach}
         className={classNames('m4x-message__actions', className)}
-        onBlurCapture={highlight.handleBlurCapture}
-        onFocusCapture={highlight.handleFocusCapture}
-        onPointerLeave={highlight.handlePointerLeave}
-        onPointerOver={highlight.handlePointerOver}
+        onBlurCapture={(event) => {
+          onBlurCapture?.(event)
+          highlight.handleBlurCapture(event)
+        }}
+        onFocusCapture={(event) => {
+          onFocusCapture?.(event)
+          highlight.handleFocusCapture(event)
+        }}
+        onPointerLeave={(event) => {
+          onPointerLeave?.(event)
+          highlight.handlePointerLeave()
+        }}
+        onPointerOver={(event) => {
+          onPointerOver?.(event)
+          highlight.handlePointerOver(event)
+        }}
       >
         <AnimatedHighlight followTargetShape />
         {children}
