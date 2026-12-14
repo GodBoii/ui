@@ -1,0 +1,56 @@
+@layer m4x {
+  .m4x-quote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-4);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-quote--surface {
+    padding: var(--m4x-spacing-6);
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-xl);
+    background: var(--m4x-color-surface-raised);
+  }
+
+  .m4x-quote--featured {
+    gap: var(--m4x-spacing-6);
+    padding-inline-start: var(--m4x-spacing-6);
+    border-inline-start: var(--m4x-border-width) solid var(--m4x-color-border-strong);
+  }
+
+  .m4x-quote__text {
+    margin: 0;
+    font-size: var(--m4x-font-size-lg);
+    line-height: var(--m4x-line-height-relaxed);
+  }
+
+  .m4x-quote--featured .m4x-quote__text {
+    font-size: var(--m4x-font-size-2xl);
+    line-height: var(--m4x-line-height-tight);
+  }
+
+  .m4x-quote__attribution {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--m4x-spacing-1) var(--m4x-spacing-3);
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-quote__author {
+    color: var(--m4x-color-text);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-quote__detail,
+  .m4x-quote__source {
+    font-style: normal;
+  }
+}

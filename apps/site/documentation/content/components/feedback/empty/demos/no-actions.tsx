@@ -1,4 +1,5 @@
-import { Empty, SearchX } from '@dotm4x/ui'
+import { Empty } from '@dotm4x/ui'
+import { SearchX } from '@dotm4x/ui/icons'
 
 export default function NoActions() {
   return (

@@ -1,4 +1,5 @@
-import { CheckCircle, CircleX, Info, Timeline, TriangleAlert } from '@dotm4x/ui'
+import { Timeline } from '@dotm4x/ui'
+import { CheckCircle, CircleX, Info, TriangleAlert } from '@dotm4x/ui/icons'
 
 export default function Icons() {
   return (

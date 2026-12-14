@@ -1,4 +1,5 @@
-import { Badge, Check } from '@dotm4x/ui'
+import { Badge } from '@dotm4x/ui'
+import { Check } from '@dotm4x/ui/icons'
 
 export default function WithIcon() {
   return (

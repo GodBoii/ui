@@ -27,7 +27,7 @@ import {
   Sparkles,
   SquarePen,
   Users,
-} from '@dotm4x/ui'
+} from '@dotm4x/ui/icons'
 import type { ReactNode } from 'react'
 
 const sidebarIcons: { [name: string]: IconComponent | undefined } = {

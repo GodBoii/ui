@@ -1,4 +1,5 @@
-import { AtSign, Input, Search } from '@dotm4x/ui'
+import { Input } from '@dotm4x/ui'
+import { AtSign, Search } from '@dotm4x/ui/icons'
 
 export default function WithIcons() {
   return (

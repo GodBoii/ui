@@ -65,6 +65,7 @@ export const still: ReadonlySet<string> = new Set([
   'pager',
   'paragraph',
   'qr-code',
+  'quote',
   'separator',
   'shortcut',
   'shortcuts-dialog',

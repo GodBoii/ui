@@ -1,4 +1,5 @@
-import { Activity, Box, Home, Paragraph, Sidebar } from '@dotm4x/ui'
+import { Paragraph, Sidebar } from '@dotm4x/ui'
+import { Activity, Box, Home } from '@dotm4x/ui/icons'
 
 // `overlay` floats the expanded sidebar over the page, so the page never moves when it opens or closes.
 const frame = {

@@ -6,11 +6,10 @@ import {
   Heading,
   Inline,
   Paragraph,
-  Search,
   SegmentedControl,
-  ShoppingCart,
   Stack,
 } from '@dotm4x/ui'
+import { Search, ShoppingCart } from '@dotm4x/ui/icons'
 import type { ReactElement } from 'react'
 
 const products = [

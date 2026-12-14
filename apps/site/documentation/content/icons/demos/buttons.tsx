@@ -1,4 +1,5 @@
-import { ArrowRight, Bell, Button, Download, Plus, Settings } from '@dotm4x/ui'
+import { Button } from '@dotm4x/ui'
+import { ArrowRight, Bell, Download, Plus, Settings } from '@dotm4x/ui/icons'
 
 export default function Buttons() {
   return (

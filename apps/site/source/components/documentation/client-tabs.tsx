@@ -1,4 +1,5 @@
-import { Antigravity, Claude, Codex, Copilot, Cursor, Opencode, Tabs } from '@dotm4x/ui'
+import { Tabs } from '@dotm4x/ui'
+import { Antigravity, Claude, Codex, Copilot, Cursor, Opencode } from '@dotm4x/ui/icons'
 import type { ReactElement, ReactNode } from 'react'
 
 const clients = {

@@ -1,4 +1,5 @@
-import { Bold, Italic, Toggle, Underline } from '@dotm4x/ui'
+import { Toggle } from '@dotm4x/ui'
+import { Bold, Italic, Underline } from '@dotm4x/ui/icons'
 
 export default function IconOnly() {
   return (

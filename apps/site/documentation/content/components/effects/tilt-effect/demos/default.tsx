@@ -1,4 +1,5 @@
-import { Button, Card, Sparkles, TiltEffect } from '@dotm4x/ui'
+import { Button, Card, TiltEffect } from '@dotm4x/ui'
+import { Sparkles } from '@dotm4x/ui/icons'
 
 export default function Default() {
   return (

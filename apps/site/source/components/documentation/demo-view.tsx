@@ -1,4 +1,5 @@
-import { Button, Paragraph, SquarePen, Tabs, Tooltip } from '@dotm4x/ui'
+import { Button, Paragraph, Tabs, Tooltip } from '@dotm4x/ui'
+import { SquarePen } from '@dotm4x/ui/icons'
 import { lazy, type ReactElement, Suspense, useMemo } from 'react'
 
 import { packCode } from '#/components/playground/share.ts'

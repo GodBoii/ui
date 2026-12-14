@@ -1,4 +1,5 @@
-import { Button, InputGroup, Search } from '@dotm4x/ui'
+import { Button, InputGroup } from '@dotm4x/ui'
+import { Search } from '@dotm4x/ui/icons'
 
 export default function SearchField() {
   return (

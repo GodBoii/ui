@@ -26,8 +26,8 @@
     },
     "./styles.css": "./dist/styles/index.css",
     "./icons": {
-      "types": "./dist/icons/generated.d.ts",
-      "import": "./dist/icons/generated.js"
+      "types": "./dist/icons/index.d.ts",
+      "import": "./dist/icons/index.js"
     },
     "./icon-metadata": {
       "types": "./dist/icons/metadata.generated.d.ts",

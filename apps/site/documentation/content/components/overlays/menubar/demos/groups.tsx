@@ -1,4 +1,5 @@
-import { Copy, Download, FileText, Menubar, Trash } from '@dotm4x/ui'
+import { Menubar } from '@dotm4x/ui'
+import { Copy, Download, FileText, Trash } from '@dotm4x/ui/icons'
 
 export default function Groups() {
   return (

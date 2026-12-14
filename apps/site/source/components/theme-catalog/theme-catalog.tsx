@@ -6,18 +6,16 @@ import {
   Heading,
   Inline,
   Input,
-  Moon,
   Paragraph,
   SearchField,
   SegmentedControl,
-  SquarePen,
   Stack,
-  Sun,
   Switch,
   Tabs,
 } from '@dotm4x/ui'
 import { catalog, type CatalogTheme, findThemes } from '@dotm4x/ui-themes/options'
 import { encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
+import { Moon, SquarePen, Sun } from '@dotm4x/ui/icons'
 import { type ReactElement, useState } from 'react'
 
 import { sitePath } from '#/site-path.ts'

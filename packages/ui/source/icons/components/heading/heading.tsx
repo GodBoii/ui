@@ -1,5 +1,5 @@
 import { createAnimatedIcon } from '../../primitives/animated-icon/create-animated-icon.js'
-import { ownMotion } from '../../svg/heading-icon/animation.js'
+import { ownMotion } from '../../svg/heading/animation.js'
 import type { IconNode } from '../../types.js'
 
 const iconNode: IconNode = [
@@ -11,4 +11,4 @@ const iconNode: IconNode = [
 /**
  * A heading.
  */
-export const HeadingIcon = createAnimatedIcon({ name: 'HeadingIcon', iconNode, ...ownMotion })
+export const Heading = createAnimatedIcon({ name: 'Heading', iconNode, ...ownMotion })

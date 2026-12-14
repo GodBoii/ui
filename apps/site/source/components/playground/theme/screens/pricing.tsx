@@ -1,4 +1,5 @@
-import { Button, Check, Grid, Heading, Inline, Paragraph, Stack, Switch } from '@dotm4x/ui'
+import { Button, Grid, Heading, Inline, Paragraph, Stack, Switch } from '@dotm4x/ui'
+import { Check } from '@dotm4x/ui/icons'
 import { type ReactElement, useState } from 'react'
 
 const plans = [

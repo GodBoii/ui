@@ -1,4 +1,5 @@
-import { Callout, Check, CircleX, Info, Paragraph, Stack, TriangleAlert } from '@dotm4x/ui'
+import { Callout, Paragraph, Stack } from '@dotm4x/ui'
+import { Check, CircleX, Info, TriangleAlert } from '@dotm4x/ui/icons'
 
 export default function Tones() {
   return (

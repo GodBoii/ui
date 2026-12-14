@@ -1,4 +1,5 @@
-import { BlurEffect, Button, Card, RotateCcw, Stack } from '@dotm4x/ui'
+import { BlurEffect, Button, Card, Stack } from '@dotm4x/ui'
+import { RotateCcw } from '@dotm4x/ui/icons'
 import { useState } from 'react'
 
 export default function Default() {

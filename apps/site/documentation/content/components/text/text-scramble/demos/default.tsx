@@ -1,4 +1,5 @@
-import { Button, RotateCcw, Stack, TextScramble } from '@dotm4x/ui'
+import { Button, Stack, TextScramble } from '@dotm4x/ui'
+import { RotateCcw } from '@dotm4x/ui/icons'
 import { useState } from 'react'
 
 export default function Default() {

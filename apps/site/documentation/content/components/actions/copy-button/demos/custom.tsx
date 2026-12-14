@@ -1,4 +1,5 @@
-import { Check, CopyButton, Inline, Link } from '@dotm4x/ui'
+import { CopyButton, Inline, Link } from '@dotm4x/ui'
+import { Check } from '@dotm4x/ui/icons'
 
 export default function Demo() {
   return (

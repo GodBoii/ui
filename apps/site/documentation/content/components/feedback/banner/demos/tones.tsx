@@ -1,4 +1,5 @@
-import { Banner, Bell, Stack } from '@dotm4x/ui'
+import { Banner, Stack } from '@dotm4x/ui'
+import { Bell } from '@dotm4x/ui/icons'
 
 export default function Demo() {
   return (

@@ -1,4 +1,5 @@
-import { Button, Download, Inline, Lightbox } from '@dotm4x/ui'
+import { Button, Inline, Lightbox } from '@dotm4x/ui'
+import { Download } from '@dotm4x/ui/icons'
 
 const photos = [
   {

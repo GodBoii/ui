@@ -1,16 +1,15 @@
 import {
   Button,
-  ChevronDown,
   Collapsible,
   ColorPanel,
   ColorSwatch,
   Inline,
   Input,
   Popover,
-  RotateCcw,
   Slider,
 } from '@dotm4x/ui'
 import { isColorToken, isSafeValue, type Mode, type Theme } from '@dotm4x/ui-themes/theme'
+import { ChevronDown, RotateCcw } from '@dotm4x/ui/icons'
 import { type ReactElement, useState } from 'react'
 
 import { toHex } from './colors.ts'

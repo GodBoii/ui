@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { CSSProperties } from 'react'
 
-import { Check, Plus, Search, X } from '../../index.js'
+import { Check, Plus, Search, X } from '../../icons/index.js'
 
 const meta = {
   title: 'Foundations/Icons',

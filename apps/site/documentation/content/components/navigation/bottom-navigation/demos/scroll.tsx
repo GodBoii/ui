@@ -1,4 +1,5 @@
-import { BottomNavigation, Home, Plus, Search, UserRound } from '@dotm4x/ui'
+import { BottomNavigation } from '@dotm4x/ui'
+import { Home, Plus, Search, UserRound } from '@dotm4x/ui/icons'
 import { useRef } from 'react'
 
 const payments = ['Music', 'Design tool', 'Taxi', 'Notes', 'Flights', 'Hosting', 'Cloud', 'Films']

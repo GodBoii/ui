@@ -1,18 +1,15 @@
+import { Button, ControlGroup, DropdownMenu, Inline } from '@dotm4x/ui'
 import {
   ArrowLeft,
   ArrowRight,
-  Button,
   Check,
   ChevronDown,
   Claude,
   Codex,
-  ControlGroup,
   Copy,
-  DropdownMenu,
   FileText,
-  Inline,
   MorphIcon,
-} from '@dotm4x/ui'
+} from '@dotm4x/ui/icons'
 import { type ReactElement, useState } from 'react'
 
 import { sitePath } from '#/site-path.ts'

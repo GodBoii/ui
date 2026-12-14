@@ -1,4 +1,5 @@
-import { Button, Plus } from '@dotm4x/ui'
+import { Button } from '@dotm4x/ui'
+import { Plus } from '@dotm4x/ui/icons'
 
 export default function Icons() {
   return (

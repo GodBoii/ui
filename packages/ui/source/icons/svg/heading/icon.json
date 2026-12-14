@@ -1,6 +1,6 @@
 {
   "$schema": "../../metadata.schema.json",
-  "name": "heading-icon",
+  "name": "heading",
   "description": "A heading.",
   "keywords": ["heading", "title"],
   "categories": ["formatting"],

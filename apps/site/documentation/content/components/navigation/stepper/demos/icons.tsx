@@ -1,4 +1,5 @@
-import { Check, FileText, Settings, Stepper, UserRound } from '@dotm4x/ui'
+import { Stepper } from '@dotm4x/ui'
+import { Check, FileText, Settings, UserRound } from '@dotm4x/ui/icons'
 
 export default function Icons() {
   return (

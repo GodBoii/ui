@@ -337,6 +337,18 @@ export const content: Sketches = {
       ))}
     </span>
   ),
+  quote: () => (
+    <Col gap={8} w={160}>
+      <Lines of={['100%', '92%', '76%']} />
+      <Row gap={7}>
+        <C s={20} ink />
+        <Col gap={5}>
+          <B w={48} h={6} ink />
+          <B w={76} h={5} />
+        </Col>
+      </Row>
+    </Col>
+  ),
   resizable: () => (
     <span className="sketch__split">
       <Col gap={6} className="sketch__pane sketch-resize">

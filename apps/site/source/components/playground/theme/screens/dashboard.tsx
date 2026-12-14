@@ -1,4 +1,5 @@
-import { Badge, Button, Chart, Grid, Inline, Plus, SegmentedControl, Stack } from '@dotm4x/ui'
+import { Badge, Button, Chart, Grid, Inline, SegmentedControl, Stack } from '@dotm4x/ui'
+import { Plus } from '@dotm4x/ui/icons'
 import type { ReactElement } from 'react'
 
 import { money, Panel } from './parts.tsx'

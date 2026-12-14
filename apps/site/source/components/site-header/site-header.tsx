@@ -2,11 +2,11 @@ import {
   BuildingDrawing,
   Button,
   ComponentsDrawing,
-  Github,
   Header,
   NavigationMenu,
   SkipLink,
 } from '@dotm4x/ui'
+import { Github } from '@dotm4x/ui/icons'
 import type { ReactElement } from 'react'
 
 import { Appearance } from '#/components/appearance/index.ts'

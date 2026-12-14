@@ -1,4 +1,5 @@
-import { BottomNavigation, Home, UserRound } from '@dotm4x/ui'
+import { BottomNavigation } from '@dotm4x/ui'
+import { Home, UserRound } from '@dotm4x/ui/icons'
 
 export default function Search() {
   return (

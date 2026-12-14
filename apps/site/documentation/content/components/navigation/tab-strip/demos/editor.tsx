@@ -1,12 +1,5 @@
-import {
-  File,
-  FileCode,
-  FileJson,
-  FileText,
-  Palette,
-  TabStrip,
-  type TabStripGroup,
-} from '@dotm4x/ui'
+import { TabStrip, type TabStripGroup } from '@dotm4x/ui'
+import { File, FileCode, FileJson, FileText, Palette } from '@dotm4x/ui/icons'
 import { type ReactElement, useState } from 'react'
 
 const icons: { [name: string]: ReactElement } = {

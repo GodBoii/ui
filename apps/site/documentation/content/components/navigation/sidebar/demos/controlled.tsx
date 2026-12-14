@@ -1,4 +1,5 @@
-import { Bell, Home, Sidebar } from '@dotm4x/ui'
+import { Sidebar } from '@dotm4x/ui'
+import { Bell, Home } from '@dotm4x/ui/icons'
 import { useState } from 'react'
 
 export default function Demo() {

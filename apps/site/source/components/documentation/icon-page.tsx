@@ -1,5 +1,4 @@
 import {
-  type AnimatedIconComponent,
   Badge,
   Button,
   Center,
@@ -9,10 +8,9 @@ import {
   Heading,
   Inline,
   Paragraph,
-  Play,
   SegmentedControl,
-  useIconAnimation,
 } from '@dotm4x/ui'
+import { type AnimatedIconComponent, Play, useIconAnimation } from '@dotm4x/ui/icons'
 import { type ReactElement, useMemo, useState } from 'react'
 
 import {

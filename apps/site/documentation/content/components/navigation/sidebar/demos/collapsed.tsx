@@ -1,4 +1,5 @@
-import { Activity, Box, Home, Paragraph, Sidebar } from '@dotm4x/ui'
+import { Paragraph, Sidebar } from '@dotm4x/ui'
+import { Activity, Box, Home } from '@dotm4x/ui/icons'
 
 // `contained` makes the sidebar take the height of this frame instead of the window.
 const frame = {

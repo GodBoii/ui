@@ -1,15 +1,7 @@
-import {
-  Button,
-  Dice,
-  RotateCcw,
-  ScrollArea,
-  Select,
-  Separator,
-  Tooltip,
-  TooltipGroup,
-} from '@dotm4x/ui'
+import { Button, ScrollArea, Select, Separator, Tooltip, TooltipGroup } from '@dotm4x/ui'
 import { presets, shuffled } from '@dotm4x/ui-themes/options'
 import { emptyTheme, type Theme } from '@dotm4x/ui-themes/theme'
+import { Dice, RotateCcw } from '@dotm4x/ui/icons'
 import type { ReactElement } from 'react'
 
 import type { Token } from '#/components/token-reference/tokens.ts'

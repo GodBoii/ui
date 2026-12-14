@@ -1,4 +1,5 @@
-import { Button, CopyButton, Message, RefreshCw, ThumbsDown, ThumbsUp } from '@dotm4x/ui'
+import { Button, CopyButton, Message } from '@dotm4x/ui'
+import { RefreshCw, ThumbsDown, ThumbsUp } from '@dotm4x/ui/icons'
 
 export default function Actions() {
   return (

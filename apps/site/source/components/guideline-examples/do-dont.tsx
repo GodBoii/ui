@@ -1,4 +1,5 @@
-import { Check, Grid, Paragraph, Stack, X } from '@dotm4x/ui'
+import { Grid, Paragraph, Stack } from '@dotm4x/ui'
+import { Check, X } from '@dotm4x/ui/icons'
 import { type ReactElement, Suspense } from 'react'
 
 import { examples, interactiveExamples } from './registry.ts'

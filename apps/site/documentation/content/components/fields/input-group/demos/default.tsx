@@ -1,4 +1,5 @@
-import { ArrowUp, Button, InputGroup, Plus } from '@dotm4x/ui'
+import { Button, InputGroup } from '@dotm4x/ui'
+import { ArrowUp, Plus } from '@dotm4x/ui/icons'
 
 export default function Default() {
   return (

@@ -1,4 +1,5 @@
-import { Button, Heart, ParticlesEffect } from '@dotm4x/ui'
+import { Button, ParticlesEffect } from '@dotm4x/ui'
+import { Heart } from '@dotm4x/ui/icons'
 
 export default function Default() {
   return (
