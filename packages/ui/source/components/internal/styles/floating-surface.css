@@ -9,7 +9,7 @@
     background: var(--m4x-color-surface-floating);
     color: var(--m4x-color-text);
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-lg);
+    border-radius: var(--m4x-radius-overlay);
     box-shadow: var(--m4x-shadow-lg);
     transform-origin: var(--transform-origin);
     font-family: var(--m4x-font-family);

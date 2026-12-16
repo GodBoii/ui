@@ -23,7 +23,7 @@
     width: 100%;
     padding: var(--m4x-spacing-6);
     border: var(--m4x-border-width) dashed var(--m4x-color-border-strong);
-    border-radius: var(--m4x-radius-field);
+    border-radius: var(--m4x-radius-surface);
     background-color: var(--m4x-color-surface);
     text-align: center;
     cursor: pointer;

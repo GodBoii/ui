@@ -422,8 +422,8 @@
     border-radius: var(--m4x-radius-full);
     background: var(--m4x-color-text);
     color: var(--m4x-color-surface);
-    font-size: 0.625rem;
-    line-height: 1rem;
+    font-size: var(--m4x-font-size-xs);
+    line-height: var(--m4x-line-height-tight);
     text-align: center;
     white-space: nowrap;
   }

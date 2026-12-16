@@ -32,9 +32,11 @@ Where a theme uses fully rounded shapes, such as capsules and circles, they are 
 
 Components of the same kind share a shape language. A component may vary in size, but it keeps its family's curve. Two components that appear side by side should not feel like they come from different systems.
 
-## A single radius family
+## Shared radius roles
 
-A single radius family is used. Each size takes its step on that scale. Dense controls, such as those in popups, take the step their size and nesting call for, not a separate and tighter curve.
+The size scale supplies the field, surface, and overlay radii. Themes can set these roles independently. Controls use the field radius, persistent containers use the surface radius, and temporary surfaces use the overlay radius. Full rounding remains reserved for circles and intentional capsules.
+
+Where content sits against an inset edge, subtract the border and padding from the outer radius. Allow enough padding for the curve so text and controls stay clear of the corners.
 
 ## Principle
 

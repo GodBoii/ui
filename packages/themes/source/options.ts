@@ -54,8 +54,12 @@ function scale(prefix: string, names: readonly string[], values: readonly string
   )
 }
 
-const radii = (values: readonly string[]) =>
-  scale('radius', ['xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full'], values)
+const radii = (values: readonly string[]) => ({
+  ...scale('radius', ['xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full'], values),
+  '--m4x-radius-field': 'var(--m4x-radius-lg)',
+  '--m4x-radius-surface': 'var(--m4x-radius-xl)',
+  '--m4x-radius-overlay': 'var(--m4x-radius-2xl)',
+})
 const heights = (values: readonly string[]) =>
   scale('control-size', ['small', 'medium', 'large'], values)
 const durations = (values: readonly string[]) =>

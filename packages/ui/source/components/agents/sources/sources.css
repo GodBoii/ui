@@ -34,7 +34,7 @@
     --m4x-icon-size: var(--m4x-icon-size-inline);
 
     flex: none;
-    margin-block-start: 0.125rem;
+    margin-block-start: calc(var(--m4x-spacing-1) / 2);
     color: var(--m4x-color-text-muted);
   }
 

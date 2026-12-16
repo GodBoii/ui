@@ -21,13 +21,18 @@
   }
 
   .m4x-segmented-control {
+    --_segment-padding: calc(var(--m4x-spacing-1) * 0.75);
+    --_segment-radius: max(
+      0px,
+      calc(var(--m4x-radius-field) - var(--m4x-border-width) - var(--_segment-padding))
+    );
     position: relative;
     display: inline-flex;
     align-items: stretch;
     box-sizing: border-box;
     width: fit-content;
     max-width: 100%;
-    padding: 3px;
+    padding: var(--_segment-padding);
     gap: var(--m4x-border-width);
     isolation: isolate;
     border: var(--m4x-border-width) solid var(--m4x-color-border-subtle);
@@ -48,19 +53,21 @@
 
   .m4x-segmented-control--small {
     min-height: var(--m4x-control-size-small);
-    padding: var(--m4x-border-width);
+    --_segment-padding: var(--m4x-border-width);
+    padding: var(--_segment-padding);
     font-size: var(--m4x-font-size-xs);
   }
 
   .m4x-segmented-control--medium {
     min-height: var(--m4x-control-size-medium);
-    padding: 3px;
+    padding: var(--_segment-padding);
     font-size: var(--m4x-font-size-sm);
   }
 
   .m4x-segmented-control--large {
     min-height: var(--m4x-control-size-large);
-    padding: var(--m4x-spacing-1);
+    --_segment-padding: var(--m4x-spacing-1);
+    padding: var(--_segment-padding);
     font-size: var(--m4x-font-size-control);
   }
 
@@ -71,7 +78,7 @@
     left: 0;
     height: 100%;
     box-sizing: border-box;
-    border-radius: calc(var(--m4x-radius-md) - var(--m4x-border-width));
+    border-radius: var(--_segment-radius);
     /* Lifted from the rail, which is a field like the rest, in both modes. */
     background-color: color-mix(
       in srgb,
@@ -95,7 +102,7 @@
     align-items: center;
     justify-content: center;
     min-width: 0;
-    border-radius: calc(var(--m4x-radius-md) - var(--m4x-border-width));
+    border-radius: var(--_segment-radius);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }

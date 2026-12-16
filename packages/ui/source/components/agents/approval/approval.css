@@ -6,7 +6,7 @@
     box-sizing: border-box;
     padding: var(--m4x-spacing-4);
     border: var(--m4x-border-width) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-xl);
+    border-radius: var(--m4x-radius-surface);
     background-color: var(--m4x-color-surface-raised);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);

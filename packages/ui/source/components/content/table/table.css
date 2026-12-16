@@ -5,7 +5,7 @@
     position: relative;
     overflow-x: auto;
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border-subtle);
-    border-radius: var(--m4x-radius-lg);
+    border-radius: var(--m4x-radius-surface);
     background-color: var(--m4x-color-surface);
   }
 

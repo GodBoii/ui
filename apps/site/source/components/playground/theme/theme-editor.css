@@ -228,7 +228,7 @@
 
   .theme-editor__number {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 4.75rem;
+    grid-template-columns: minmax(0, 1fr) 6rem;
     align-items: center;
     gap: var(--m4x-spacing-3);
   }

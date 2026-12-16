@@ -21,6 +21,7 @@ const rules: readonly [TabId, string, RegExp][] = [
   ['typography', 'Sizes', /--m4x-font-size/],
   ['typography', 'Weights', /--m4x-font-weight/],
   ['typography', 'Line height', /--m4x-line-height/],
+  ['layout', 'Corner roles', /--m4x-radius-(?:field|surface|overlay)$/],
   ['layout', 'Corners', /--m4x-radius/],
   ['layout', 'Spacing', /--m4x-spacing/],
   ['layout', 'Control sizes', /--m4x-(?:control-size|icon-size|item-height)/],

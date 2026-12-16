@@ -19,11 +19,11 @@
 
   .m4x-empty--outline {
     border: var(--m4x-border-width) solid var(--m4x-color-border-subtle);
-    border-radius: var(--m4x-radius-lg);
+    border-radius: var(--m4x-radius-surface);
   }
 
   .m4x-empty--surface {
-    border-radius: var(--m4x-radius-lg);
+    border-radius: var(--m4x-radius-surface);
     background-color: var(--m4x-color-surface-sunken);
   }
 

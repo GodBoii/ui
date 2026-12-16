@@ -299,7 +299,7 @@
   /* Floats off its edge, as a card. Each edge keeps the same gap to the viewport. */
   .m4x-sheet--floating {
     border: var(--m4x-border-width) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-lg);
+    border-radius: var(--m4x-radius-overlay);
     box-shadow: var(--m4x-shadow-md);
   }
 

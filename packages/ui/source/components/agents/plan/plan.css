@@ -6,7 +6,7 @@
     box-sizing: border-box;
     padding: var(--m4x-spacing-4);
     border: var(--m4x-border-width) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-xl);
+    border-radius: var(--m4x-radius-surface);
     background-color: var(--m4x-color-surface-raised);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);
@@ -66,8 +66,8 @@
     inline-size: 0.5rem;
     block-size: 0.5rem;
     margin-inline: var(--m4x-spacing-1);
-    border-inline-end: 2px solid var(--m4x-color-text-muted);
-    border-block-end: 2px solid var(--m4x-color-text-muted);
+    border-inline-end: calc(var(--m4x-border-width) * 2) solid var(--m4x-color-text-muted);
+    border-block-end: calc(var(--m4x-border-width) * 2) solid var(--m4x-color-text-muted);
     transform: translateY(-25%) rotate(45deg);
     transition: transform var(--m4x-duration-base) var(--m4x-easing-standard);
   }

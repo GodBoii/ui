@@ -1,5 +1,9 @@
 @layer m4x {
   .m4x-option-popup {
+    --_option-radius: max(
+      0px,
+      calc(var(--m4x-radius-overlay) - var(--m4x-spacing-1) - var(--m4x-border-width-subtle))
+    );
     box-sizing: border-box;
     position: relative;
     display: flex;
@@ -11,11 +15,11 @@
 
   /* The corners of the popup and of what sits one step inside it share a center. */
   .m4x-option-popup.m4x-floating-surface {
-    border-radius: var(--m4x-radius-lg);
+    border-radius: var(--m4x-radius-overlay);
   }
 
   .m4x-option-popup .m4x-animated-highlight {
-    border-radius: var(--m4x-radius-sm);
+    border-radius: var(--_option-radius);
   }
 
   .m4x-option-list {
@@ -41,7 +45,7 @@
     flex-shrink: 0;
     min-height: var(--m4x-item-height);
     padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
-    border-radius: var(--m4x-radius-sm);
+    border-radius: var(--_option-radius, var(--m4x-radius-sm));
     color: var(--m4x-color-text);
     font-size: var(--m4x-font-size-control);
     line-height: var(--m4x-line-height-tight);

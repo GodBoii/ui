@@ -190,6 +190,12 @@ export function Variables({
 
   const row = (name: string) => {
     const own = ownOf(name)
+    // Simple token aliases can use the resolved number control while retaining reset support.
+    const resolved = valueOf(name)
+    const value =
+      own && /^var\(--m4x-[\w-]+\)$/.test(own) && /^-?[\d.]+[a-z%]*$/i.test(resolved)
+        ? resolved
+        : (own ?? resolved)
 
     return (
       <div key={name} className="theme-editor__variable">
@@ -211,7 +217,7 @@ export function Variables({
             </Button>
           )}
         </Inline>
-        {control(name, own ?? valueOf(name))}
+        {control(name, value)}
       </div>
     )
   }

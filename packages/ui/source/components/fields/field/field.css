@@ -25,7 +25,7 @@
     border: var(--m4x-border-width) solid var(--m4x-color-input);
     border-radius: var(--m4x-radius-field);
     background: var(--m4x-color-input-background);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+    box-shadow: var(--m4x-shadow-sm);
     transition:
       border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
       box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard),
@@ -34,7 +34,7 @@
 
   .m4x-field__box:focus-within {
     border-color: var(--m4x-color-text-subtle);
-    box-shadow: 0 0 0 3px var(--m4x-color-focus-ring);
+    box-shadow: 0 0 0 var(--m4x-focus-ring-width) var(--m4x-color-focus-ring);
   }
 
   /* A box that is a button: it opens a popup instead of holding an input. */

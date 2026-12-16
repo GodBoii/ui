@@ -8,7 +8,7 @@
     border: var(--m4x-border-width) solid var(--m4x-color-input);
     border-radius: var(--m4x-radius-field);
     background: var(--m4x-color-input-background);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+    box-shadow: var(--m4x-shadow-sm);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);
   }
