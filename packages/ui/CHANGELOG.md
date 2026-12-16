@@ -1,5 +1,19 @@
 # @dotm4x/ui
 
+## 0.1.0-alpha.13
+
+### Minor Changes
+
+- `Sheet.Content` and `ScrollArea` accept `fill` to make their content fill the available height.
+- 4cc36dd: `Quote` groups semantic quotations with optional authors, details, and cited sources for testimonials and editorial content.
+- 4cc36dd: **Breaking:** Icon glyphs and icon utilities are no longer exported from `@dotm4x/ui`. Import them from `@dotm4x/ui/icons`; the `HeadingIcon` and `SplitIcon` names become `Heading` and `Split`, and `Quote` names the icon there while the root `Quote` is the component.
+- d5571c0: `TabStrip.Tab` accepts `preview` content for a card that follows the hovered tab. Tab actions remain in the context menu, and clicking a tab selects it without opening the preview.
+
+### Patch Changes
+
+- `Sidebar` fills the available height in its mobile sheet, keeping bottom content in place.
+- d5571c0: `Sortable` and `TabStrip` items settle back into their reordered position smoothly when a drag ends.
+
 ## 0.1.0-alpha.12
 
 ### Minor Changes
