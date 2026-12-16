@@ -3,6 +3,8 @@ import type { Mode } from '@dotm4x/ui-themes/theme'
 import { ChartLine, Folder, Home, Settings, Users } from '@dotm4x/ui/icons'
 import type { ReactElement } from 'react'
 
+import { useGoogleFonts } from '#/components/playground/theme/use-google-fonts.ts'
+
 const sections = [
   { label: 'Overview', icon: Home },
   { label: 'Analytics', icon: ChartLine },
@@ -13,6 +15,8 @@ const sections = [
 
 /** A miniature product screen, using the same theme tokens as the full preview. */
 export function ThemePreview({ item, mode }: { item: CatalogTheme; mode: Mode }): ReactElement {
+  useGoogleFonts(item.theme.shared)
+
   return (
     <div
       aria-hidden="true"

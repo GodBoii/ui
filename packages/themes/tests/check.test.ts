@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+
 import { describe, expect, it } from 'vitest'
 
 import {
@@ -10,6 +12,7 @@ import {
   reportMode,
   resolveValue,
 } from '../source/check.ts'
+import { spark } from '../source/spark.ts'
 
 const passingRoles: { [role: string]: string } = {
   background: '#ffffff',
@@ -38,6 +41,23 @@ function toVariables(roles: { [role: string]: string }): { [property: string]: s
     Object.entries(roles).map(([role, value]) => [`--m4x-color-${role}`, value]),
   )
 }
+
+describe('Spark', () => {
+  it('uses known color roles and meets contrast requirements in both modes', () => {
+    const colors = readFileSync(
+      new URL('../../ui/source/styles/tokens/colors.css', import.meta.url),
+      'utf8',
+    )
+    const base = collect(parseBlocks(colors))
+
+    expect(findRoleProblems(base, spark)).toEqual([])
+
+    for (const mode of ['light', 'dark'] as const) {
+      const report = reportMode(modeVariables(mode, base, spark))
+      expect(report.checks.filter((check) => !check.passed)).toEqual([])
+    }
+  })
+})
 
 describe('theme validator', () => {
   describe('colors', () => {

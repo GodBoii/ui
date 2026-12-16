@@ -10,7 +10,7 @@ import {
   Tabs,
 } from '@dotm4x/ui'
 import { catalog, relatedThemes } from '@dotm4x/ui-themes/options'
-import { encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
+import { emptyTheme, encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
 import { Moon, SquarePen, Sun } from '@dotm4x/ui/icons'
 import { type ReactElement, useState } from 'react'
 
@@ -18,6 +18,7 @@ import { setSiteTheme, useSiteTheme } from '#/components/appearance/site-theme.t
 import { smoothChange } from '#/components/appearance/smooth-change.ts'
 import { HighlightedCode } from '#/components/documentation/highlighted-code.tsx'
 import { Canvas } from '#/components/playground/theme/canvas.tsx'
+import { useGoogleFonts } from '#/components/playground/theme/use-google-fonts.ts'
 import { ThemeCard } from '#/components/theme-catalog/theme-catalog.tsx'
 import { sitePath } from '#/site-path.ts'
 
@@ -36,6 +37,7 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
   const [mode, setMode] = useState<Mode>('light')
   const worn = useSiteTheme()
   const item = catalog.find(({ theme }) => theme.name === name)
+  useGoogleFonts(item?.theme.shared ?? emptyTheme.shared)
 
   if (!item) {
     return null

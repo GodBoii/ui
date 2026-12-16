@@ -1,3 +1,4 @@
+import { spark } from './spark.ts'
 import type { Theme } from './theme.ts'
 
 function accent(light: string, dark: string, onDark: string): Pick<Theme, 'dark' | 'light'> {
@@ -316,6 +317,11 @@ const mono: Theme = {
 /** The themes the site offers. They are written here: there is nothing to upload to yet. */
 export const catalog: readonly CatalogTheme[] = [
   entry('The theme dotm4x/ui ships with.', ['Minimal'], preset('default', 'Ink', [])),
+  entry(
+    'Neutral surfaces, subtle blue accents, and generous rounded controls.',
+    ['Minimal', 'Soft', 'Calm'],
+    spark,
+  ),
   entry(
     'A calm blue for products people keep open.',
     ['Minimal', 'Calm'],
