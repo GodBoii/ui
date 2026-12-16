@@ -12,7 +12,7 @@
     padding: calc(var(--m4x-spacing-1) / 2) var(--m4x-spacing-4);
 
     border: var(--m4x-border-width) solid transparent;
-    border-radius: var(--m4x-radius-field);
+    border-radius: var(--m4x-radius-action);
 
     font-family: var(--m4x-font-family);
     font-size: var(--m4x-font-size-sm);

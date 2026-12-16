@@ -1,3 +1,4 @@
+import { next } from './next.ts'
 import { spark } from './spark.ts'
 import type { Theme } from './theme.ts'
 
@@ -57,6 +58,7 @@ function scale(prefix: string, names: readonly string[], values: readonly string
 const radii = (values: readonly string[]) => ({
   ...scale('radius', ['xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full'], values),
   '--m4x-radius-field': 'var(--m4x-radius-lg)',
+  '--m4x-radius-action': 'var(--m4x-radius-field)',
   '--m4x-radius-surface': 'var(--m4x-radius-xl)',
   '--m4x-radius-overlay': 'var(--m4x-radius-2xl)',
 })
@@ -326,6 +328,7 @@ export const catalog: readonly CatalogTheme[] = [
     ['Minimal', 'Soft', 'Calm'],
     spark,
   ),
+  entry('Pure black and white accents with neutral surfaces.', ['Minimal', 'Editorial'], next),
   entry(
     'A calm blue for products people keep open.',
     ['Minimal', 'Calm'],

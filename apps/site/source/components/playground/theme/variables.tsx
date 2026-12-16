@@ -193,7 +193,10 @@ export function Variables({
     // Simple token aliases can use the resolved number control while retaining reset support.
     const resolved = valueOf(name)
     const value =
-      own && /^var\(--m4x-[\w-]+\)$/.test(own) && /^-?[\d.]+[a-z%]*$/i.test(resolved)
+      own &&
+      own !== 'var(--m4x-radius-full)' &&
+      /^var\(--m4x-[\w-]+\)$/.test(own) &&
+      /^-?[\d.]+[a-z%]*$/i.test(resolved)
         ? resolved
         : (own ?? resolved)
 

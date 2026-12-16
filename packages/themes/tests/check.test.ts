@@ -12,6 +12,7 @@ import {
   reportMode,
   resolveValue,
 } from '../source/check.ts'
+import { next } from '../source/next.ts'
 import { spark } from '../source/spark.ts'
 
 const passingRoles: { [role: string]: string } = {
@@ -55,6 +56,36 @@ describe('Spark', () => {
     for (const mode of ['light', 'dark'] as const) {
       const report = reportMode(modeVariables(mode, base, spark))
       expect(report.checks.filter((check) => !check.passed)).toEqual([])
+    }
+  })
+})
+
+describe('Next', () => {
+  it('uses pure primary accents with accessible contrast in both modes', () => {
+    const colors = readFileSync(
+      new URL('../../ui/source/styles/tokens/colors.css', import.meta.url),
+      'utf8',
+    )
+    const base = collect(parseBlocks(colors))
+
+    expect(findRoleProblems(base, next)).toEqual([])
+    expect(next.light['--m4x-color-primary']).toBe('#000000')
+    expect(next.dark['--m4x-color-primary']).toBe('#ffffff')
+    expect(next.light['--m4x-color-text']).toBe('#000000')
+    expect(next.dark['--m4x-color-text']).toBe('#ffffff')
+
+    for (const mode of ['light', 'dark'] as const) {
+      const variables = modeVariables(mode, base, next)
+      const report = reportMode(variables)
+      expect(report.checks.filter((check) => !check.passed)).toEqual([])
+
+      const color = (token: string) =>
+        parseColor(resolveValue(`var(--m4x-color-${token})`, variables))
+      for (const surface of ['surface', 'surface-raised', 'surface-floating']) {
+        expect(contrastRatio(color('surface-highlight'), color(surface))).toBeGreaterThanOrEqual(
+          1.15,
+        )
+      }
     }
   })
 })

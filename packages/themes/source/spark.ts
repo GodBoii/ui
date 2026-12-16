@@ -88,6 +88,7 @@ export const spark: Theme = {
     '--m4x-radius-xl': '1.75rem',
     '--m4x-radius-2xl': '2.25rem',
     '--m4x-radius-field': '0.875rem',
+    '--m4x-radius-action': 'var(--m4x-radius-full)',
     '--m4x-radius-surface': '1.25rem',
     '--m4x-radius-overlay': '1.75rem',
     '--m4x-control-size-small': '2rem',

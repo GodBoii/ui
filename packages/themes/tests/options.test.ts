@@ -31,10 +31,13 @@ describe('theme editor choices', () => {
     const reset = withAnswer(spark, corners, 'default')
 
     expect(large.shared['--m4x-radius-field']).toBe('var(--m4x-radius-lg)')
+    expect(large.shared['--m4x-radius-action']).toBe('var(--m4x-radius-field)')
+    expect(spark.shared['--m4x-radius-action']).toBe('var(--m4x-radius-full)')
     expect(large.shared['--m4x-radius-surface']).toBe('var(--m4x-radius-xl)')
     expect(large.shared['--m4x-radius-overlay']).toBe('var(--m4x-radius-2xl)')
     expect(answerOf(large, corners)).toBe('large')
     expect(reset.shared['--m4x-radius-surface']).toBeUndefined()
+    expect(reset.shared['--m4x-radius-action']).toBeUndefined()
     expect(reset.shared['--m4x-font-family']).toBe(spark.shared['--m4x-font-family'])
   })
 
