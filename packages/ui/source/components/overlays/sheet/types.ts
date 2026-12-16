@@ -45,6 +45,8 @@ export type SheetTriggerProps = ButtonProps & {
 
 /** Props for `Sheet.Content`, which renders the sheet surface. */
 export type SheetContentProps = HTMLAttributes<HTMLDivElement> & {
+  /** Makes the scrolling body fill the available height. */
+  fill?: boolean | undefined
   /**
    * Size of the sheet. Defaults to `medium`.
    * @default `'medium'`

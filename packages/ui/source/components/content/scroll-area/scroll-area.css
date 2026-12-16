@@ -81,6 +81,12 @@
     overflow-x: clip;
   }
 
+  .m4x-scroll-area--fill .m4x-scroll-area__content {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100%;
+  }
+
   .m4x-scroll-area__scrollbar {
     z-index: 1;
     display: flex;

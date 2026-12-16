@@ -267,6 +267,8 @@ describe('Sidebar', () => {
     const navigation = await screen.findByRole('navigation', { name: 'Sidebar' })
     const computed = getComputedStyle(navigation)
 
+    expect(navigation.closest('.m4x-sheet')).toHaveClass('m4x-sheet--fill')
+    expect(screen.getByText('Settings').closest('nav')).toBe(navigation)
     expect(computed.position).toBe('relative')
     expect(computed.marginInlineStart).toBe('0px')
     expect(computed.borderTopWidth).toBe('0px')

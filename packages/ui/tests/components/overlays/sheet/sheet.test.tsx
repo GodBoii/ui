@@ -69,6 +69,23 @@ function getBackdrop(): HTMLElement {
 }
 
 describe('Sheet', () => {
+  it('fills the scroll area when requested', async () => {
+    const user = userEvent.setup()
+    render(
+      <Sheet>
+        <Sheet.Trigger>Open</Sheet.Trigger>
+        <Sheet.Content fill aria-label="Full sheet">
+          Content
+        </Sheet.Content>
+      </Sheet>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+    const sheet = await screen.findByRole('dialog', { name: 'Full sheet' })
+    expect(sheet).toHaveClass('m4x-sheet--fill')
+    expect(sheet.querySelector('.m4x-sheet__scroll')).toHaveClass('m4x-scroll-area--fill')
+  })
+
   it('forwards its ref to the sheet surface element', async () => {
     const user = userEvent.setup()
     const contentRef = createRef<HTMLDivElement>()
