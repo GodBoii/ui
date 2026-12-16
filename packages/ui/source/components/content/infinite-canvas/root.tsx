@@ -63,7 +63,6 @@ export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, InfiniteCanvasProps
       minZoom = 0.1,
       maxZoom = 4,
       fitOnMount = false,
-      panOnDrag = false,
       className,
       children,
       onKeyDown,
@@ -208,11 +207,10 @@ export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, InfiniteCanvasProps
 
     const down = (event: PointerEvent<HTMLDivElement>) => {
       onPointerDown?.(event)
+      // A finger drags the empty canvas; a mouse needs Space or its middle button, so that what is
+      // inside keeps working.
       const empty = event.target === event.currentTarget || event.target === content.current
-      const drags =
-        event.button === 1 ||
-        space.current ||
-        (empty && (event.pointerType === 'touch' || (panOnDrag && event.button === 0)))
+      const drags = event.button === 1 || space.current || (event.pointerType === 'touch' && empty)
 
       if (drags) {
         event.preventDefault()
@@ -329,7 +327,6 @@ export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, InfiniteCanvasProps
           ref={keep}
           className={classNames('m4x-infinite-canvas', className)}
           data-canvas=""
-          data-pan-on-drag={panOnDrag || undefined}
           data-panning={panning ? '' : undefined}
           onFocus={focus}
           onKeyDown={key}

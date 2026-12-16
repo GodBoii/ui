@@ -1,9 +1,0 @@
-@layer m4x {
-  .m4x-selection-box {
-    position: absolute;
-    box-sizing: border-box;
-    border: var(--m4x-border-width-subtle) solid var(--m4x-color-focus);
-    background: color-mix(in srgb, var(--m4x-color-focus) 10%, transparent);
-    pointer-events: none;
-  }
-}

@@ -9,11 +9,6 @@ export interface CanvasView {
 
 /** Props of `InfiniteCanvas`. */
 export type InfiniteCanvasProps = Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> & {
-  /**
-   * Pan an empty surface with the primary button, for a dedicated hand tool.
-   * @default `false`
-   */
-  panOnDrag?: boolean | undefined
   /** The view, when the application holds it. */
   view?: CanvasView | undefined
   /**

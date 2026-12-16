@@ -24,12 +24,9 @@ it('links the four sections and marks the deepest one the visitor is in', () => 
   expect(screen.getByRole('link', { name: 'Docs' })).not.toHaveAttribute('aria-current')
 })
 
-it.each(['/playground', '/blocks/visual-editor'])(
-  'stays away from the editor at %s',
-  (pathname) => {
-    path.value = pathname
-    render(<SiteBottomBar />)
+it('stays away from the editor', () => {
+  path.value = '/playground'
+  render(<SiteBottomBar />)
 
-    expect(screen.queryByRole('navigation')).toBeNull()
-  },
-)
+  expect(screen.queryByRole('navigation')).toBeNull()
+})

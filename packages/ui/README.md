@@ -113,14 +113,3 @@ Copyright LobeHub). Each logo is a trademark of its owner.
 
 The characters of `Avatar` adapt the silhouettes, eye placement, and expressions of
 [blobatar](https://github.com/Alain00/blobatar) (MIT, Copyright Alain).
-
-### Drag and drop and visual editing
-
-Use `DragDrop.Root` with `Draggable`, `DragHandle`, `Droppable` and `DragOverlay` for custom transfers.
-`SortableGrid`, `SortableGroup` and `SortableTree` manage destination choices for controlled collections.
-Keep the original `Sortable` for a single row or column.
-
-The [visual editor block](https://ui.dotm4x.com/documentation/blocks/visual-editor) combines
-`ComponentPalette`, `LayerTree`, `Inspector` and `InfiniteCanvas` with `SelectionArea`, `Transform`,
-`Ruler`, `SnapGuides` and `Connection`. Store geometry in local pixels and pass the current zoom
-to selection and transform controls. The application owns document updates and undo history.

@@ -80,17 +80,6 @@ describe('InfiniteCanvas', () => {
     expect(view()).toBe('20,5,1.00')
   })
 
-  it('pans an empty canvas with the primary button in hand mode', () => {
-    const { canvas, view } = setup({ panOnDrag: true })
-    fireEvent.pointerDown(canvas, { button: 0, pointerId: 1, clientX: 10, clientY: 10 })
-    fireEvent.pointerMove(canvas, { pointerId: 1, clientX: 20, clientY: 40 })
-    fireEvent.pointerUp(canvas, { pointerId: 1 })
-    expect(view()).toBe('10,30,1.00')
-    fireEvent.pointerDown(screen.getByRole('textbox'), { button: 0, pointerId: 2 })
-    fireEvent.pointerMove(canvas, { pointerId: 2, clientX: 80, clientY: 90 })
-    expect(view()).toBe('10,30,1.00')
-  })
-
   it('reports a controlled view without changing it', () => {
     const change = vi.fn()
     const { canvas, view } = setup({ view: { x: 1, y: 2, zoom: 1 }, onViewChange: change })

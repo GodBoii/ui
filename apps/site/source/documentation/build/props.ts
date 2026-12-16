@@ -22,53 +22,38 @@ interface ComponentApi {
 
 const library = join(process.cwd(), '..', '..', 'packages', 'ui')
 
-interface LibraryApi {
-  [component: string]: ComponentApi | undefined
-}
+let api: Promise<{ [component: string]: ComponentApi }> | undefined
 
-let api: Promise<LibraryApi> | undefined
-
-// The MCP extractor type-checks the entire package. Share one extraction across all parts.
-async function readApi(): Promise<LibraryApi> {
+// The extractor of the MCP server, so what a page and an assistant say never differ. It
+// type-checks the whole library, so it is loaded only when a page asks and kept from then on.
+async function readApi(): Promise<{ [component: string]: ComponentApi }> {
   const { extractApi } = await import('../../../../mcp/scripts/extract-api.mjs')
-  return extractApi(library).components as LibraryApi
+  return extractApi(library).components as { [component: string]: ComponentApi }
 }
 
-function lookup(components: LibraryApi, of: string): ComponentApi | undefined {
+/** Whether the part is marked `@experimental` in the library. */
+export async function readExperimental(of: string): Promise<boolean> {
+  api ??= readApi()
+  const [component = '', ...parts] = of.split('.')
+  let node = (await api)[component]
+
+  for (const part of parts) {
+    node = node?.parts?.[part]
+  }
+
+  return node?.experimental === true
+}
+
+/** The props of a component or one of its parts, written as `Avatar.Image`. */
+export async function readProps(of: string): Promise<PropDoc[]> {
+  api ??= readApi()
+  const components = await api
   const [component = '', ...parts] = of.split('.')
   let node = components[component]
 
   for (const part of parts) {
     node = node?.parts?.[part]
   }
-
-  return node
-}
-
-async function readPart(of: string): Promise<ComponentApi | undefined> {
-  const previous = api
-  api ??= readApi()
-  const node = lookup(await api, of)
-
-  // A running dev server can discover a new page after extracting the library. Refresh
-  // once on a cache miss, sharing that refresh with concurrent lookups on the same page.
-  if (import.meta.env.DEV && previous && !node?.props) {
-    if (api === previous) api = readApi()
-
-    return lookup(await api, of)
-  }
-
-  return node
-}
-
-/** Whether the part is marked `@experimental` in the library. */
-export async function readExperimental(of: string): Promise<boolean> {
-  return (await readPart(of))?.experimental === true
-}
-
-/** The props of a component or one of its parts, written as `Avatar.Image`. */
-export async function readProps(of: string): Promise<PropDoc[]> {
-  const node = await readPart(of)
 
   if (!node?.props) {
     throw new Error(`The library has no component "${of}" with props.`)

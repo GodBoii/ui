@@ -14,10 +14,6 @@
     outline-offset: var(--m4x-focus-offset-inset);
   }
 
-  .m4x-infinite-canvas[data-pan-on-drag] {
-    cursor: grab;
-  }
-
   .m4x-infinite-canvas[data-panning] {
     cursor: grabbing;
     user-select: none;

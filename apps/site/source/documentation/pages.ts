@@ -21,13 +21,11 @@ export interface Documentation {
 let cached: Promise<Documentation> | undefined
 
 /**
- * Reuse the index during a static build. In development, read new and renamed pages on each request.
+ * Scans the content folder and the guidelines once, and derives the tree and the reading order.
  * Server only.
  */
 export function loadDocumentation(): Promise<Documentation> {
-  if (import.meta.env.PROD && cached) return cached
-
-  const index = Promise.all([
+  cached ??= Promise.all([
     scanDocumentationContent(contentDirectory),
     scanGuidelines(guidelinesDirectory, contentDirectory),
   ]).then(([content, guidelines]) => {
@@ -37,9 +35,7 @@ export function loadDocumentation(): Promise<Documentation> {
     return { pages, navigationTree, readingOrder: listNavigationLeaves(navigationTree) }
   })
 
-  if (import.meta.env.PROD) cached = index
-
-  return index
+  return cached
 }
 
 /** Finds a page by its URL path, ignoring a trailing slash. */
