@@ -1,7 +1,7 @@
 ---
 title: Tab Strip
-description: A row of tabs that people put in order, pin, group, close, and open a menu on.
-tags: [tabs, drag and drop, reorder, pin, group, context menu, editor]
+description: A row of tabs that people reorder, preview, pin, group, and close.
+tags: [tabs, drag and drop, reorder, pin, group, preview, context menu, editor]
 ---
 
 ## Usage
@@ -27,7 +27,7 @@ A tab strip is the row of open documents of an editor or a browser: people selec
 
 The strip is controlled: keep the order in your state, and render one `TabStrip.Tab` for each value, in that order. It does not render the content of the tabs; show it for the selected value.
 
-Pinning, grouping, and closing are controlled too. Pass `pinned` and `groups` with their `onPinnedChange` and `onGroupsChange`, and `onClose` with the values of the tabs to close. Each callback also adds its items to the menu of the tabs, so a strip shows only the actions it can do. Remove the closed values from `order`, `pinned`, and `groups` yourself.
+Pinning, grouping, and closing are controlled too. Pass `pinned` and `groups` with their `onPinnedChange` and `onGroupsChange`, and `onClose` with the values of the tabs to close. Pass `preview` to show content on hover or keyboard focus. Right click opens the context menu; `menu` adds your own actions to it. Remove the closed values from `order`, `pinned`, and `groups` yourself.
 
 Pinned tabs always come first and show only their icon, and the tabs of a group stay together, so `onOrderChange` receives an order that already follows both rules.
 
@@ -49,9 +49,21 @@ Give every tab a stable value, and keep the new order in your state when it chan
 
 ### Editor
 
-Tabs with icons that close, pin, and join groups, and a button that creates a new one. Right click a tab to open its menu: it pins the tab, adds it to a group, closes it, or closes several at once with **Close multiple tabs**: the other tabs, or the tabs to its right or left.
+Tabs with icons and file previews. Hover to see a preview; right click to pin, group, or close tabs. The button creates a new tab.
 
 <Demo name="editor" />
+
+### Browser
+
+Add, close, and reorder pages in a browser-like strip.
+
+<Demo name="browser" />
+
+### Groups
+
+Keep related files together, pin a frequently used tab, and change the groups from the tab menu.
+
+<Demo name="groups" />
 
 ## Parts
 
@@ -63,7 +75,7 @@ It accepts the attributes of a `div`.
 
 ### TabStrip.Tab
 
-It accepts the attributes of a `button`. Pass the parts of `ContextMenu` to `menu` to add items after the ones of the strip.
+It accepts the attributes of a `button`. Pass content to `preview` for the hover card. Pass `ContextMenu` parts to `menu` to add actions to the right click menu. Clicking a tab selects it without opening the preview.
 
 <ApiProps of="TabStrip.Tab" />
 

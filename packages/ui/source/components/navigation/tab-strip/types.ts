@@ -69,6 +69,8 @@ export type TabStripTabProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'va
   disabled?: boolean | undefined
   /** Icon before the label. A pinned tab shows only this, or the first letter of its label. */
   icon?: ReactNode | undefined
-  /** `ContextMenu` parts that follow the items of the strip in the menu of the tab. */
+  /** `ContextMenu` parts shown after the strip actions on right click. */
   menu?: ReactNode | undefined
+  /** Content shown in a preview when the tab is hovered or focused. */
+  preview?: ReactNode | undefined
 }

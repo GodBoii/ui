@@ -2,6 +2,8 @@ import { forwardRef, useId } from 'react'
 
 import { ChevronDown } from '../../../../icons/index.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { mark } from '../../../internal/helpers/mark.js'
+import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import {
   navigationMenuItemContext,
   useNavigationMenuContext,
@@ -23,6 +25,9 @@ function revealState(revealed: boolean | undefined): 'in' | 'out' | undefined {
 
   return revealed ? 'in' : 'out'
 }
+
+const options =
+  '.m4x-navigation-menu__trigger:not(:disabled), .m4x-navigation-menu__link:not([aria-disabled="true"])'
 
 export const StackedRoot = forwardRef<
   HTMLElement,
@@ -46,7 +51,24 @@ export const StackedRoot = forwardRef<
 export const StackedList = forwardRef<HTMLUListElement, NavigationMenuListProps>(
   function StackedList({ className, ...props }, ref) {
     return (
-      <ul {...props} ref={ref} className={classNames('m4x-navigation-menu__list', className)} />
+      <div
+        className="m4x-navigation-menu__stacked-list"
+        onPointerOver={(event) => {
+          mark(event.currentTarget, event.target, options)
+        }}
+        onPointerLeave={(event) => {
+          mark(event.currentTarget, null, options)
+        }}
+        onFocus={(event) => {
+          mark(event.currentTarget, event.target, options)
+        }}
+        onBlur={(event) => {
+          mark(event.currentTarget, event.relatedTarget, options)
+        }}
+      >
+        <AnimatedHighlight className="m4x-navigation-menu__highlight" />
+        <ul {...props} ref={ref} className={classNames('m4x-navigation-menu__list', className)} />
+      </div>
     )
   },
 )

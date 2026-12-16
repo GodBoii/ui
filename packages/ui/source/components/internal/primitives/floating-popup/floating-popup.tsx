@@ -34,7 +34,7 @@ export interface FloatingPlacement {
   alignOffset?: number | undefined
 }
 
-interface PositionerBaseProps {
+export interface FloatingPositionerProps {
   side?: FloatingSide
   align?: FloatingAlign
   sideOffset?: number
@@ -45,13 +45,15 @@ interface PositionerBaseProps {
 
 interface FloatingPopupProps<TPopupProps extends object, TPositionerProps extends object> {
   Portal: ComponentType<{ children?: ReactNode; container?: HTMLElement; keepMounted?: boolean }>
-  Positioner: ComponentType<PositionerBaseProps & TPositionerProps>
+  Positioner: ComponentType<FloatingPositionerProps & TPositionerProps>
   Popup: ComponentType<TPopupProps>
   /** Placement with defaults already applied. */
   placement: FloatingPlacement
   popupProps: TPopupProps
   positionerClassName?: string | undefined
   positionerProps?: TPositionerProps | undefined
+  /** Portal destination, which takes precedence over the current portal context. */
+  container?: HTMLElement | undefined
   /** Keeps the popup mounted while it is closed, for one that animates in and out. */
   keepMounted?: boolean | undefined
 }
@@ -68,11 +70,12 @@ export function FloatingPopup<TPopupProps extends object, TPositionerProps exten
     popupProps,
     positionerClassName,
     positionerProps,
+    container,
     keepMounted,
   } = props
   const portal = usePortalContainer()
 
-  const positioner: PositionerBaseProps & TPositionerProps = Object.assign(
+  const positioner: FloatingPositionerProps & TPositionerProps = Object.assign(
     {},
     positionerProps,
     omitUndefined(placement),
@@ -80,7 +83,7 @@ export function FloatingPopup<TPopupProps extends object, TPositionerProps exten
   )
 
   return (
-    <Portal {...portal} {...omitUndefined({ keepMounted })}>
+    <Portal {...portal} {...omitUndefined({ container, keepMounted })}>
       <Positioner {...positioner}>
         <Popup {...popupProps} />
       </Positioner>

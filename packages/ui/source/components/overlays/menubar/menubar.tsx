@@ -1,6 +1,7 @@
 import { Menu as BaseMenu } from '@base-ui/react/menu'
 import { Menubar as BaseMenubar } from '@base-ui/react/menubar'
 import {
+  type ComponentPropsWithoutRef,
   createContext,
   forwardRef,
   type ReactElement,
@@ -14,8 +15,8 @@ import { classNames } from '../../internal/helpers/class-names.js'
 import { isPinned } from '../../internal/helpers/is-pinned.js'
 import { mark } from '../../internal/helpers/mark.js'
 import { usePortalContainer } from '../../internal/helpers/portal-container.js'
-import { useTravel } from '../../internal/helpers/use-travel.js'
 import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
+import { MorphPopup } from '../../internal/primitives/morph-popup/morph-popup.js'
 import { StaggerOptions } from '../../internal/primitives/stagger-options/stagger-options.js'
 import { DropdownMenu } from '../dropdown-menu/dropdown-menu.js'
 
@@ -24,7 +25,6 @@ import type { MenubarMenuProps, MenubarProps } from './types.js'
 import '../../internal/primitives/menu/menu.css'
 import '../../internal/styles/floating-surface.css'
 import '../../internal/styles/option-list.css'
-import '../../internal/styles/morph.css'
 import './menubar.css'
 
 export type { MenubarMenuProps, MenubarProps } from './types.js'
@@ -47,18 +47,23 @@ function MenubarPopup({
   pinned: boolean
 }): ReactElement {
   const portal = usePortalContainer()
-  const travel = useTravel(shown?.id)
 
   return (
-    <BaseMenu.Portal {...portal}>
-      <BaseMenu.Positioner
-        align="start"
-        className="m4x-menu__positioner m4x-morph-positioner"
-        data-travel={travel}
-        positionMethod={pinned ? 'fixed' : 'absolute'}
-        sideOffset={8}
-      >
-        <BaseMenu.Popup className="m4x-menu__popup m4x-menubar__popup m4x-floating-surface m4x-morph-popup">
+    <MorphPopup<
+      ComponentPropsWithoutRef<typeof BaseMenu.Popup>,
+      ComponentPropsWithoutRef<typeof BaseMenu.Positioner>
+    >
+      Portal={BaseMenu.Portal}
+      Positioner={BaseMenu.Positioner}
+      Popup={BaseMenu.Popup}
+      trigger={shown?.id}
+      container={portal.container}
+      placement={{ align: 'start', sideOffset: 8 }}
+      positionerClassName="m4x-menu__positioner"
+      positionerProps={{ positionMethod: pinned ? ('fixed' as const) : ('absolute' as const) }}
+      popupClassName="m4x-menu__popup m4x-menubar__popup m4x-floating-surface"
+      popupProps={{
+        children: (
           <BaseMenu.Viewport className="m4x-morph-viewport">
             <div className="m4x-menubar__content">
               <StaggerOptions />
@@ -66,9 +71,9 @@ function MenubarPopup({
               {shown?.items}
             </div>
           </BaseMenu.Viewport>
-        </BaseMenu.Popup>
-      </BaseMenu.Positioner>
-    </BaseMenu.Portal>
+        ),
+      }}
+    />
   )
 }
 

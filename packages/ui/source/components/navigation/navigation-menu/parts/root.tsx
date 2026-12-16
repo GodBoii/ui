@@ -1,10 +1,9 @@
 import { NavigationMenu as BaseNavigationMenu } from '@base-ui/react/navigation-menu'
-import { forwardRef, useState } from 'react'
+import { type ComponentPropsWithoutRef, forwardRef, useState } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { isPinned } from '../../../internal/helpers/is-pinned.js'
-import { useTravel } from '../../../internal/helpers/use-travel.js'
-import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
+import { MorphPopup } from '../../../internal/primitives/morph-popup/morph-popup.js'
 import { navigationMenuContext } from '../context.js'
 import type { NavigationMenuProps } from '../types.js'
 
@@ -28,7 +27,6 @@ export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(
   ) {
     const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? null)
     const openValue = value !== undefined ? value : uncontrolledValue
-    const travel = useTravel(openValue)
     const [pinned, setPinned] = useState(false)
 
     const handleValueChange = (nextValue: string | null): void => {
@@ -70,21 +68,24 @@ export const NavigationMenuRoot = forwardRef<HTMLElement, NavigationMenuProps>(
         className={classNames('m4x-navigation-menu', className)}
       >
         {children}
-        <FloatingPopup
+        <MorphPopup<
+          ComponentPropsWithoutRef<typeof BaseNavigationMenu.Popup>,
+          ComponentPropsWithoutRef<typeof BaseNavigationMenu.Positioner>
+        >
           Portal={BaseNavigationMenu.Portal}
           Positioner={BaseNavigationMenu.Positioner}
           Popup={BaseNavigationMenu.Popup}
+          trigger={openValue}
           placement={{ sideOffset: 8 }}
-          positionerClassName="m4x-morph-positioner m4x-navigation-menu__positioner"
+          positionerClassName="m4x-navigation-menu__positioner"
           // Centered under its trigger, and never flush with the side of the window.
           positionerProps={{
             collisionPadding: 24,
-            'data-travel': travel,
             positionMethod,
           }}
+          popupClassName="m4x-floating-surface m4x-navigation-menu__popup"
           popupProps={{
             render: <div />,
-            className: 'm4x-floating-surface m4x-morph-popup m4x-navigation-menu__popup',
             children: <BaseNavigationMenu.Viewport className="m4x-navigation-menu__viewport" />,
           }}
         />

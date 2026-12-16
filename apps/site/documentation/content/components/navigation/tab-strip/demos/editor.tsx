@@ -9,6 +9,13 @@ const icons: { [name: string]: ReactElement } = {
   'package.json': <FileJson />,
 }
 
+const descriptions: { [name: string]: string } = {
+  'index.tsx': 'Application entry point',
+  'styles.css': 'Shared application styles',
+  'readme.md': 'Project documentation',
+  'package.json': 'Package metadata and dependencies',
+}
+
 export default function Editor() {
   const [order, setOrder] = useState(['package.json', 'index.tsx', 'styles.css', 'readme.md'])
   const [value, setValue] = useState<string | null>('index.tsx')
@@ -50,7 +57,13 @@ export default function Editor() {
       onValueChange={setValue}
     >
       {order.map((name) => (
-        <TabStrip.Tab key={name} icon={icons[name] ?? <File />} label={name} value={name} />
+        <TabStrip.Tab
+          key={name}
+          icon={icons[name] ?? <File />}
+          label={name}
+          preview={descriptions[name] ?? 'New file'}
+          value={name}
+        />
       ))}
     </TabStrip>
   )

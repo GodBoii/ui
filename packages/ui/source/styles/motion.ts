@@ -56,6 +56,19 @@ export const springLayout = {
   damping: 35,
 } as const
 
+/** A restrained return spring for items that settle back into their reordered slot. */
+export const dragReturnSpring = {
+  bounceStiffness: 450,
+  bounceDamping: 43,
+} as const
+
+/** Removes the decorative return movement when reduced motion is preferred. */
+export const dragReturnInstant = {
+  bounceStiffness: 1_000_000,
+  bounceDamping: 10_000_000,
+  timeConstant: 0,
+} as const
+
 /**
  * Travel spring of a selection indicator that can be dragged (Tabs, Segmented control). It does not
  * overshoot, and it takes no speed from the drag, so a fast release never throws it past the end.
