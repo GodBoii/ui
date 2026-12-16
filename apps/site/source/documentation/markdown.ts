@@ -2,10 +2,12 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 import { readProps } from './build/props.ts'
+import { readStyleReferences, withComponentStyles } from './build/styles.ts'
 import { readTypes } from './build/types.ts'
 import { installationOf, isComponentPage } from './component-pages.ts'
 import { demoLocation } from './demos.ts'
 import { contentDirectory } from './pages.ts'
+import { stylesMarkdown } from './style-reference.ts'
 import type { DocumentationPage } from './types.ts'
 
 /** The address of the Markdown of a page, without the address of the site. */
@@ -16,7 +18,12 @@ export function markdownPath(page: DocumentationPage): string {
 /** A page as Markdown a person or an assistant can read: each demo is replaced by its source. */
 export async function pageMarkdown(page: DocumentationPage): Promise<string> {
   const source = await readFile(join(contentDirectory, page.file), 'utf8')
-  let body = source.replace(/^---\n[\s\S]*?\n---\n/, '').trim()
+  let body = withComponentStyles(source.replace(/^---\n[\s\S]*?\n---\n/, '').trim(), page)
+
+  if (isComponentPage(page)) {
+    const reference = stylesMarkdown(await readStyleReferences(page))
+    body = body.replace('<ApiStyles />', () => reference)
+  }
 
   for (const [tag, name = ''] of body.matchAll(/<Demo name="([^"]+)" \/>/g)) {
     const { directory, file } = demoLocation(page, name)

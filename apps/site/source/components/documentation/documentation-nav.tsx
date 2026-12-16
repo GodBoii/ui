@@ -1,4 +1,5 @@
-import { Button, PanelLeft, Sheet, Tree, type TreeNode } from '@dotm4x/ui'
+import { Button, Sheet, Tree, type TreeNode } from '@dotm4x/ui'
+import { PanelLeft } from '@dotm4x/ui/icons'
 import { type ReactElement, type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 
 import { renderSidebarIcon } from '#/documentation/icons.tsx'

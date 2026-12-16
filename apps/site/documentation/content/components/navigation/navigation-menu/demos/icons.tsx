@@ -1,4 +1,5 @@
-import { BookOpen, Box, NavigationMenu, RefreshCw, Tag } from '@dotm4x/ui'
+import { NavigationMenu } from '@dotm4x/ui'
+import { BookOpen, Box, RefreshCw, Tag } from '@dotm4x/ui/icons'
 
 export default function Icons() {
   return (

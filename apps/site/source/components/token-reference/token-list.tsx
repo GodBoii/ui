@@ -1,4 +1,5 @@
-import { Bell, CopyButton } from '@dotm4x/ui'
+import { CopyButton } from '@dotm4x/ui'
+import { Bell } from '@dotm4x/ui/icons'
 import type { CSSProperties, ReactElement } from 'react'
 
 import type { Token } from './tokens.ts'

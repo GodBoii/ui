@@ -1,19 +1,11 @@
 import {
   Button,
-  Expand,
   Inline,
-  Monitor,
-  Moon,
-  Redo,
   Resizable,
   SegmentedControl,
-  Smartphone,
-  Sun,
-  Tablet,
   Tabs,
   Tooltip,
   TooltipGroup,
-  Undo,
 } from '@dotm4x/ui'
 import { googleFontUrls } from '@dotm4x/ui-themes/google-fonts'
 import {
@@ -25,6 +17,7 @@ import {
   type Theme,
   toCss,
 } from '@dotm4x/ui-themes/theme'
+import { Expand, Monitor, Moon, Redo, Smartphone, Sun, Tablet, Undo } from '@dotm4x/ui/icons'
 import {
   type ReactElement,
   useCallback,

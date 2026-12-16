@@ -1,4 +1,5 @@
-import { CalendarDays, Clock, LayoutGrid, SegmentedControl } from '@dotm4x/ui'
+import { SegmentedControl } from '@dotm4x/ui'
+import { CalendarDays, Clock, LayoutGrid } from '@dotm4x/ui/icons'
 
 export default function WithIcons() {
   return (

@@ -6,17 +6,16 @@ import {
   ChoicePicker,
   ColorPicker,
   defineCast,
-  Dice,
   type Expression,
   Inline,
   Input,
-  RotateCcw,
   type Shape,
   Switch,
   Tabs,
   Tooltip,
   TooltipGroup,
 } from '@dotm4x/ui'
+import { Dice, RotateCcw } from '@dotm4x/ui/icons'
 import { type ComponentProps, type ReactElement, useEffect, useMemo, useState } from 'react'
 
 import { randomName } from './avatar-names.ts'

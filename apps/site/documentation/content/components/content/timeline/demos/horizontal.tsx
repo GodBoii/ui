@@ -1,4 +1,5 @@
-import { Info, Timeline } from '@dotm4x/ui'
+import { Timeline } from '@dotm4x/ui'
+import { Info } from '@dotm4x/ui/icons'
 
 export default function Horizontal() {
   return (

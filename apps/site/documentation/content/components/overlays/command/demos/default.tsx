@@ -1,4 +1,5 @@
-import { Archive, Button, Command, FilePlus, Settings } from '@dotm4x/ui'
+import { Button, Command } from '@dotm4x/ui'
+import { Archive, FilePlus, Settings } from '@dotm4x/ui/icons'
 import { useState } from 'react'
 
 const items = [

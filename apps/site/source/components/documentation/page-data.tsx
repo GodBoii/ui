@@ -5,6 +5,7 @@ import type { ComponentGroup } from '#/components/component-gallery/component-ga
 import type { TokenGroup } from '#/components/token-reference/token-reference.tsx'
 import type { PropDoc } from '#/documentation/build/props.ts'
 import type { TypeDoc } from '#/documentation/build/types.ts'
+import type { StyleReference } from '#/documentation/style-reference.ts'
 import type { DocumentationPage } from '#/documentation/types.ts'
 
 export interface DemoData {
@@ -21,6 +22,7 @@ export interface PartData {
 /** Everything a page shows that has to be read from files, worked out while the site is built. */
 export interface PageData {
   page: DocumentationPage
+  styles: StyleReference[]
   /** The pages under this one, for the lists. */
   pages: DocumentationPage[]
   demos: { [name: string]: DemoData }

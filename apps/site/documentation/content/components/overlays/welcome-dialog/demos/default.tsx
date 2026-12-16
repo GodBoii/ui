@@ -1,4 +1,5 @@
-import { AppWindow, Button, Inline, Sparkles, Tour, WelcomeDialog } from '@dotm4x/ui'
+import { Button, Inline, Tour, WelcomeDialog } from '@dotm4x/ui'
+import { AppWindow, Sparkles } from '@dotm4x/ui/icons'
 import { useState } from 'react'
 
 export default function Default() {

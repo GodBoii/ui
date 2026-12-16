@@ -375,6 +375,30 @@ describe('Header.NavigationMenu', () => {
     expect(row).toHaveAttribute('aria-expanded', 'true')
   })
 
+  it('moves the compact navigation highlight between links and disclosure rows', async () => {
+    const user = userEvent.setup()
+    renderHeader({ compact: true })
+
+    await user.click(screen.getByRole('button', { name: 'Menu' }))
+    const docs = screen.getByRole('link', { name: 'Docs' })
+    const components = screen.getByRole('button', { name: 'Components' })
+
+    await user.hover(docs)
+    expect(docs).toHaveAttribute('data-highlighted')
+
+    await user.hover(components)
+    expect(docs).not.toHaveAttribute('data-highlighted')
+    expect(components).toHaveAttribute('data-highlighted')
+
+    await user.unhover(components)
+    expect(components).not.toHaveAttribute('data-highlighted')
+
+    act(() => {
+      docs.focus()
+    })
+    expect(docs).toHaveAttribute('data-highlighted')
+  })
+
   it('collapses and clears the expanded state when it stops being compact', async () => {
     const user = userEvent.setup()
     const { rerender } = renderHeader({ compact: true })

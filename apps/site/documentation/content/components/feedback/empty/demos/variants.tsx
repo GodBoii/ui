@@ -1,4 +1,5 @@
-import { Empty, Inbox, Stack } from '@dotm4x/ui'
+import { Empty, Stack } from '@dotm4x/ui'
+import { Inbox } from '@dotm4x/ui/icons'
 
 export default function Variants() {
   return (

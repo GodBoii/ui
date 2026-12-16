@@ -1,3 +1,4 @@
+import { PreviewCard } from '@base-ui/react/preview-card'
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import { Reorder } from 'motion/react'
 import type { ForwardRefExoticComponent, RefAttributes } from 'react'
@@ -8,9 +9,10 @@ import { Button } from '../../actions/button/button.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { useMessages } from '../../internal/i18n/messages.js'
 
-import { tabStripContext, type TabStripState } from './context.js'
+import { tabStripContext, type TabStripPreviewPayload, type TabStripState } from './context.js'
 import { arrange } from './helpers/arrange.js'
 import { messages } from './messages.js'
+import { TabPreview } from './parts/tab-preview.js'
 import { TabStripTab } from './parts/tab.js'
 import type { TabStripGroup, TabStripGroupColor, TabStripProps } from './types.js'
 
@@ -53,7 +55,9 @@ const TabStripRoot = forwardRef<HTMLDivElement, TabStripProps>(function TabStrip
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? null)
   const selected = value === undefined ? uncontrolledValue : value
   const bounds = useRef<HTMLDivElement>(null)
+  const blockedHover = useRef<string | null>(null)
   const moved = useRef<string | null>(null)
+  const [previewHandle] = useState(() => PreviewCard.createHandle<TabStripPreviewPayload>())
 
   function arranged(
     next: readonly string[],
@@ -76,11 +80,13 @@ const TabStripRoot = forwardRef<HTMLDivElement, TabStripProps>(function TabStrip
   }
 
   const context: TabStripState = {
+    blockedHover,
     bounds,
     closable: onClose !== undefined,
     groupable: onGroupsChange !== undefined,
     groups,
     indicator,
+    previewHandle,
     moved,
     order,
     pinnable: onPinnedChange !== undefined,
@@ -191,15 +197,34 @@ const TabStripRoot = forwardRef<HTMLDivElement, TabStripProps>(function TabStrip
           {announcement}
         </span>
       </BaseTabs.Root>
+      <PreviewCard.Root
+        handle={previewHandle}
+        onOpenChange={(open, eventDetails) => {
+          const openedByPress = eventDetails.reason === 'trigger-press'
+          const openedByBlockedHover =
+            (eventDetails.reason === 'trigger-hover' || eventDetails.reason === 'trigger-focus') &&
+            eventDetails.trigger?.id === blockedHover.current
+
+          const pointerFocus =
+            eventDetails.reason === 'trigger-focus' &&
+            !eventDetails.trigger?.matches(':focus-visible')
+
+          if (open && (openedByPress || openedByBlockedHover || pointerFocus)) {
+            eventDetails.cancel()
+          }
+        }}
+      >
+        {({ payload }) => <TabPreview shown={payload} />}
+      </PreviewCard.Root>
     </tabStripContext.Provider>
   )
 })
 
 /**
  * A row of tabs that people put in order by dragging them, or with Alt and the arrow keys. A tab
- * can have an icon, be pinned, join a group, close alone or with others, and open a context menu,
- * and a button after the tabs creates a new one. The strip does not render the content of the
- * tabs: show it for the selected value.
+ * can have an icon, be pinned, join a group, close alone or with others, and show a preview on
+ * hover and a context menu on right click. A button after the tabs creates a new one. The
+ * strip does not render the content of the tabs: show it for the selected value.
  */
 export interface TabStripComponent extends ForwardRefExoticComponent<
   TabStripProps & RefAttributes<HTMLDivElement>

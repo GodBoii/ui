@@ -1,4 +1,5 @@
-import { Button, Card, RotateCcw, SlideEffect, Stack } from '@dotm4x/ui'
+import { Button, Card, SlideEffect, Stack } from '@dotm4x/ui'
+import { RotateCcw } from '@dotm4x/ui/icons'
 import { useState } from 'react'
 
 export default function Default() {

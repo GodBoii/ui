@@ -1,4 +1,5 @@
-import { Button, Callout, CheckCircle, Paragraph } from '@dotm4x/ui'
+import { Button, Callout, Paragraph } from '@dotm4x/ui'
+import { CheckCircle } from '@dotm4x/ui/icons'
 import { useState } from 'react'
 
 export default function Dismissible() {

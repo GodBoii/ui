@@ -1,4 +1,5 @@
-import { Button, Empty, FolderOpen, Plus } from '@dotm4x/ui'
+import { Button, Empty } from '@dotm4x/ui'
+import { FolderOpen, Plus } from '@dotm4x/ui/icons'
 
 export default function Default() {
   return (

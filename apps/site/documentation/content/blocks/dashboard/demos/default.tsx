@@ -1,5 +1,4 @@
 import {
-  Box,
   Button,
   Chart,
   type ColumnDef,
@@ -11,14 +10,12 @@ import {
   DateRangePicker,
   Grid,
   Heading,
-  Home,
   Inline,
-  Search,
-  ShoppingCart,
   Sidebar,
   Stack,
   Stat,
 } from '@dotm4x/ui'
+import { Box, Home, Search, ShoppingCart } from '@dotm4x/ui/icons'
 import { useState } from 'react'
 
 interface Order {

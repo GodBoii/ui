@@ -124,6 +124,7 @@ export const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function
             >
               <Sheet.Content
                 className="m4x-sidebar__mobile-sheet"
+                fill
                 showCloseButton={false}
                 aria-label={label}
                 style={mobileSheetStyle}

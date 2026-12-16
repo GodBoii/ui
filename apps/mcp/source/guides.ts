@@ -21,7 +21,8 @@ import '@dotm4x/ui/styles.css'
 Import components and icons from the package:
 
 \`\`\`tsx
-import { Button, Check } from '@dotm4x/ui'
+import { Button } from '@dotm4x/ui'
+import { Check } from '@dotm4x/ui/icons'
 
 export function Save() {
   return (

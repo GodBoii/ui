@@ -1,6 +1,8 @@
-import type { IconComponent, IconMetadata } from '@dotm4x/ui'
 import { iconMetadata } from '@dotm4x/ui/icon-metadata'
 import * as icons from '@dotm4x/ui/icons'
+
+type IconComponent = icons.IconComponent
+type IconMetadata = icons.IconMetadata
 
 /** A catalog entry combining public icon metadata with its component. */
 export interface IconCatalogEntry {
@@ -103,7 +105,7 @@ export function toSvgMarkup(entry: IconCatalogEntry): string {
 
 /** The import statement that brings one icon into a project. */
 export function toImportStatement(entry: IconCatalogEntry): string {
-  return `import { ${entry.component} } from '@dotm4x/ui'`
+  return `import { ${entry.component} } from '@dotm4x/ui/icons'`
 }
 
 /** The JSX element for one icon. */

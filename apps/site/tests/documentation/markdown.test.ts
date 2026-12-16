@@ -18,5 +18,8 @@ describe('page Markdown', () => {
     expect(markdown).toMatch(/^# Button\n/)
     expect(markdown).toContain('export default function Default()')
     expect(markdown).not.toContain('<Demo ')
+    expect(markdown).toContain('## Styles')
+    expect(markdown).toContain('.m4x-button:focus-visible')
+    expect(markdown).not.toContain('<ApiStyles />')
   })
 })

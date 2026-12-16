@@ -1,6 +1,6 @@
 {
   "name": "@dotm4x/ui",
-  "version": "0.1.0-alpha.12",
+  "version": "0.1.0-alpha.13",
   "description": "Components, motion, themes, and illustrations for every state.",
   "repository": {
     "type": "git",
@@ -26,8 +26,8 @@
     },
     "./styles.css": "./dist/styles/index.css",
     "./icons": {
-      "types": "./dist/icons/generated.d.ts",
-      "import": "./dist/icons/generated.js"
+      "types": "./dist/icons/index.d.ts",
+      "import": "./dist/icons/index.js"
     },
     "./icon-metadata": {
       "types": "./dist/icons/metadata.generated.d.ts",

@@ -1,4 +1,5 @@
-import { Button, Eye, EyeOff, Menu, MorphIcon, Pause, Play, X } from '@dotm4x/ui'
+import { Button } from '@dotm4x/ui'
+import { Eye, EyeOff, Menu, MorphIcon, Pause, Play, X } from '@dotm4x/ui/icons'
 import { useState } from 'react'
 
 const pairs = [

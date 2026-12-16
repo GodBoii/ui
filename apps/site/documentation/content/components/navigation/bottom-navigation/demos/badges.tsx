@@ -1,4 +1,5 @@
-import { Bell, BottomNavigation, Home, UserRound } from '@dotm4x/ui'
+import { BottomNavigation } from '@dotm4x/ui'
+import { Bell, Home, UserRound } from '@dotm4x/ui/icons'
 
 export default function Badges() {
   return (

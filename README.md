@@ -42,7 +42,8 @@ npm install @dotm4x/ui
 Then import the styles once and use any component.
 
 ```tsx
-import { Button, Check } from '@dotm4x/ui'
+import { Button } from '@dotm4x/ui'
+import { Check } from '@dotm4x/ui/icons'
 import '@dotm4x/ui/styles.css'
 
 export function Example() {

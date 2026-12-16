@@ -1,4 +1,5 @@
-import { Box, Paragraph, Sidebar } from '@dotm4x/ui'
+import { Paragraph, Sidebar } from '@dotm4x/ui'
+import { Box } from '@dotm4x/ui/icons'
 
 const items = [
   {

@@ -1,15 +1,5 @@
-import {
-  Avatar,
-  Badge,
-  Bell,
-  Button,
-  Grid,
-  Inline,
-  Plus,
-  Progress,
-  SearchField,
-  Stack,
-} from '@dotm4x/ui'
+import { Avatar, Badge, Button, Grid, Inline, Progress, SearchField, Stack } from '@dotm4x/ui'
+import { Bell, Plus } from '@dotm4x/ui/icons'
 import type { ReactElement } from 'react'
 
 import { Panel } from './parts.tsx'

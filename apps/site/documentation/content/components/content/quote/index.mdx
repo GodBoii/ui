@@ -1,0 +1,100 @@
+---
+title: Quote
+description: A quotation with an optional attribution, for testimonials and editorial content.
+tags: [testimonial, blockquote, citation, attribution]
+---
+
+## Usage
+
+```tsx
+import { Inline, Quote } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <Quote variant="surface">
+      <Quote.Text>It made the work feel simple again.</Quote.Text>
+      <Quote.Attribution>
+        <Inline gap={2}>
+          <Quote.Author>Riley Park</Quote.Author>
+          <Quote.Detail>Product designer, Northstar</Quote.Detail>
+        </Inline>
+      </Quote.Attribution>
+    </Quote>
+  )
+}
+```
+
+Keep the cited words in `Quote.Text` and their attribution in `Quote.Attribution`. Compose an
+`Avatar` or other identity content inside the attribution when it helps identify the speaker.
+
+## Anatomy
+
+```tsx
+<Quote>
+  <Quote.Text />
+  <Quote.Attribution>
+    <Quote.Author />
+    <Quote.Detail />
+    <Quote.Source />
+  </Quote.Attribution>
+</Quote>
+```
+
+## Examples
+
+### Testimonial
+
+A surface variant pairs a customer's words with their identity.
+
+<Demo name="default" />
+
+### Editorial source
+
+Use `Quote.Source` for the title of a cited work or publication.
+
+<Demo name="editorial" />
+
+### Plain quote
+
+Use the plain variant for a quotation that belongs directly in the page flow.
+
+<Demo name="plain" />
+
+## Parts
+
+### Quote
+
+Renders the figure that groups a quotation and its attribution. It accepts native figure attributes
+and forwards its ref. `variant` selects a plain, surfaced, or featured treatment.
+
+<ApiProps of="Quote" />
+
+### Quote.Text
+
+Renders a `<blockquote>` for the quoted words and accepts its native attributes, including `cite`.
+
+### Quote.Attribution
+
+Renders a `<figcaption>` for the person or source associated with the quote.
+
+### Quote.Author
+
+Renders a `<span>` for the speaker's name.
+
+### Quote.Detail
+
+Renders a `<span>` for the author's role, organization, or other identifying detail.
+
+### Quote.Source
+
+Renders a `<cite>` for the title of a cited work or publication.
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+- The figure, block quotation, and caption keep quoted text distinct from its attribution.
+- Use `Quote.Source` for a work or publication title; use `Quote.Author` for a person's name.
+- Keep the author and any other meaningful context in text, even when an avatar or image is present.

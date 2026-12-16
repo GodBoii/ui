@@ -1,5 +1,6 @@
-import { Button, Dialog, Download, Tabs, Textarea } from '@dotm4x/ui'
+import { Button, Dialog, Tabs, Textarea } from '@dotm4x/ui'
 import { fromCss, type Theme } from '@dotm4x/ui-themes/theme'
+import { Download } from '@dotm4x/ui/icons'
 import { type ReactElement, useState } from 'react'
 
 import { type Kind, kinds, names } from './files.ts'

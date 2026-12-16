@@ -9,6 +9,7 @@ import { TokenReference } from '#/components/token-reference/index.ts'
 import type { DocumentationPage } from '#/documentation/types.ts'
 
 import { ApiProps } from './api-props.tsx'
+import { ApiStyles } from './api-styles.tsx'
 import { ApiType, ApiTypes } from './api-types.tsx'
 import { ClientTab, ClientTabs } from './client-tabs.tsx'
 import { Demo } from './demo.tsx'
@@ -65,6 +66,7 @@ export function createMdxComponents(
     AvatarEditor,
     Contributors,
     ApiProps,
+    ApiStyles,
     ApiType,
     ApiTypes,
     DoDont,

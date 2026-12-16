@@ -1,4 +1,5 @@
-import { Book, BottomNavigation, LayoutGrid, Palette, Shapes } from '@dotm4x/ui'
+import { BottomNavigation } from '@dotm4x/ui'
+import { Book, LayoutGrid, Palette, Shapes } from '@dotm4x/ui/icons'
 import type { ReactElement } from 'react'
 
 import { usePathname } from '#/router.tsx'

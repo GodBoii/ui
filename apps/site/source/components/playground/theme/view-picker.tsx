@@ -1,13 +1,5 @@
-import {
-  Button,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChoiceGrid,
-  Dialog,
-  Inline,
-  Tooltip,
-} from '@dotm4x/ui'
+import { Button, ChoiceGrid, Dialog, Inline, Tooltip } from '@dotm4x/ui'
+import { ChevronDown, ChevronLeft, ChevronRight } from '@dotm4x/ui/icons'
 import { type CSSProperties, type ReactElement, useState } from 'react'
 
 import { type View, views } from './view-list.ts'

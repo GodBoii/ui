@@ -2,7 +2,7 @@
 
 **A design system you can make your own.**
 
-The React implementation of the dotm4x/ui design language: components, icons, illustrations, and design tokens, built to work together.
+The React implementation of the dotm4x/ui design language: components, icons, illustrations, and design tokens, built to work together. Import components from `@dotm4x/ui` and icons from `@dotm4x/ui/icons`.
 
 The [design guidelines](../../guidelines/README.md) state intent and behavior. This package implements them and does not extend them.
 
@@ -11,7 +11,8 @@ The [design guidelines](../../guidelines/README.md) state intent and behavior. T
 Import the stylesheet once, then use the components and icons.
 
 ```tsx
-import { Button, Check } from '@dotm4x/ui'
+import { Button } from '@dotm4x/ui'
+import { Check } from '@dotm4x/ui/icons'
 import '@dotm4x/ui/styles.css'
 
 export function Example() {

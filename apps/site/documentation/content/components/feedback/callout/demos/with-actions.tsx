@@ -1,4 +1,5 @@
-import { Button, Callout, Info, Paragraph } from '@dotm4x/ui'
+import { Button, Callout, Paragraph } from '@dotm4x/ui'
+import { Info } from '@dotm4x/ui/icons'
 
 export default function WithActions() {
   return (

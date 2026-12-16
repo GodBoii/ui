@@ -1,12 +1,5 @@
-import {
-  File,
-  FileCode,
-  FileJson,
-  FileText,
-  Palette,
-  TabStrip,
-  type TabStripGroup,
-} from '@dotm4x/ui'
+import { TabStrip, type TabStripGroup } from '@dotm4x/ui'
+import { File, FileCode, FileJson, FileText, Palette } from '@dotm4x/ui/icons'
 import { type ReactElement, useState } from 'react'
 
 const icons: { [name: string]: ReactElement } = {
@@ -14,6 +7,13 @@ const icons: { [name: string]: ReactElement } = {
   'styles.css': <Palette />,
   'readme.md': <FileText />,
   'package.json': <FileJson />,
+}
+
+const descriptions: { [name: string]: string } = {
+  'index.tsx': 'Application entry point',
+  'styles.css': 'Shared application styles',
+  'readme.md': 'Project documentation',
+  'package.json': 'Package metadata and dependencies',
 }
 
 export default function Editor() {
@@ -57,7 +57,13 @@ export default function Editor() {
       onValueChange={setValue}
     >
       {order.map((name) => (
-        <TabStrip.Tab key={name} icon={icons[name] ?? <File />} label={name} value={name} />
+        <TabStrip.Tab
+          key={name}
+          icon={icons[name] ?? <File />}
+          label={name}
+          preview={descriptions[name] ?? 'New file'}
+          value={name}
+        />
       ))}
     </TabStrip>
   )

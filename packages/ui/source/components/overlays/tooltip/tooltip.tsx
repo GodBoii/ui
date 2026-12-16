@@ -1,6 +1,7 @@
 import { Tooltip as BaseTooltip } from '@base-ui/react/tooltip'
 import {
   cloneElement,
+  type ComponentPropsWithoutRef,
   createContext,
   type ReactElement,
   type ReactNode,
@@ -11,10 +12,9 @@ import {
 } from 'react'
 
 import { atRest } from '../../internal/helpers/at-rest.js'
-import { useTravel } from '../../internal/helpers/use-travel.js'
 import { FloatingPopup } from '../../internal/primitives/floating-popup/floating-popup.js'
+import { MorphPopup } from '../../internal/primitives/morph-popup/morph-popup.js'
 
-import '../../internal/styles/morph.css'
 import './tooltip.css'
 
 /** Preferred side of the trigger where the tooltip is displayed. */
@@ -53,20 +53,22 @@ interface Shown {
 const groupContext = createContext<ReturnType<typeof BaseTooltip.createHandle<Shown>> | null>(null)
 
 function SharedTooltip({ shown }: { shown: Shown | undefined }): ReactElement {
-  const travel = useTravel(shown?.id)
-
   // Each trigger carries its own description, so this is only what is seen.
   return (
-    <FloatingPopup
+    <MorphPopup<
+      ComponentPropsWithoutRef<typeof BaseTooltip.Popup>,
+      ComponentPropsWithoutRef<typeof BaseTooltip.Positioner>
+    >
       Portal={BaseTooltip.Portal}
       Positioner={BaseTooltip.Positioner}
       Popup={BaseTooltip.Popup}
+      trigger={shown?.id}
       placement={{ side: shown?.side ?? 'top', sideOffset: 8 }}
-      positionerClassName="m4x-tooltip__positioner m4x-morph-positioner"
-      positionerProps={{ anchor: atRest(shown?.element()), 'data-travel': travel }}
+      positionerClassName="m4x-tooltip__positioner"
+      popupClassName="m4x-tooltip__content m4x-tooltip__content--shared"
+      positionerProps={{ anchor: atRest(shown?.element()) }}
       popupProps={{
-        'aria-hidden': 'true',
-        className: 'm4x-tooltip__content m4x-tooltip__content--shared m4x-morph-popup',
+        'aria-hidden': true,
         children: (
           <>
             <BaseTooltip.Arrow className="m4x-tooltip__arrow" />

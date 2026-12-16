@@ -2,19 +2,16 @@ import {
   Button,
   ChoiceGrid,
   Inline,
-  Laptop,
-  Moon,
-  Palette,
   Paragraph,
   Popover,
   ScrollArea,
   SearchField,
   SegmentedControl,
   Stack,
-  Sun,
 } from '@dotm4x/ui'
 import { catalog, findThemes } from '@dotm4x/ui-themes/options'
 import { encodeTheme } from '@dotm4x/ui-themes/theme'
+import { Laptop, Moon, Palette, Sun } from '@dotm4x/ui/icons'
 import { type ReactElement, useEffect, useState } from 'react'
 
 import { useMode } from '#/components/mode/index.ts'

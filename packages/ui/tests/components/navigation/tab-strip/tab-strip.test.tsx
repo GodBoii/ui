@@ -45,6 +45,7 @@ function Example({ closed, onOrderChange, pinnedTabs = [], ...props }: ExamplePr
           icon={<svg data-testid={`icon-${name}`} />}
           label={name}
           menu={<ContextMenu.Item>Duplicate {name}</ContextMenu.Item>}
+          preview={`Preview of ${name}`}
           value={name}
         />
       ))}
@@ -141,6 +142,47 @@ describe('TabStrip', () => {
     const items = (await screen.findAllByRole('menuitem')).map((item) => item.textContent)
     expect(items.at(-1)).toBe('Duplicate Two')
     expect(items).toContain('Close tab')
+    expect(screen.queryByText('Preview of Two')).toBeNull()
+  })
+
+  it('does not open the preview when a tab is clicked', async () => {
+    const user = userEvent.setup()
+    render(<Example />)
+
+    await user.click(screen.getByRole('tab', { name: 'Two' }))
+    await new Promise((resolve) => setTimeout(resolve, 400))
+
+    expect(screen.getByRole('tab', { name: 'Two' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.queryByRole('menu')).toBeNull()
+    expect(screen.queryByText('Preview of Two')).toBeNull()
+  })
+
+  it('shows only the preview on hover and moves it to the next tab', async () => {
+    const user = userEvent.setup()
+    render(<Example />)
+
+    await user.hover(screen.getByRole('tab', { name: 'Two' }))
+
+    expect(await screen.findByText('Preview of Two')).toBeTruthy()
+    expect(screen.queryByRole('menu')).toBeNull()
+    expect(screen.queryByText('Duplicate Two')).toBeNull()
+
+    await user.hover(screen.getByRole('tab', { name: 'Three' }))
+
+    expect(await screen.findByText('Preview of Three')).toBeTruthy()
+    expect(screen.queryByRole('menu')).toBeNull()
+  })
+
+  it('closes the hover popup when another tab is clicked', async () => {
+    const user = userEvent.setup()
+    render(<Example />)
+
+    await user.hover(screen.getByRole('tab', { name: 'Two' }))
+    await screen.findByText('Preview of Two')
+    await user.click(screen.getByRole('tab', { name: 'Three' }))
+
+    expect(screen.getByRole('tab', { name: 'Three' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.queryByText('Preview of Two')).toBeNull()
   })
 
   it('closes the other tabs', async () => {

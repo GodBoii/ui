@@ -10,8 +10,7 @@ const meta = {
     layout: 'centered',
     docs: {
       description: {
-        component:
-          'A row of tabs that people put in order, close, and open a menu on, with a button to create more.',
+        component: 'A row of tabs that people reorder, preview, pin, group, and close.',
       },
     },
   },
@@ -33,6 +32,13 @@ const icons: { [name: string]: ReactElement } = {
   'styles.css': <Palette />,
   'readme.md': <FileText />,
   'package.json': <FileJson />,
+}
+
+const descriptions: { [name: string]: string } = {
+  'index.tsx': 'Application entry point',
+  'styles.css': 'Shared application styles',
+  'readme.md': 'Project documentation',
+  'package.json': 'Package metadata and dependencies',
 }
 
 export const Default: StoryCase = {
@@ -60,8 +66,7 @@ export const Editor: StoryCase = {
   parameters: {
     docs: {
       description: {
-        story:
-          'Tabs that close, pin, and join groups from their context menu, with a button that creates a new one.',
+        story: 'Hover to preview a file. Right click to pin, group, or close it.',
       },
     },
   },
@@ -106,7 +111,13 @@ export const Editor: StoryCase = {
         onValueChange={setValue}
       >
         {order.map((name) => (
-          <TabStrip.Tab key={name} icon={icons[name] ?? <File />} label={name} value={name} />
+          <TabStrip.Tab
+            key={name}
+            icon={icons[name] ?? <File />}
+            label={name}
+            preview={descriptions[name] ?? 'New file'}
+            value={name}
+          />
         ))}
       </TabStrip>
     )

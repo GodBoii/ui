@@ -1,5 +1,6 @@
-import { Button, CopyButton, Input, Sheet, Tabs, Upload } from '@dotm4x/ui'
+import { Button, CopyButton, Input, Sheet, Tabs } from '@dotm4x/ui'
 import { encodeTheme, type Theme, toCss, toThemeName } from '@dotm4x/ui-themes/theme'
+import { Upload } from '@dotm4x/ui/icons'
 import { type ReactElement, useState } from 'react'
 
 import { HighlightedCode } from '#/components/documentation/highlighted-code.tsx'

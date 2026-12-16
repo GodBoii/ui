@@ -1,4 +1,5 @@
-import { Callout, CircleX, Info, Paragraph, Stack } from '@dotm4x/ui'
+import { Callout, Paragraph, Stack } from '@dotm4x/ui'
+import { CircleX, Info } from '@dotm4x/ui/icons'
 
 export default function Roles() {
   return (

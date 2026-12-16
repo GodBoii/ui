@@ -1,4 +1,5 @@
-import { Bell, BottomNavigation, Button, Home, Play, UserRound } from '@dotm4x/ui'
+import { BottomNavigation, Button } from '@dotm4x/ui'
+import { Bell, Home, Play, UserRound } from '@dotm4x/ui/icons'
 import { useRef } from 'react'
 
 const songs = [

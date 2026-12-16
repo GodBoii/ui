@@ -1,4 +1,4 @@
-import { Command, type IconComponent, iconMetadata, Shortcut } from '@dotm4x/ui'
+import { Command, Shortcut } from '@dotm4x/ui'
 import * as iconSet from '@dotm4x/ui/icons'
 import { type ReactElement, type ReactNode, useEffect, useMemo, useState } from 'react'
 
@@ -30,7 +30,7 @@ export function SearchDialog({
   const items = useMemo(() => {
     const icons: SearchGroup = {
       label: 'Icons',
-      items: iconMetadata.map((icon) => ({
+      items: iconSet.iconMetadata.map((icon) => ({
         // Each icon is shown as itself.
         icon: icon.component,
         label: icon.component,
@@ -44,7 +44,9 @@ export function SearchDialog({
         return renderSidebarIcon(name)
       }
 
-      const Icon = (iconSet as unknown as { [key: string]: IconComponent | undefined })[name ?? '']
+      const Icon = (iconSet as unknown as { [key: string]: iconSet.IconComponent | undefined })[
+        name ?? ''
+      ]
 
       return Icon ? <Icon aria-hidden="true" /> : undefined
     }

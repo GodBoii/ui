@@ -24,6 +24,8 @@ export type ScrollAreaScrollbar = 'none' | 'vertical' | 'horizontal' | 'both' | 
 export type ScrollAreaEdgeEffect = 'none' | 'fade' | 'blur'
 
 export type ScrollAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'className' | 'style'> & {
+  /** Makes the content fill the available height when it is shorter than the viewport. */
+  fill?: boolean | undefined
   /**
    * Axes that can scroll. Overflow on the other axis is clipped. Defaults to `vertical`.
    * @default `'vertical'`
@@ -66,6 +68,7 @@ export type ScrollAreaProps = Omit<HTMLAttributes<HTMLDivElement>, 'className' |
 export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
   {
     orientation = 'vertical',
+    fill = false,
     scrollbar = 'none',
     edgeEffect,
     edgeEffectSize,
@@ -104,6 +107,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
 
   const rootClassName = [
     'm4x-scroll-area',
+    fill && 'm4x-scroll-area--fill',
     scrollbarMode === 'auto' && 'm4x-scroll-area--auto-scrollbar',
     resolvedEdgeEffect !== 'none' && `m4x-scroll-area--${resolvedEdgeEffect}`,
     className,

@@ -1,4 +1,5 @@
-import { Empty, SearchX, Stack } from '@dotm4x/ui'
+import { Empty, Stack } from '@dotm4x/ui'
+import { SearchX } from '@dotm4x/ui/icons'
 
 export default function Sizes() {
   return (

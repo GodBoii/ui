@@ -1,4 +1,5 @@
-import { Button, Search } from '@dotm4x/ui'
+import { Button } from '@dotm4x/ui'
+import { Search } from '@dotm4x/ui/icons'
 import { lazy, type ReactElement, Suspense, useEffect, useState } from 'react'
 
 import './site-search.css'

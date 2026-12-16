@@ -4,7 +4,6 @@ import {
   ColorPanel,
   Heading,
   Paragraph,
-  Plus,
   Popover,
   SearchField,
   SegmentedControl,
@@ -24,6 +23,7 @@ import {
   withAnswer,
 } from '@dotm4x/ui-themes/options'
 import type { Mode, Theme } from '@dotm4x/ui-themes/theme'
+import { Plus } from '@dotm4x/ui/icons'
 import { type ReactElement, type ReactNode, useState } from 'react'
 
 import type { Token } from '#/components/token-reference/tokens.ts'

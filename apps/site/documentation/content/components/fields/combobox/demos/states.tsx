@@ -1,4 +1,5 @@
-import { Combobox, Search, Stack } from '@dotm4x/ui'
+import { Combobox, Stack } from '@dotm4x/ui'
+import { Search } from '@dotm4x/ui/icons'
 
 const fruit = [
   { value: 'apple', label: 'Apple' },

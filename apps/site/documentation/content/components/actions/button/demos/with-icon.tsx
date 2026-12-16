@@ -1,4 +1,5 @@
-import { ArrowRight, Button, Plus } from '@dotm4x/ui'
+import { Button } from '@dotm4x/ui'
+import { ArrowRight, Plus } from '@dotm4x/ui/icons'
 
 export default function WithIcon() {
   return (

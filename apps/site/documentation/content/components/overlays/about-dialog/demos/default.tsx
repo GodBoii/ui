@@ -1,4 +1,5 @@
-import { AboutDialog, AppWindow, Paragraph } from '@dotm4x/ui'
+import { AboutDialog, Paragraph } from '@dotm4x/ui'
+import { AppWindow } from '@dotm4x/ui/icons'
 
 export default function Default() {
   return (

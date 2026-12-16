@@ -1,4 +1,5 @@
-import { Badge, Callout, Grid, Heading, Info, Inline, Paragraph, Stack } from '@dotm4x/ui'
+import { Badge, Callout, Grid, Heading, Inline, Paragraph, Stack } from '@dotm4x/ui'
+import { Info } from '@dotm4x/ui/icons'
 import type { ReactElement } from 'react'
 
 const contents = ['Introduction', 'Installation', 'Theming', 'Tokens', 'Dark mode']

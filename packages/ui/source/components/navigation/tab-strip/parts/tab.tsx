@@ -1,16 +1,23 @@
+import { PreviewCard } from '@base-ui/react/preview-card'
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
 import { AnimatePresence, motion, Reorder, useReducedMotion } from 'motion/react'
 import {
   forwardRef,
   type KeyboardEvent,
   useContext,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react'
 
 import { X } from '../../../../icons/index.js'
-import { durationFast, springLayout } from '../../../../styles/motion.js'
+import {
+  dragReturnInstant,
+  dragReturnSpring,
+  durationFast,
+  springLayout,
+} from '../../../../styles/motion.js'
 import { Button } from '../../../actions/button/button.js'
 import { assertDefined } from '../../../internal/helpers/assert-defined.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
@@ -32,6 +39,7 @@ export const TabStripTab = forwardRef<HTMLButtonElement, TabStripTabProps>(funct
     icon,
     label,
     menu,
+    preview,
     onKeyDown,
     type = 'button',
     value,
@@ -44,7 +52,9 @@ export const TabStripTab = forwardRef<HTMLButtonElement, TabStripTabProps>(funct
     'TabStrip.Tab must be used within TabStrip',
   )
   const text = useMessages(messages)
+  const menuId = useId()
   const reduceMotion = useReducedMotion()
+  const dragTransition = reduceMotion ? dragReturnInstant : dragReturnSpring
   const tabRef = useRef<HTMLButtonElement | null>(null)
   const [dragging, setDragging] = useState(false)
   const [rtl, setRtl] = useState(false)
@@ -126,45 +136,72 @@ export const TabStripTab = forwardRef<HTMLButtonElement, TabStripTabProps>(funct
     accessibleName = text.inGroup(label, group.label)
   }
 
+  const tab = (
+    <BaseTabs.Tab
+      {...props}
+      ref={setRef}
+      aria-label={accessibleName}
+      className={classNames('m4x-tab-strip__tab', className)}
+      data-pinned={pinned || undefined}
+      disabled={disabled}
+      type={type}
+      value={value}
+      onKeyDown={handleKeyDown}
+    >
+      {(icon !== undefined || pinned) && (
+        // The tab changes size while it is pinned, and the icon moves with it instead of stretching.
+        <motion.span
+          aria-hidden="true"
+          className="m4x-tab-strip__icon"
+          layout="position"
+          transition={layoutTransition}
+        >
+          {icon ?? Array.from(label)[0]}
+        </motion.span>
+      )}
+      <AnimatePresence initial={false} mode="popLayout">
+        {!pinned && (
+          <motion.span
+            key="label"
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            initial={{ opacity: 0 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: durationFast }}
+          >
+            {children ?? label}
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </BaseTabs.Tab>
+  )
+  const trigger =
+    preview !== undefined ? (
+      <PreviewCard.Trigger
+        id={menuId}
+        handle={context.previewHandle}
+        payload={{ id: value, icon: icon ?? Array.from(label)[0], label, content: preview }}
+        delay={350}
+        closeDelay={150}
+        onMouseDownCapture={(event) => {
+          if (event.button === 0 || event.button === 2) {
+            context.blockedHover.current = menuId
+            context.previewHandle.close()
+          }
+        }}
+        onMouseLeave={() => {
+          if (context.blockedHover.current === menuId) {
+            context.blockedHover.current = null
+          }
+        }}
+        render={tab}
+      />
+    ) : (
+      tab
+    )
   const content = (
     <>
       {context.selected === value && <TabIndicator id={context.indicator} />}
-      <BaseTabs.Tab
-        {...props}
-        ref={setRef}
-        aria-label={accessibleName}
-        className={classNames('m4x-tab-strip__tab', className)}
-        data-pinned={pinned || undefined}
-        disabled={disabled}
-        type={type}
-        value={value}
-        onKeyDown={handleKeyDown}
-      >
-        {(icon !== undefined || pinned) && (
-          // The tab changes size while it is pinned, and the icon moves with it instead of stretching.
-          <motion.span
-            aria-hidden="true"
-            className="m4x-tab-strip__icon"
-            layout="position"
-            transition={layoutTransition}
-          >
-            {icon ?? Array.from(label)[0]}
-          </motion.span>
-        )}
-        <AnimatePresence initial={false} mode="popLayout">
-          {!pinned && (
-            <motion.span
-              key="label"
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              initial={{ opacity: 0 }}
-              transition={reduceMotion ? { duration: 0 } : { duration: durationFast }}
-            >
-              {children ?? label}
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </BaseTabs.Tab>
+      {trigger}
       {context.closable && !pinned && (
         <Button
           aria-label={text.close(label)}
@@ -197,6 +234,7 @@ export const TabStripTab = forwardRef<HTMLButtonElement, TabStripTabProps>(funct
       // The tab stays inside the strip: past its edges it would only spring back.
       dragConstraints={context.bounds}
       dragElastic={0}
+      dragTransition={dragTransition}
       dragListener={!disabled}
       // The tab is what takes the focus, not the item.
       tabIndex={-1}

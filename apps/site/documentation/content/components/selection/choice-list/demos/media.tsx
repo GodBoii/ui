@@ -1,4 +1,5 @@
-import { Building, ChoiceList, Home } from '@dotm4x/ui'
+import { ChoiceList } from '@dotm4x/ui'
+import { Building, Home } from '@dotm4x/ui/icons'
 
 export default function Media() {
   return (

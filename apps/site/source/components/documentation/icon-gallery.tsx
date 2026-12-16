@@ -38,7 +38,7 @@ function IconDetail({ entry }: { entry: IconCatalogEntry }): ReactElement {
         </Paragraph>
         <HighlightedCode
           language="tsx"
-          code={`import { ${entry.component} } from '@dotm4x/ui'\n\n<${entry.component} />`}
+          code={`import { ${entry.component} } from '@dotm4x/ui/icons'\n\n<${entry.component} />`}
         />
       </div>
     </section>

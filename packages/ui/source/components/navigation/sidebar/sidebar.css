@@ -714,9 +714,9 @@
   .m4x-sidebar__mobile-sheet .m4x-sheet__body .m4x-sidebar {
     position: relative;
     inset-block-start: auto;
-    flex: 1 1 auto;
+    flex: 1 0 auto;
     width: 100%;
-    height: 100%;
+    height: auto;
     margin-inline: 0;
     border: 0;
     background: transparent;

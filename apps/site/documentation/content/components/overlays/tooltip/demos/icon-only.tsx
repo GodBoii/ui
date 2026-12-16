@@ -1,4 +1,5 @@
-import { Button, Plus, Tooltip } from '@dotm4x/ui'
+import { Button, Tooltip } from '@dotm4x/ui'
+import { Plus } from '@dotm4x/ui/icons'
 
 export default function IconOnly() {
   return (

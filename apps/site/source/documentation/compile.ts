@@ -6,6 +6,7 @@ import rehypeSlug from 'rehype-slug'
 import remarkFrontmatter from 'remark-frontmatter'
 import remarkGfm from 'remark-gfm'
 
+import { withComponentStyles } from './build/styles.ts'
 import { remarkGuideline } from './guidelines.ts'
 import { contentDirectory, guidelinesDirectory } from './pages.ts'
 import type { DocumentationPage } from './types.ts'
@@ -24,7 +25,7 @@ export async function compilePage(page: DocumentationPage): Promise<string> {
   const source = await readFile(path, 'utf8')
   const guideline = page.file.endsWith('.md')
 
-  return compileMdx(source, {
+  return compileMdx(withComponentStyles(source, page), {
     ...(guideline ? { format: 'md' as const } : {}),
     remarkPlugins: guideline
       ? [

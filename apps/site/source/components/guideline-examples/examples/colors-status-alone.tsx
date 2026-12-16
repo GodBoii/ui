@@ -1,4 +1,4 @@
-import { CircleX, FileText } from '@dotm4x/ui'
+import { CircleX, FileText } from '@dotm4x/ui/icons'
 import type { ReactElement } from 'react'
 
 import type { ExampleProps } from '../types.ts'

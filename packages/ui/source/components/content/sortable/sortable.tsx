@@ -12,7 +12,7 @@ import {
 } from 'react'
 
 import { GripVertical } from '../../../icons/index.js'
-import { springLayout } from '../../../styles/motion.js'
+import { dragReturnInstant, dragReturnSpring, springLayout } from '../../../styles/motion.js'
 import { assertDefined } from '../../internal/helpers/assert-defined.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
@@ -214,6 +214,7 @@ function SortableItem<TValue>({
   const text = useMessages(messages)
   const controls = useDragControls()
   const reduceMotion = useReducedMotion()
+  const dragTransition = reduceMotion ? dragReturnInstant : dragReturnSpring
   const handleRef = useRef<HTMLButtonElement>(null)
   const [dragging, setDragging] = useState(false)
   const pressed = useRef(false)
@@ -236,6 +237,7 @@ function SortableItem<TValue>({
       dragControls={controls}
       dragElastic={0}
       dragListener={false}
+      dragTransition={dragTransition}
       // The handle is what takes the focus, not the item.
       tabIndex={-1}
       transition={reduceMotion ? { duration: 0 } : springLayout}

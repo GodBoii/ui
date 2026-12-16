@@ -1,4 +1,5 @@
-import { Smile, Tabs } from '@dotm4x/ui'
+import { Tabs } from '@dotm4x/ui'
+import { Smile } from '@dotm4x/ui/icons'
 
 export default function Icons() {
   return (

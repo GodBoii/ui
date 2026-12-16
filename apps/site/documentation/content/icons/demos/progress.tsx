@@ -1,4 +1,5 @@
-import { Button, LoaderCircle } from '@dotm4x/ui'
+import { Button } from '@dotm4x/ui'
+import { LoaderCircle } from '@dotm4x/ui/icons'
 
 export default function Progress() {
   return (

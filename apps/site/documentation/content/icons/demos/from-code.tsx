@@ -1,4 +1,5 @@
-import { Bell, Button, useIconAnimation } from '@dotm4x/ui'
+import { Button } from '@dotm4x/ui'
+import { Bell, useIconAnimation } from '@dotm4x/ui/icons'
 
 export default function FromCode() {
   const bell = useIconAnimation()

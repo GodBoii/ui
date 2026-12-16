@@ -1,4 +1,5 @@
-import { ArrowUp, Button, MentionsInput, Plus, Stack } from '@dotm4x/ui'
+import { Button, MentionsInput, Stack } from '@dotm4x/ui'
+import { ArrowUp, Plus } from '@dotm4x/ui/icons'
 import { useState } from 'react'
 
 const people = [

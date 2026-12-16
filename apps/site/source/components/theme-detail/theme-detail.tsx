@@ -4,16 +4,14 @@ import {
   CopyButton,
   Heading,
   Inline,
-  Moon,
   Paragraph,
   SegmentedControl,
-  SquarePen,
   Stack,
-  Sun,
   Tabs,
 } from '@dotm4x/ui'
 import { catalog, relatedThemes } from '@dotm4x/ui-themes/options'
 import { encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
+import { Moon, SquarePen, Sun } from '@dotm4x/ui/icons'
 import { type ReactElement, useState } from 'react'
 
 import { setSiteTheme, useSiteTheme } from '#/components/appearance/site-theme.ts'

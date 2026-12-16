@@ -1,4 +1,5 @@
-import { Button, Copy, Info, InputGroup } from '@dotm4x/ui'
+import { Button, InputGroup } from '@dotm4x/ui'
+import { Copy, Info } from '@dotm4x/ui/icons'
 
 export default function Prefix() {
   return (

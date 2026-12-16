@@ -37,6 +37,7 @@ function partitionSheetChildren(children: ReactNode) {
 export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(function SheetContent(
   {
     size = 'medium',
+    fill = false,
     showCloseButton = true,
     closeOnBackdropClick = true,
     floating = false,
@@ -61,6 +62,7 @@ export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(functi
 
   const classes = [
     'm4x-sheet',
+    fill && 'm4x-sheet--fill',
     `m4x-sheet--${side}`,
     `m4x-sheet--${size}`,
     floating && 'm4x-sheet--floating',
@@ -97,7 +99,12 @@ export const SheetContent = forwardRef<HTMLDivElement, SheetContentProps>(functi
         <BaseDrawer.Popup {...props} ref={setPopupElement} className={classes}>
           {headers}
           <BaseDrawer.Content className="m4x-sheet__body">
-            <ScrollArea className="m4x-sheet__scroll" edgeEffect="blur" scrollbar="auto">
+            <ScrollArea
+              className="m4x-sheet__scroll"
+              edgeEffect="blur"
+              scrollbar="auto"
+              fill={fill}
+            >
               <div className="m4x-sheet__stack">{body}</div>
             </ScrollArea>
           </BaseDrawer.Content>

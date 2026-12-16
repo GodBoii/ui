@@ -193,6 +193,10 @@
     padding-block: var(--m4x-spacing-6);
   }
 
+  .m4x-sheet--fill .m4x-sheet__stack {
+    flex: 1 0 auto;
+  }
+
   .m4x-sheet .m4x-sheet__stack > * {
     flex-shrink: 0;
     width: auto;
