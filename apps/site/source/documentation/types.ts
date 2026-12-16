@@ -12,6 +12,8 @@ export interface DocumentationFrontmatter {
   status?: 'draft' | 'beta' | 'stable' | undefined
   /** Words people may search for, shown under the title. */
   tags?: string[] | undefined
+  /** Shared component styles to include, relative to the UI components directory. */
+  styleSources?: string[] | undefined
   /** Whether the page appears in the sidebar. Defaults to `true`. */
   sidebar?: boolean | undefined
 }

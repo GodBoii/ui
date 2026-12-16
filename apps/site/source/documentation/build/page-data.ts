@@ -10,6 +10,7 @@ import { contentDirectory } from '#/documentation/pages.ts'
 import type { DocumentationPage } from '#/documentation/types.ts'
 
 import { pageTypeNames, readExperimental, readProps } from './props.ts'
+import { readStyleReferences } from './styles.ts'
 import { readTypes } from './types.ts'
 
 /** The values of one attribute across every use of an element in a page. */
@@ -39,6 +40,7 @@ export async function loadPageData(
 
   return {
     page,
+    styles: await readStyleReferences(page),
     pages: has('PageList')
       ? pages.filter((other) => (other.treePath ?? other.path).startsWith(`${place}/`))
       : [],

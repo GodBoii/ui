@@ -109,6 +109,12 @@ packages it needs, in `source/documentation/component-pages.ts`.
   `<ApiTypes />` under `## Types` shows the types they name.
 - Show the fields of a data type where the page talks about it with `<ApiType name="TourStep" />`.
 - A prop is documented where it is declared, with a JSDoc comment and, when it has one, `@default`.
+- The site generates `Styles` from the component's CSS. BEM selectors with the `m4x-`
+  prefix are documented by convention. Put `/* @private */` immediately before a rule to
+  exclude implementation details. Local custom properties are never listed as theme tokens.
+- When a component composes another component's styles, list its stylesheet in the page's
+  `styleSources` frontmatter, for example `styleSources: [fields/field/field.css]`. Prefer
+  documenting public props for customization values.
 
 ## Styles
 

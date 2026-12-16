@@ -1,0 +1,5 @@
+@layer m4x {
+  .api-styles__example {
+    margin-block-start: var(--m4x-spacing-4);
+  }
+}

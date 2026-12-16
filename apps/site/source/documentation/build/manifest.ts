@@ -75,6 +75,20 @@ export function parseFrontmatter(source: string, file: string): DocumentationFro
     frontmatter.tags = record.tags
   }
 
+  if (record.styleSources !== undefined) {
+    if (
+      !Array.isArray(record.styleSources) ||
+      !record.styleSources.every(
+        (file) =>
+          typeof file === 'string' && /^[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\.css$/.test(file),
+      )
+    ) {
+      throw new Error(`${file}: styleSources must contain component CSS paths.`)
+    }
+
+    frontmatter.styleSources = record.styleSources
+  }
+
   if (typeof record.sidebar === 'boolean') {
     frontmatter.sidebar = record.sidebar
   }
