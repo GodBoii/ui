@@ -1,0 +1,46 @@
+---
+title: Sortable group
+description: Move items within and between lists.
+tags: [editor, drag, selection]
+---
+
+## Usage
+
+```tsx
+import { useState } from 'react'
+import { SortableGroup, type SortableList } from '@dotm4x/ui'
+
+export default function Example() {
+  const [lists, setLists] = useState<SortableList[]>([
+    { id: 'a', label: 'Drafts', items: ['Cover', 'Index'] },
+    { id: 'b', label: 'Ready', items: [] },
+  ])
+  return <SortableGroup value={lists} onValueChange={setLists} />
+}
+```
+
+## Examples
+
+### Default
+
+Move a task before another task or to the end of either list. The end stays available when a list is empty.
+
+<Demo name="default" />
+
+Rows or tiles settle into their new positions after a drop. With reduced motion, they move immediately.
+
+## Parts
+
+### SortableGroup
+
+Move items within and between lists.
+
+<ApiProps of="SortableGroup" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+Focus a grip and press Space or Enter. Use the arrows to visit valid destinations in order. Press Space or Enter again to drop, or Escape to cancel. Give each item a distinct name.

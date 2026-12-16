@@ -1,0 +1,60 @@
+---
+title: Inspector
+description: Group editable properties of the current selection.
+tags: [editor, canvas, layout]
+---
+
+## Usage
+
+```tsx
+import { Inspector, NumberField } from '@dotm4x/ui'
+
+export default function Example() {
+  return (
+    <Inspector.Root aria-label="Properties">
+      <Inspector.Section title="Geometry">
+        <NumberField label="Width" defaultValue={240} min={1} />
+        <NumberField label="Height" defaultValue={120} min={1} />
+      </Inspector.Section>
+    </Inspector.Root>
+  )
+}
+```
+
+## Anatomy
+
+```tsx
+<Inspector.Root>
+  <Inspector.Section />
+</Inspector.Root>
+```
+
+## Examples
+
+### Default
+
+Collapse the geometry group to keep other controls in reach. Pass an empty state when nothing is selected.
+
+<Demo name="default" />
+
+## Parts
+
+### Inspector.Root
+
+A stack rendered as a complementary region.
+
+<ApiProps of="Inspector.Root" />
+
+### Inspector.Section
+
+A disclosure with a stack of fields.
+
+<ApiProps of="Inspector.Section" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+Name the panel and label every field. The section trigger works with Enter and Space.

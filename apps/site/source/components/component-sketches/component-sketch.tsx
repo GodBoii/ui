@@ -5,6 +5,7 @@ import { agents } from './sketches/agents.tsx'
 import { backgrounds } from './sketches/backgrounds.tsx'
 import { chat } from './sketches/chat.tsx'
 import { content } from './sketches/content.tsx'
+import { editor } from './sketches/editor.tsx'
 import { effects } from './sketches/effects.tsx'
 import { feedback } from './sketches/feedback.tsx'
 import { fields } from './sketches/fields.tsx'
@@ -24,6 +25,7 @@ export const sketches: Sketches = {
   ...backgrounds,
   ...chat,
   ...content,
+  ...editor,
   ...effects,
   ...feedback,
   ...fields,
@@ -55,6 +57,11 @@ export const still: ReadonlySet<string> = new Set([
   'footer',
   'grid',
   'guide-frame',
+  'ruler',
+  'selection-box',
+  'snap-guides',
+  'drop-indicator',
+  'connection',
   'header',
   'heading',
   'inline',

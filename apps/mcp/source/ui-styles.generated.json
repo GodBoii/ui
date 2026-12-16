@@ -225,6 +225,14 @@
       "components/overlays/dialog/dialog.css",
       "icons/primitives/icon/icon.css"
     ],
+    "ComponentPalette": [
+      "components/actions/button/button.css",
+      "components/interaction/drag-drop/drag-drop.css",
+      "components/internal/styles/layout.css",
+      "components/layout/inline/inline.css",
+      "components/layout/stack/stack.css",
+      "icons/primitives/icon/icon.css"
+    ],
     "ComponentsDrawing": ["components/illustrations/illustrations.css"],
     "Composer": [
       "components/actions/button/button.css",
@@ -234,6 +242,8 @@
     ],
     "ConfettiBackground": ["components/internal/primitives/backdrop/backdrop.css"],
     "Confused": [],
+    "Connection": ["components/editor/connection/connection.css"],
+    "ConnectionHandle": ["components/editor/connection-handle/connection-handle.css"],
     "ConstellationBackground": ["components/internal/primitives/backdrop/backdrop.css"],
     "Container": ["components/layout/container/container.css"],
     "ContextMenu": [
@@ -377,12 +387,33 @@
       "components/backgrounds/dots-background/dots-background.css",
       "components/internal/primitives/backdrop/backdrop.css"
     ],
+    "DragDrop": [
+      "components/interaction/drag-drop/drag-drop.css",
+      "icons/primitives/icon/icon.css"
+    ],
+    "DragHandle": [
+      "components/interaction/drag-drop/drag-drop.css",
+      "icons/primitives/icon/icon.css"
+    ],
+    "DragOverlay": [
+      "components/interaction/drag-drop/drag-drop.css",
+      "icons/primitives/icon/icon.css"
+    ],
+    "Draggable": [
+      "components/interaction/drag-drop/drag-drop.css",
+      "icons/primitives/icon/icon.css"
+    ],
+    "DropIndicator": ["components/interaction/drop-indicator/drop-indicator.css"],
     "DropdownMenu": [
       "components/actions/button/button.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
       "components/internal/primitives/menu/menu.css",
       "components/internal/styles/floating-surface.css",
       "components/internal/styles/option-list.css",
+      "icons/primitives/icon/icon.css"
+    ],
+    "Droppable": [
+      "components/interaction/drag-drop/drag-drop.css",
       "icons/primitives/icon/icon.css"
     ],
     "EmojiGrid": [
@@ -515,6 +546,14 @@
       "components/internal/styles/layout.css",
       "components/layout/inline/inline.css"
     ],
+    "Inspector": [
+      "components/content/collapsible/collapsible.css",
+      "components/content/disclosure/disclosure.css",
+      "components/internal/styles/disclosure.css",
+      "components/internal/styles/layout.css",
+      "components/layout/stack/stack.css",
+      "icons/primitives/icon/icon.css"
+    ],
     "Item": [
       "components/content/item/item.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
@@ -523,6 +562,16 @@
     ],
     "Label": ["components/fields/label/label.css"],
     "Laughing": [],
+    "LayerTree": [
+      "components/actions/button/button.css",
+      "components/interaction/drag-drop/drag-drop.css",
+      "components/interaction/drop-indicator/drop-indicator.css",
+      "components/interaction/sortable-tree/sortable-tree.css",
+      "components/internal/styles/layout.css",
+      "components/layout/inline/inline.css",
+      "components/layout/stack/stack.css",
+      "icons/primitives/icon/icon.css"
+    ],
     "Lightbox": [
       "components/actions/button/button.css",
       "components/content/image-zoom/image-zoom.css",
@@ -730,6 +779,7 @@
       "icons/primitives/icon/icon.css"
     ],
     "Resizable": ["components/content/resizable/resizable.css"],
+    "ResizeHandle": ["components/editor/transform/transform.css"],
     "RichTextEditor": [
       "components/actions/button/button.css",
       "components/actions/toolbar/toolbar.css",
@@ -761,6 +811,8 @@
       "icons/primitives/icon/icon.css"
     ],
     "RippleBackground": ["components/internal/primitives/backdrop/backdrop.css"],
+    "RotateHandle": ["components/editor/transform/transform.css"],
+    "Ruler": ["components/editor/ruler/ruler.css"],
     "RunStatus": [
       "components/actions/button/button.css",
       "components/agents/run-status/run-status.css",
@@ -795,6 +847,11 @@
       "components/selection/select/select.css",
       "icons/primitives/icon/icon.css"
     ],
+    "SelectionArea": [
+      "components/editor/selection-area/selection-area.css",
+      "components/editor/selection-box/selection-box.css"
+    ],
+    "SelectionBox": ["components/editor/selection-box/selection-box.css"],
     "Separator": ["components/content/separator/separator.css"],
     "ServerErrorDrawing": ["components/illustrations/illustrations.css"],
     "ShakeEffect": ["components/effects/shake-effect/shake-effect.css"],
@@ -866,9 +923,39 @@
     ],
     "SmokeBackground": ["components/internal/primitives/backdrop/backdrop.css"],
     "Smug": [],
+    "SnapGuides": ["components/editor/snap-guides/snap-guides.css"],
     "Sortable": [
       "components/content/sortable/sortable.css",
       "components/internal/styles/visually-hidden.css",
+      "icons/primitives/icon/icon.css"
+    ],
+    "SortableGrid": [
+      "components/interaction/drag-drop/drag-drop.css",
+      "components/interaction/drop-indicator/drop-indicator.css",
+      "components/interaction/sortable-group/sortable-group.css",
+      "components/internal/styles/layout.css",
+      "components/layout/grid/grid.css",
+      "components/layout/inline/inline.css",
+      "components/layout/stack/stack.css",
+      "icons/primitives/icon/icon.css"
+    ],
+    "SortableGroup": [
+      "components/interaction/drag-drop/drag-drop.css",
+      "components/interaction/drop-indicator/drop-indicator.css",
+      "components/interaction/sortable-group/sortable-group.css",
+      "components/internal/styles/layout.css",
+      "components/layout/grid/grid.css",
+      "components/layout/inline/inline.css",
+      "components/layout/stack/stack.css",
+      "icons/primitives/icon/icon.css"
+    ],
+    "SortableTree": [
+      "components/interaction/drag-drop/drag-drop.css",
+      "components/interaction/drop-indicator/drop-indicator.css",
+      "components/interaction/sortable-tree/sortable-tree.css",
+      "components/internal/styles/layout.css",
+      "components/layout/inline/inline.css",
+      "components/layout/stack/stack.css",
       "icons/primitives/icon/icon.css"
     ],
     "Sources": [
@@ -1059,6 +1146,7 @@
       "components/internal/styles/disclosure.css",
       "icons/primitives/icon/icon.css"
     ],
+    "Transform": ["components/editor/transform/transform.css"],
     "Tree": [
       "components/content/collapsible/collapsible.css",
       "components/internal/primitives/animated-highlight/animated-highlight.css",
@@ -2396,6 +2484,13 @@
     "components/content/table/table.css",
     "components/content/timeline/timeline.css",
     "components/content/video-player/video-player.css",
+    "components/editor/connection-handle/connection-handle.css",
+    "components/editor/connection/connection.css",
+    "components/editor/ruler/ruler.css",
+    "components/editor/selection-area/selection-area.css",
+    "components/editor/selection-box/selection-box.css",
+    "components/editor/snap-guides/snap-guides.css",
+    "components/editor/transform/transform.css",
     "components/effects/auto-size/auto-size.css",
     "components/effects/beam-effect/beam-effect.css",
     "components/effects/click-effect/click-effect.css",
@@ -2446,6 +2541,10 @@
     "components/fields/time-picker/time-picker.css",
     "components/fields/voice-recorder/voice-recorder.css",
     "components/illustrations/illustrations.css",
+    "components/interaction/drag-drop/drag-drop.css",
+    "components/interaction/drop-indicator/drop-indicator.css",
+    "components/interaction/sortable-group/sortable-group.css",
+    "components/interaction/sortable-tree/sortable-tree.css",
     "components/internal/primitives/animated-highlight/animated-highlight.css",
     "components/internal/primitives/backdrop/backdrop.css",
     "components/internal/primitives/current-rail/current-rail.css",

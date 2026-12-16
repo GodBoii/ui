@@ -1,0 +1,49 @@
+---
+title: Connection
+description: Draw a path between two local points.
+tags: [editor, canvas, layout]
+---
+
+## Usage
+
+```tsx
+import { Connection } from '@dotm4x/ui'
+
+export default function Example() {
+  return (
+    <div style={{ position: 'relative', width: 220, height: 100 }}>
+      <Connection from={{ x: 10, y: 10 }} to={{ x: 210, y: 90 }} route="step" />
+    </div>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+A stepped route turns halfway between the ports. Place the connection and both ports in the same positioned parent.
+
+<Demo name="default" />
+
+### Connecting ports
+
+Activate one port, then the other. The connection draws from the first port. Repeat to remove it. With reduced motion, the complete line appears immediately.
+
+<Demo name="withHandles" />
+
+## Parts
+
+### Connection
+
+Draw a path between two local points.
+
+<ApiProps of="Connection" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+This overlay ignores pointer input and is hidden from assistive technology. Expose the same information through the controls that change the document.

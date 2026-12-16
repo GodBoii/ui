@@ -1,0 +1,83 @@
+---
+title: Transform
+description: Move, resize and rotate a frame.
+tags: [editor, canvas, layout]
+---
+
+## Usage
+
+```tsx
+import { useState } from 'react'
+import { Transform } from '@dotm4x/ui'
+
+export default function Example() {
+  const [box, setBox] = useState({ x: 60, y: 60, width: 120, height: 64, angle: 0 })
+  return (
+    <div style={{ position: 'relative', width: 240, height: 180 }}>
+      <Transform.Root value={box} onValueChange={setBox} minimum={32}>
+        <Transform.Content label="Move title">Title</Transform.Content>
+        <Transform.ResizeHandle label="Resize title" direction="se" />
+        <Transform.RotateHandle label="Rotate title" />
+      </Transform.Root>
+    </div>
+  )
+}
+```
+
+## Anatomy
+
+```tsx
+<Transform.Root>
+  <Transform.Content />
+  <Transform.ResizeHandle />
+  <Transform.RotateHandle />
+</Transform.Root>
+```
+
+## Examples
+
+### Default
+
+Drag the label, pull the corner or turn the circular handle. Pass the parent zoom for scaled content. Use onPreview for guides and onValueChange for committed edits.
+
+<Demo name="default" />
+
+## Parts
+
+### Transform.Root
+
+A positioned div with controlled geometry.
+
+<ApiProps of="Transform.Root" />
+
+### Transform.Content
+
+A move button for noninteractive content.
+
+<ApiProps of="Transform.Content" />
+
+### Transform.ResizeHandle
+
+A button for one edge or corner.
+
+<ApiProps of="Transform.ResizeHandle" />
+
+### Transform.ResizeHandles
+
+Render all eight controls or pass a subset of directions. Provide a name for each using `getLabel`. The singular part and the standalone `ResizeHandle` and `RotateHandle` exports also work inside the root.
+
+<ApiProps of="Transform.ResizeHandles" />
+
+### Transform.RotateHandle
+
+A button that turns the frame around its center.
+
+<ApiProps of="Transform.RotateHandle" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+Name each handle. Arrow keys move, resize or rotate. Shift increases the step tenfold. Escape cancels a pointer gesture. Place interactive children beside the move button.

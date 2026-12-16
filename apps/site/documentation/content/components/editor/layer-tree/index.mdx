@@ -1,0 +1,55 @@
+---
+title: Layer tree
+description: Select and reorder layers in a hierarchy.
+tags: [editor, canvas, layout]
+---
+
+## Usage
+
+```tsx
+import { useState } from 'react'
+import { LayerTree, type SortableNode } from '@dotm4x/ui'
+
+export default function Example() {
+  const [nodes, setNodes] = useState<SortableNode[]>([
+    { id: 'story', label: 'Story', children: [{ id: 'title', label: 'Title' }] },
+    { id: 'photo', label: 'Photo' },
+  ])
+  const [selected, select] = useState('title')
+  return (
+    <LayerTree
+      label="Layers"
+      selected={selected}
+      onSelectedChange={select}
+      value={nodes}
+      onValueChange={setNodes}
+    />
+  )
+}
+```
+
+## Examples
+
+### Default
+
+Activate a name to select a layer. Drag its grip to move the branch while keeping the selection by ID.
+
+<Demo name="default" />
+
+Rows or tiles settle into their new positions after a drop. With reduced motion, they move immediately.
+
+## Parts
+
+### LayerTree
+
+Select and reorder layers in a hierarchy.
+
+<ApiProps of="LayerTree" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+Focus a grip and press Space or Enter. Use the arrows to visit valid destinations in order. Press Space or Enter again to drop, or Escape to cancel. Give each item a distinct name.

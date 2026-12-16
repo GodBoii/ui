@@ -1,0 +1,60 @@
+@layer m4x {
+  .m4x-drag-drop__source {
+    position: relative;
+    translate: 0 0;
+    transition: translate var(--m4x-duration-base) var(--m4x-easing-spring);
+  }
+  .m4x-drag-drop__source[data-dragging] {
+    transition: none;
+    z-index: 1;
+    pointer-events: none;
+    outline: var(--m4x-border-width-subtle) dashed var(--m4x-color-focus);
+  }
+  .m4x-drag-drop__target[data-over],
+  .m4x-drag-drop__target:focus-visible,
+  .m4x-drag-drop__handle:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset-inset);
+  }
+  .m4x-drag-drop__handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--m4x-control-size-small);
+    min-block-size: var(--m4x-control-size-small);
+    padding: var(--m4x-spacing-1);
+    border: 0;
+    border-radius: var(--m4x-radius-md);
+    background: none;
+    color: var(--m4x-color-text-subtle);
+    font: inherit;
+    transition:
+      color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      background-color var(--m4x-duration-fast) var(--m4x-easing-standard);
+    cursor: grab;
+    touch-action: none;
+  }
+  .m4x-drag-drop__handle:hover {
+    color: var(--m4x-color-text);
+    background: var(--m4x-color-surface);
+  }
+  .m4x-drag-drop__handle:disabled {
+    cursor: not-allowed;
+    color: var(--m4x-color-on-disabled);
+  }
+  .m4x-drag-drop__handle > svg {
+    inline-size: var(--m4x-icon-size-control);
+    block-size: var(--m4x-icon-size-control);
+  }
+
+  .m4x-drag-drop__source[data-dragging] .m4x-drag-drop__handle {
+    cursor: grabbing;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-drag-drop__source,
+    .m4x-drag-drop__handle {
+      transition: none;
+    }
+  }
+}

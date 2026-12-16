@@ -1,0 +1,7 @@
+@layer m4x {
+  .m4x-selection-area {
+    position: relative;
+    touch-action: none;
+    user-select: none;
+  }
+}

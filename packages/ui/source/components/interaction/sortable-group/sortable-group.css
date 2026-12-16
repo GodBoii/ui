@@ -1,0 +1,43 @@
+@layer m4x {
+  .m4x-sortable-group {
+    color: var(--m4x-color-text);
+    font: var(--m4x-font-size-sm) var(--m4x-font-family);
+  }
+  .m4x-sortable-group__item,
+  .m4x-sortable-group__end {
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-md);
+    min-block-size: var(--m4x-control-size-small);
+  }
+  .m4x-sortable-group__slot,
+  .m4x-sortable-group__end {
+    position: relative;
+  }
+  .m4x-sortable-group__item {
+    padding: var(--m4x-spacing-1);
+    background: var(--m4x-color-surface);
+    overflow-wrap: anywhere;
+    transition:
+      border-color var(--m4x-duration-fast) var(--m4x-easing-standard),
+      box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+  .m4x-sortable-group__end {
+    border-style: dashed;
+  }
+
+  :has(> .m4x-sortable-group__slot > [data-dragging]) {
+    position: relative;
+    z-index: 1;
+  }
+
+  [data-dragging] > .m4x-sortable-group__item {
+    border-color: var(--m4x-color-focus);
+    box-shadow: var(--m4x-shadow-lg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-sortable-group__item {
+      transition: none;
+    }
+  }
+}

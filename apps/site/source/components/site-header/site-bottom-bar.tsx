@@ -27,8 +27,8 @@ export function SiteBottomBar(): ReactElement | null {
     .filter(({ href }) => pathname === href || pathname.startsWith(`${href}/`))
     .sort((a, b) => b.href.length - a.href.length)[0]?.href
 
-  // The playground takes the whole window, so nothing floats over it.
-  if (!narrow || pathname.startsWith('/playground')) {
+  // The editors take the whole window, so nothing floats over it.
+  if (!narrow || pathname.startsWith('/playground') || pathname === '/blocks/visual-editor') {
     return null
   }
 

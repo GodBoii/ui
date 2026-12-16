@@ -1,0 +1,39 @@
+---
+title: Connection handle
+description: Choose an endpoint for a connection.
+tags: [editor, canvas, layout]
+---
+
+## Usage
+
+```tsx
+import { useState } from 'react'
+import { ConnectionHandle } from '@dotm4x/ui'
+
+export default function Example() {
+  const [active, setActive] = useState(false)
+  return (
+    <ConnectionHandle label="Connect output" active={active} onClick={() => setActive(!active)} />
+  )
+}
+```
+
+## Examples
+
+### Default
+
+Activate the port to start a connection and activate it again to clear it. The application decides which ports may connect.
+
+<Demo name="default" />
+
+## Parts
+
+### ConnectionHandle
+
+Choose an endpoint for a connection.
+
+<ApiProps of="ConnectionHandle" />
+
+## Accessibility
+
+Name the port and its node. Space and Enter activate the button.

@@ -1,0 +1,40 @@
+---
+title: Drop indicator
+description: Mark the edge where an item will land.
+tags: [editor, drag, selection]
+---
+
+## Usage
+
+```tsx
+import { DropIndicator } from '@dotm4x/ui'
+
+export default function Example() {
+  return (
+    <div style={{ position: 'relative', padding: 'var(--m4x-spacing-3)' }}>
+      Insert above
+      <DropIndicator />
+    </div>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+Position the indicator inside a relative container. Use start and end for edges that follow reading direction.
+
+<Demo name="default" />
+
+## Parts
+
+### DropIndicator
+
+Mark the edge where an item will land.
+
+<ApiProps of="DropIndicator" />
+
+## Accessibility
+
+This overlay ignores pointer input and is hidden from assistive technology. Expose the same information through the controls that change the document.

@@ -1,0 +1,39 @@
+---
+title: Snap guides
+description: Show horizontal and vertical alignment guides.
+tags: [editor, canvas, layout]
+---
+
+## Usage
+
+```tsx
+import { SnapGuides } from '@dotm4x/ui'
+
+export default function Example() {
+  return (
+    <div style={{ position: 'relative', width: 220, height: 120 }}>
+      <SnapGuides x={[60, 160]} y={[60]} />
+    </div>
+  )
+}
+```
+
+## Examples
+
+### Default
+
+The lines intersect at the proposed position. Compute the snap in the same coordinate space as the objects and pass the active axes only.
+
+<Demo name="default" />
+
+## Parts
+
+### SnapGuides
+
+Show horizontal and vertical alignment guides.
+
+<ApiProps of="SnapGuides" />
+
+## Accessibility
+
+This overlay ignores pointer input and is hidden from assistive technology. Expose the same information through the controls that change the document.
