@@ -2,6 +2,7 @@ import { render, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { AnimatedHighlight } from '../../../../../source/components/internal/primitives/animated-highlight/animated-highlight.js'
+import { durationFast } from '../../../../../source/styles/motion.js'
 
 interface Layout {
   top: number
@@ -157,6 +158,25 @@ describe('AnimatedHighlight', () => {
     await waitFor(() => {
       expect(readHighlight(highlight).opacity).toBe('0')
     })
+  })
+
+  it('does not glide from the position of a previous highlight', async () => {
+    const { highlight, first, second } = renderHighlightList()
+    first.setAttribute('data-highlighted', '')
+    await waitFor(() => {
+      expect(readHighlight(highlight).opacity).toBe('1')
+    })
+    first.removeAttribute('data-highlighted')
+    await waitFor(() => {
+      expect(readHighlight(highlight).opacity).toBe('0')
+    })
+    // The hook forgets the old position after the fade. Fake timers stall waitFor, so wait real time.
+    await new Promise((resolve) => setTimeout(resolve, durationFast * 1000 + 50))
+    second.setAttribute('data-highlighted', '')
+    await waitFor(() => {
+      expect(readHighlight(highlight).opacity).toBe('1')
+    })
+    expect(readHighlight(highlight).transform).toContain('60px')
   })
 
   it('disconnects its observers when unmounted', () => {
