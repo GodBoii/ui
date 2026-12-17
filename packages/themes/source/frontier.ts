@@ -1,8 +1,8 @@
 import type { Theme } from './theme.ts'
 
 /** Frontier's neutral visual system, with pure black and white primary accents. */
-export const next: Theme = {
-  name: 'next',
+export const frontier: Theme = {
+  name: 'frontier',
   light: {
     '--m4x-color-primary': '#000000',
     '--m4x-color-on-primary': '#ffffff',

@@ -2,4 +2,4 @@
 '@dotm4x/ui': minor
 ---
 
-Add a shared action corner radius and use full rounding for Spark buttons, toggles, pagination controls, and toolbar links. The theme editor exposes the action radius independently of fields.
+Buttons, toggles, checkboxes, pagination controls, and toolbar links share the `--m4x-radius-action` corner radius. Spark rounds these controls fully, and the theme editor exposes the action radius independently of fields.

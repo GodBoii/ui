@@ -12,7 +12,7 @@ import {
   reportMode,
   resolveValue,
 } from '../source/check.ts'
-import { next } from '../source/next.ts'
+import { frontier } from '../source/frontier.ts'
 import { spark } from '../source/spark.ts'
 
 const passingRoles: { [role: string]: string } = {
@@ -60,7 +60,7 @@ describe('Spark', () => {
   })
 })
 
-describe('Next', () => {
+describe('Frontier', () => {
   it('uses pure primary accents with accessible contrast in both modes', () => {
     const colors = readFileSync(
       new URL('../../ui/source/styles/tokens/colors.css', import.meta.url),
@@ -68,14 +68,14 @@ describe('Next', () => {
     )
     const base = collect(parseBlocks(colors))
 
-    expect(findRoleProblems(base, next)).toEqual([])
-    expect(next.light['--m4x-color-primary']).toBe('#000000')
-    expect(next.dark['--m4x-color-primary']).toBe('#ffffff')
-    expect(next.light['--m4x-color-text']).toBe('#000000')
-    expect(next.dark['--m4x-color-text']).toBe('#ffffff')
+    expect(findRoleProblems(base, frontier)).toEqual([])
+    expect(frontier.light['--m4x-color-primary']).toBe('#000000')
+    expect(frontier.dark['--m4x-color-primary']).toBe('#ffffff')
+    expect(frontier.light['--m4x-color-text']).toBe('#000000')
+    expect(frontier.dark['--m4x-color-text']).toBe('#ffffff')
 
     for (const mode of ['light', 'dark'] as const) {
-      const variables = modeVariables(mode, base, next)
+      const variables = modeVariables(mode, base, frontier)
       const report = reportMode(variables)
       expect(report.checks.filter((check) => !check.passed)).toEqual([])
 

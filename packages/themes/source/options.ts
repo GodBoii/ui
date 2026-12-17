@@ -1,4 +1,4 @@
-import { next } from './next.ts'
+import { frontier } from './frontier.ts'
 import { spark } from './spark.ts'
 import type { Theme } from './theme.ts'
 
@@ -328,7 +328,7 @@ export const catalog: readonly CatalogTheme[] = [
     ['Minimal', 'Soft', 'Calm'],
     spark,
   ),
-  entry('Pure black and white accents with neutral surfaces.', ['Minimal', 'Editorial'], next),
+  entry('Pure black and white accents with neutral surfaces.', ['Minimal', 'Editorial'], frontier),
   entry(
     'A calm blue for products people keep open.',
     ['Minimal', 'Calm'],
