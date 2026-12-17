@@ -38,7 +38,7 @@ export default {
         createServer(content, env.siteUrl, {
           browser: env.BROWSER,
           limiter: env.mockupLimiter,
-          clientIp: request.headers.get('cf-connecting-ip') ?? 'unknown',
+          clientIp: request.headers.get('cf-connecting-ip') ?? undefined,
         }),
       { route: env.mcpPath },
     )

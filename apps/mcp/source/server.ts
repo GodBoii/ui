@@ -42,7 +42,8 @@ const annotations = { readOnlyHint: true, openWorldHint: false }
 interface MockupOptions {
   browser: BrowserWorker
   limiter: RateLimiter
-  clientIp: string
+  /** Missing when the platform did not say who is calling. */
+  clientIp: string | undefined
 }
 
 function encodeBase64(bytes: Uint8Array): string {
@@ -382,6 +383,12 @@ export function createServer(
       }
 
       const { browser, limiter, clientIp } = mockupOptions
+
+      // One shared bucket for unknown callers would let them block each other.
+      if (!clientIp) {
+        return missing('Mockup rendering needs the caller address, and the request has none.')
+      }
+
       const { success } = await limiter.limit({ key: clientIp })
 
       if (!success) {

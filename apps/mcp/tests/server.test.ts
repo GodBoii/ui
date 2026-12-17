@@ -117,6 +117,22 @@ describe('render_mockup tool', () => {
     expect(renderMockup).not.toHaveBeenCalled()
   })
 
+  it('refuses to render when the caller address is unknown', async () => {
+    const limiter = { limit: vi.fn().mockResolvedValue({ success: true }) }
+    const browser: BrowserWorker = { fetch }
+    createServer(publishedContent, 'https://ui.dotm4x.com', {
+      browser,
+      limiter,
+      clientIp: undefined,
+    })
+
+    const result = await getMockupHandler()(input)
+
+    expect(result.isError).toBe(true)
+    expect(limiter.limit).not.toHaveBeenCalled()
+    expect(renderMockup).not.toHaveBeenCalled()
+  })
+
   it('returns a tool error and skips rendering when the client rate limit is exhausted', async () => {
     const limiter = { limit: vi.fn().mockResolvedValue({ success: false }) }
     const browser: BrowserWorker = { fetch }
