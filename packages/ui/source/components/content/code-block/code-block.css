@@ -9,7 +9,7 @@
     width: 100%;
     min-width: 0;
     border: var(--m4x-border-width-subtle) solid var(--_code-block-border);
-    border-radius: var(--m4x-radius-lg);
+    border-radius: var(--m4x-radius-surface);
     background-color: var(--m4x-color-surface);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);

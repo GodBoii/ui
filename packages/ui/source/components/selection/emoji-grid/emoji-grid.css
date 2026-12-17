@@ -11,7 +11,7 @@
     max-inline-size: 100%;
     overflow: hidden;
     border: var(--m4x-border-width) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-lg);
+    border-radius: var(--m4x-radius-overlay);
     background: var(--m4x-color-surface);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);

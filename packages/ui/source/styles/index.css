@@ -23,6 +23,11 @@
     font-family: inherit;
   }
 
+  ::selection {
+    color: var(--m4x-color-text);
+    background-color: var(--m4x-color-surface-highlight);
+  }
+
   /*
    * One scrollbar for everything that scrolls: a thin pill with no track. Browsers that draw the
    * WebKit parts match ScrollArea exactly; the rest get their own thin bar in the same color. The

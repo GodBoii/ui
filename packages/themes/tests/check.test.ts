@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+
 import { describe, expect, it } from 'vitest'
 
 import {
@@ -10,6 +12,8 @@ import {
   reportMode,
   resolveValue,
 } from '../source/check.ts'
+import { frontier } from '../source/frontier.ts'
+import { spark } from '../source/spark.ts'
 
 const passingRoles: { [role: string]: string } = {
   background: '#ffffff',
@@ -38,6 +42,53 @@ function toVariables(roles: { [role: string]: string }): { [property: string]: s
     Object.entries(roles).map(([role, value]) => [`--m4x-color-${role}`, value]),
   )
 }
+
+describe('Spark', () => {
+  it('uses known color roles and meets contrast requirements in both modes', () => {
+    const colors = readFileSync(
+      new URL('../../ui/source/styles/tokens/colors.css', import.meta.url),
+      'utf8',
+    )
+    const base = collect(parseBlocks(colors))
+
+    expect(findRoleProblems(base, spark)).toEqual([])
+
+    for (const mode of ['light', 'dark'] as const) {
+      const report = reportMode(modeVariables(mode, base, spark))
+      expect(report.checks.filter((check) => !check.passed)).toEqual([])
+    }
+  })
+})
+
+describe('Frontier', () => {
+  it('uses pure primary accents with accessible contrast in both modes', () => {
+    const colors = readFileSync(
+      new URL('../../ui/source/styles/tokens/colors.css', import.meta.url),
+      'utf8',
+    )
+    const base = collect(parseBlocks(colors))
+
+    expect(findRoleProblems(base, frontier)).toEqual([])
+    expect(frontier.light['--m4x-color-primary']).toBe('#000000')
+    expect(frontier.dark['--m4x-color-primary']).toBe('#ffffff')
+    expect(frontier.light['--m4x-color-text']).toBe('#000000')
+    expect(frontier.dark['--m4x-color-text']).toBe('#ffffff')
+
+    for (const mode of ['light', 'dark'] as const) {
+      const variables = modeVariables(mode, base, frontier)
+      const report = reportMode(variables)
+      expect(report.checks.filter((check) => !check.passed)).toEqual([])
+
+      const color = (token: string) =>
+        parseColor(resolveValue(`var(--m4x-color-${token})`, variables))
+      for (const surface of ['surface', 'surface-raised', 'surface-floating']) {
+        expect(contrastRatio(color('surface-highlight'), color(surface))).toBeGreaterThanOrEqual(
+          1.15,
+        )
+      }
+    }
+  })
+})
 
 describe('theme validator', () => {
   describe('colors', () => {

@@ -1,6 +1,6 @@
 @layer m4x {
   .m4x-card {
-    --_card-padding: var(--m4x-spacing-6);
+    --_card-padding: max(var(--m4x-spacing-6), calc(var(--m4x-radius-surface) / 2));
 
     display: flex;
     flex-direction: column;
@@ -8,9 +8,9 @@
     box-sizing: border-box;
     padding: var(--_card-padding);
     border: var(--m4x-border-width) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-2xl);
+    border-radius: var(--m4x-radius-surface);
     background-color: var(--m4x-color-surface-raised);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+    box-shadow: var(--m4x-shadow-sm);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);
   }
@@ -26,7 +26,7 @@
     --_card-padding: 0;
 
     /* Content reaches the edges here, and the rounder corners of a card would cut into it. */
-    border-radius: var(--m4x-radius-xl);
+    border-radius: min(var(--m4x-radius-surface), var(--m4x-radius-lg));
     overflow: hidden;
   }
 

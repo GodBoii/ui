@@ -4,7 +4,7 @@
     align-items: center;
     justify-content: center;
     min-inline-size: 1.25rem;
-    margin-inline: 0.125rem;
+    margin-inline: calc(var(--m4x-spacing-1) / 2);
     padding-inline: var(--m4x-spacing-1);
     border: var(--m4x-border-width) solid var(--m4x-color-border);
     border-radius: var(--m4x-radius-full);

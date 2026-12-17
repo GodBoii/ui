@@ -10,8 +10,11 @@
   --m4x-radius-full: 9999px;
 }
 
-/* The corner of every field and button. Declared where themes are, so it follows their radii. */
+/* Shared corner roles, resolved again at each theme boundary. */
 :root,
 [data-theme] {
   --m4x-radius-field: var(--m4x-radius-lg);
+  --m4x-radius-action: var(--m4x-radius-field);
+  --m4x-radius-surface: var(--m4x-radius-xl);
+  --m4x-radius-overlay: var(--m4x-radius-2xl);
 }

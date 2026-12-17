@@ -1,3 +1,5 @@
+import { frontier } from './frontier.ts'
+import { spark } from './spark.ts'
 import type { Theme } from './theme.ts'
 
 function accent(light: string, dark: string, onDark: string): Pick<Theme, 'dark' | 'light'> {
@@ -53,8 +55,13 @@ function scale(prefix: string, names: readonly string[], values: readonly string
   )
 }
 
-const radii = (values: readonly string[]) =>
-  scale('radius', ['xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full'], values)
+const radii = (values: readonly string[]) => ({
+  ...scale('radius', ['xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full'], values),
+  '--m4x-radius-field': 'var(--m4x-radius-lg)',
+  '--m4x-radius-action': 'var(--m4x-radius-field)',
+  '--m4x-radius-surface': 'var(--m4x-radius-xl)',
+  '--m4x-radius-overlay': 'var(--m4x-radius-2xl)',
+})
 const heights = (values: readonly string[]) =>
   scale('control-size', ['small', 'medium', 'large'], values)
 const durations = (values: readonly string[]) =>
@@ -316,6 +323,12 @@ const mono: Theme = {
 /** The themes the site offers. They are written here: there is nothing to upload to yet. */
 export const catalog: readonly CatalogTheme[] = [
   entry('The theme dotm4x/ui ships with.', ['Minimal'], preset('default', 'Ink', [])),
+  entry(
+    'Neutral surfaces, subtle blue accents, and generous rounded controls.',
+    ['Minimal', 'Soft', 'Calm'],
+    spark,
+  ),
+  entry('Pure black and white accents with neutral surfaces.', ['Minimal', 'Editorial'], frontier),
   entry(
     'A calm blue for products people keep open.',
     ['Minimal', 'Calm'],

@@ -29,6 +29,13 @@ it('keeps the icon stroke in the layout tab', () => {
   ])
 })
 
+it('groups semantic corner roles separately from the radius scale', () => {
+  expect(groupTokens(['--m4x-radius-md', '--m4x-radius-surface'], 'layout')).toEqual([
+    { id: 'layout:Corner roles', title: 'Corner roles', names: ['--m4x-radius-surface'] },
+    { id: 'layout:Corners', title: 'Corners', names: ['--m4x-radius-md'] },
+  ])
+})
+
 it('narrows a tab to the query', () => {
   expect(groupTokens(names, 'colors', 'PRIM').flatMap((group) => group.names)).toEqual([
     '--m4x-color-primary',

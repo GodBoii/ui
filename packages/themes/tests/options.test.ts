@@ -13,6 +13,7 @@ import {
   withAccent,
   withAnswer,
 } from '../source/options.ts'
+import { spark } from '../source/spark.ts'
 import { emptyTheme, fromCss, toCss } from '../source/theme.ts'
 
 describe('theme editor choices', () => {
@@ -23,6 +24,21 @@ describe('theme editor choices', () => {
     expect(answerOf(sharp, corners)).toBe('none')
     expect(answerOf({ ...sharp, shared: { '--m4x-radius-lg': '3px' } }, corners)).toBe(undefined)
     expect(withAnswer(sharp, corners, 'default').shared).toEqual({})
+  })
+
+  it('replaces semantic corner overrides when changing a preset', () => {
+    const large = withAnswer(spark, corners, 'large')
+    const reset = withAnswer(spark, corners, 'default')
+
+    expect(large.shared['--m4x-radius-field']).toBe('var(--m4x-radius-lg)')
+    expect(large.shared['--m4x-radius-action']).toBe('var(--m4x-radius-field)')
+    expect(spark.shared['--m4x-radius-action']).toBe('var(--m4x-radius-full)')
+    expect(large.shared['--m4x-radius-surface']).toBe('var(--m4x-radius-xl)')
+    expect(large.shared['--m4x-radius-overlay']).toBe('var(--m4x-radius-2xl)')
+    expect(answerOf(large, corners)).toBe('large')
+    expect(reset.shared['--m4x-radius-surface']).toBeUndefined()
+    expect(reset.shared['--m4x-radius-action']).toBeUndefined()
+    expect(reset.shared['--m4x-font-family']).toBe(spark.shared['--m4x-font-family'])
   })
 
   it('sets the icon stroke only where a theme asks for it', () => {

@@ -91,7 +91,7 @@
     z-index: 1;
     display: flex;
     box-sizing: border-box;
-    padding: 2px;
+    padding: calc(var(--m4x-spacing-1) / 2);
     transition: opacity var(--m4x-duration-fast) var(--m4x-easing-standard);
   }
 

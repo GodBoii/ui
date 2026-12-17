@@ -12,7 +12,7 @@
     padding: calc(var(--m4x-spacing-1) / 2) var(--m4x-spacing-4);
 
     border: var(--m4x-border-width) solid transparent;
-    border-radius: var(--m4x-radius-field);
+    border-radius: var(--m4x-radius-action);
 
     font-family: var(--m4x-font-family);
     font-size: var(--m4x-font-size-sm);
@@ -34,8 +34,8 @@
   }
 
   .m4x-button:focus-visible {
-    outline: 2px solid var(--m4x-color-text-subtle);
-    outline-offset: 1px;
+    outline: var(--m4x-focus-width) solid var(--m4x-color-text-subtle);
+    outline-offset: var(--m4x-focus-offset);
   }
 
   .m4x-button[aria-invalid='true'] {
@@ -55,16 +55,13 @@
     justify-content: center;
     gap: inherit;
   }
-  /* Solid ones catch a line of light along the top, and cast a shadow of their own color. */
   .m4x-button--primary,
   .m4x-button--danger {
     --_fill: var(--m4x-color-primary);
 
     border-color: var(--_fill);
     background: var(--_fill);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 16%),
-      0 1px 2px color-mix(in srgb, var(--_fill) 24%, transparent);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--_fill) 24%, transparent);
     color: var(--m4x-color-on-primary);
   }
 
@@ -83,7 +80,7 @@
   .m4x-button--primary:active:not(:disabled),
   .m4x-button--danger:active:not(:disabled) {
     background: color-mix(in srgb, var(--_fill) 80%, transparent);
-    box-shadow: inset 0 1px 0 rgb(0 0 0 / 8%);
+    box-shadow: none;
   }
 
   .m4x-button--secondary {
@@ -102,7 +99,7 @@
   .m4x-button--outline {
     border-color: var(--m4x-color-input);
     background: var(--m4x-color-input-background);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+    box-shadow: var(--m4x-shadow-sm);
     color: var(--m4x-color-text);
   }
 

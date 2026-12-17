@@ -33,7 +33,7 @@
     inline-size: 1.125rem;
     block-size: 1.125rem;
     margin-inline-start: var(--m4x-spacing-3);
-    padding: 3px;
+    padding: calc(var(--m4x-spacing-1) * 0.75);
     border-radius: var(--m4x-radius-full);
     background: var(--m4x-color-primary);
     color: var(--m4x-color-on-primary);

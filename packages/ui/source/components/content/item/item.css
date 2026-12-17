@@ -77,7 +77,7 @@
   .m4x-item-group--boxed {
     box-sizing: border-box;
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-xl);
+    border-radius: var(--m4x-radius-surface);
     background: var(--m4x-color-surface-raised);
     overflow: clip;
   }

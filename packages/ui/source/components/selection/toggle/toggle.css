@@ -10,7 +10,7 @@
     padding: calc(var(--m4x-spacing-1) / 2) var(--m4x-spacing-4);
 
     border: var(--m4x-border-width) solid transparent;
-    border-radius: var(--m4x-radius-field);
+    border-radius: var(--m4x-radius-action);
     background: transparent;
     color: var(--m4x-color-text);
 

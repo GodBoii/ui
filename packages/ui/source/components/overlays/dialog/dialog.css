@@ -13,7 +13,7 @@
     margin: 0;
     padding: 0;
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-2xl);
+    border-radius: var(--m4x-radius-overlay);
     background: var(--m4x-color-surface-floating);
     color: var(--m4x-color-text);
     box-shadow: var(--m4x-shadow-lg);

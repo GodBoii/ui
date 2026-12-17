@@ -76,7 +76,7 @@
   .m4x-tab-strip__preview.m4x-tab-strip__preview {
     max-width: var(--available-width);
     padding: 0;
-    border-radius: var(--m4x-radius-xl);
+    border-radius: var(--m4x-radius-overlay);
     outline: none;
   }
 

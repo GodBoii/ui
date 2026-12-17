@@ -94,7 +94,7 @@
   .m4x-message[data-variant='bubble']:not([data-from='system']) .m4x-message__content {
     padding: var(--m4x-spacing-2) var(--m4x-spacing-3);
     border: var(--m4x-border-width) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-2xl);
+    border-radius: var(--m4x-radius-surface);
     background-color: var(--_message-surface);
   }
 

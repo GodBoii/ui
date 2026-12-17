@@ -13,6 +13,14 @@ describe('request guard', () => {
     expect(limit).toHaveBeenCalledWith({ key: '1.2.3.4' })
   })
 
+  it('leaves the body available to the MCP handler', async () => {
+    const body = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize' })
+    const incoming = new Request('http://x/mcp', { method: 'POST', body })
+
+    expect(await refusal(incoming, undefined)).toBeUndefined()
+    expect(await incoming.text()).toBe(body)
+  })
+
   it('turns away too many, and too much', async () => {
     const full = { limit: () => Promise.resolve({ success: false }) }
 

@@ -17,7 +17,7 @@ export function PaginationItems({ className, ...props }: PaginationItemsProps): 
 
   return (
     <div {...props} className={classNames('m4x-pagination__items', className)}>
-      <AnimatedHighlight className="m4x-pagination__indicator" />
+      <AnimatedHighlight className="m4x-pagination__indicator" followTargetShape />
       {range.map((item) => {
         if (item.type === 'ellipsis') {
           return (

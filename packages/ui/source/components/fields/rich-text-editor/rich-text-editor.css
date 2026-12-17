@@ -5,7 +5,7 @@
     min-inline-size: 0;
     overflow: clip;
     border: var(--m4x-border-width) solid var(--m4x-color-border);
-    border-radius: var(--m4x-radius-lg);
+    border-radius: var(--m4x-radius-surface);
     background: var(--m4x-color-surface);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);
@@ -119,7 +119,7 @@
   .m4x-rich-text-editor__content blockquote {
     margin-inline: 0;
     padding-inline-start: var(--m4x-spacing-3);
-    border-inline-start: 3px solid var(--m4x-color-border);
+    border-inline-start: calc(var(--m4x-border-width) * 3) solid var(--m4x-color-border);
     color: var(--m4x-color-text-muted);
   }
 
@@ -196,7 +196,7 @@
     inline-size: 0.2em;
     block-size: 0.5em;
     border: solid var(--m4x-color-on-primary);
-    border-width: 0 2px 2px 0;
+    border-width: 0 calc(var(--m4x-border-width) * 2) calc(var(--m4x-border-width) * 2) 0;
     transform: rotate(45deg);
     pointer-events: none;
   }

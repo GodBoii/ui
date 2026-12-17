@@ -131,9 +131,9 @@
     box-sizing: border-box;
     min-inline-size: 1rem;
     block-size: 1rem;
-    padding: 0 0.25rem;
-    inset-inline-end: -0.125rem;
-    font-size: 0.625rem;
+    padding: 0 var(--m4x-spacing-1);
+    inset-inline-end: calc(var(--m4x-spacing-1) / -2);
+    font-size: var(--m4x-font-size-xs);
     line-height: 1;
   }
 

@@ -95,16 +95,18 @@ Pixel values assume a root size of 16 px.
 
 ## Radius
 
-| Step              | Size    |
-| ----------------- | ------- |
-| XS                | 4 px    |
-| SM                | 6 px    |
-| MD                | 8 px    |
-| LG                | 10 px   |
-| XL                | 14 px   |
-| 2XL               | 16 px   |
-| Full              | 9999 px |
-| Field, and button | 10 px   |
+| Step             | Size    |
+| ---------------- | ------- |
+| XS               | 4 px    |
+| SM               | 6 px    |
+| MD               | 8 px    |
+| LG               | 10 px   |
+| XL               | 14 px   |
+| 2XL              | 16 px   |
+| Full             | 9999 px |
+| Field and button | 10 px   |
+| Surface          | 14 px   |
+| Overlay          | 16 px   |
 
 ## Borders
 

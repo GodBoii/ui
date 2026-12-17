@@ -15,7 +15,8 @@ export async function refusal(
     return new Response('The request is too large.', { status: 413 })
   }
 
-  const body = request.body
+  // Inspect a copy so the MCP handler can still read the original request.
+  const body = request.clone().body
 
   if (body) {
     let bytes = 0

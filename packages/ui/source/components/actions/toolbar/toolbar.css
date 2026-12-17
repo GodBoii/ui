@@ -57,7 +57,7 @@
 
   .m4x-toolbar__link {
     padding-inline: var(--m4x-spacing-2);
-    border-radius: var(--m4x-radius-md);
+    border-radius: var(--m4x-radius-action);
     color: var(--m4x-color-text-muted);
     font-size: var(--m4x-font-size-sm);
     line-height: var(--m4x-control-size-small);
