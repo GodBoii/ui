@@ -1,5 +1,18 @@
 # @dotm4x/ui
 
+## 0.1.0-alpha.14
+
+### Minor Changes
+
+- 9a2faa1: Themes can set `--m4x-radius-surface` and `--m4x-radius-overlay` independently of field corners. Containers and popups use these roles, with inset controls following the surrounding curves.
+- 998c1f0: Buttons, toggles, checkboxes, pagination controls, and toolbar links share the `--m4x-radius-action` corner radius. Spark rounds these controls fully, and the theme editor exposes the action radius independently of fields.
+
+### Patch Changes
+
+- 9ac447e: `Button` no longer shows an inset highlight along the top of primary and danger buttons.
+- af5f0c3: Selected text uses the theme's text and highlight colors in both color modes.
+- 1c05db1: Buttons, fields, cards, and floating controls respect the theme's shadow and focus settings. Tooltips and selection indicators also respect its border widths.
+
 ## 0.1.0-alpha.13
 
 ### Minor Changes
