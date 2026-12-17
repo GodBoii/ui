@@ -43,7 +43,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Test
-        run: pnpm --filter @dotm4x/ui test
+        run: pnpm --filter @dotm4x/ui test:coverage
 
       - name: Type-check
         run: pnpm --filter @dotm4x/ui typecheck
