@@ -5,41 +5,28 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { VoiceRecorder } from '../../../../source/components/fields/voice-recorder/index.js'
 
 const mock = vi.hoisted(() => ({
-  listeners: new Map<string, (value: unknown) => void>(),
-  record: {
-    startRecording: vi.fn(),
-    stopRecording: vi.fn(),
-    pauseRecording: vi.fn(),
-    resumeRecording: vi.fn(),
+  options: undefined as
+    { onEnd: (blob: Blob) => void; onProgress: (milliseconds: number) => void } | undefined,
+  recording: {
+    destroy: vi.fn(),
+    pause: vi.fn(),
+    resume: vi.fn(),
+    stop: vi.fn(),
   },
-  destroy: vi.fn(),
+  start: vi.fn(),
 }))
 
-vi.mock('wavesurfer.js/plugins/record', () => ({
-  default: {
-    create: () => ({
-      ...mock.record,
-      on: (event: string, listener: (value: unknown) => void) => {
-        mock.listeners.set(event, listener)
-      },
-    }),
-  },
+vi.mock('../../../../source/components/fields/voice-recorder/helpers/recorder.js', () => ({
+  startRecording: mock.start,
 }))
 
-vi.mock('wavesurfer.js', () => ({
-  default: {
-    create: () => ({
-      registerPlugin: <TPlugin,>(plugin: TPlugin) => plugin,
-      destroy: mock.destroy,
-      setOptions: vi.fn(),
-      on: vi.fn(),
-    }),
-  },
-}))
-
-function emit(event: string, value: unknown) {
+function emit(event: 'record-end' | 'record-progress', value: Blob | number) {
   act(() => {
-    mock.listeners.get(event)?.(value)
+    if (event === 'record-end') {
+      mock.options?.onEnd(value as Blob)
+    } else {
+      mock.options?.onProgress(value as number)
+    }
   })
 }
 
@@ -47,7 +34,11 @@ describe('VoiceRecorder', () => {
   const revoke = vi.fn()
 
   beforeEach(() => {
-    mock.record.startRecording.mockResolvedValue(undefined)
+    mock.start.mockImplementation((options: NonNullable<typeof mock.options>) => {
+      mock.options = options
+
+      return Promise.resolve(mock.recording)
+    })
     URL.createObjectURL = vi.fn(() => 'blob:note')
     URL.revokeObjectURL = revoke
     vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => undefined)
@@ -55,7 +46,7 @@ describe('VoiceRecorder', () => {
 
   afterEach(() => {
     vi.clearAllMocks()
-    mock.listeners.clear()
+    mock.options = undefined
   })
 
   async function record(user: ReturnType<typeof userEvent.setup>) {
@@ -78,9 +69,9 @@ describe('VoiceRecorder', () => {
     await user.click(screen.getByRole('button', { name: 'Resume recording' }))
     await user.click(screen.getByRole('button', { name: 'Finish recording' }))
 
-    expect(mock.record.pauseRecording).toHaveBeenCalled()
-    expect(mock.record.resumeRecording).toHaveBeenCalled()
-    expect(mock.record.stopRecording).toHaveBeenCalled()
+    expect(mock.recording.pause).toHaveBeenCalled()
+    expect(mock.recording.resume).toHaveBeenCalled()
+    expect(mock.recording.stop).toHaveBeenCalled()
 
     const blob = new Blob(['a'])
     emit('record-end', blob)
@@ -104,7 +95,7 @@ describe('VoiceRecorder', () => {
     emit('record-end', new Blob(['a']))
 
     expect(onRecordingComplete).not.toHaveBeenCalled()
-    expect(mock.destroy).toHaveBeenCalled()
+    expect(mock.recording.destroy).toHaveBeenCalled()
     expect(screen.getByRole('button', { name: 'Record voice note' })).toBeInTheDocument()
   })
 
@@ -115,12 +106,12 @@ describe('VoiceRecorder', () => {
     await record(user)
     emit('record-progress', 3000)
 
-    expect(mock.record.stopRecording).toHaveBeenCalled()
+    expect(mock.recording.stop).toHaveBeenCalled()
   })
 
   it('says when the microphone cannot be used', async () => {
     const user = userEvent.setup()
-    mock.record.startRecording.mockRejectedValue(new Error('NotAllowedError'))
+    mock.start.mockRejectedValue(new Error('NotAllowedError'))
     render(<VoiceRecorder />)
 
     await user.click(screen.getByRole('button', { name: 'Record voice note' }))
