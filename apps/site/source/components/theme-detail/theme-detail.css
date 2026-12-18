@@ -49,4 +49,56 @@
   .theme-detail__more h2 {
     margin-block-end: var(--m4x-spacing-4);
   }
+
+  .theme-detail__about [role='tabpanel'] {
+    padding-block-start: var(--m4x-spacing-5);
+  }
+
+  .theme-glance {
+    display: grid;
+    gap: var(--m4x-spacing-4);
+  }
+
+  .theme-glance__detail {
+    display: block;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  .theme-glance dd {
+    display: grid;
+    gap: var(--m4x-spacing-1);
+  }
+
+  .theme-glance__faces,
+  .theme-glance__colors {
+    display: grid;
+    gap: var(--m4x-spacing-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .theme-glance__faces li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--m4x-spacing-3);
+  }
+
+  .theme-glance__faces li > span:last-child {
+    font-size: var(--m4x-font-size-lg);
+  }
+
+  .theme-glance__colors li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--m4x-spacing-3);
+  }
+
+  .theme-glance__colors code {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+  }
 }

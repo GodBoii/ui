@@ -53,8 +53,20 @@
     padding-block: var(--m4x-spacing-5) var(--m4x-spacing-6);
   }
 
-  .theme-catalog__search {
-    inline-size: min(18rem, 100%);
+  .theme-catalog__controls {
+    flex: 1 1 20rem;
+    max-inline-size: 34rem;
+  }
+
+  /* The style menu holds a word or two, so it takes what that needs and the search keeps the rest. */
+  .theme-catalog .theme-catalog__controls > .m4x-select__trigger {
+    flex: 0 0 9.5rem;
+  }
+
+  .theme-catalog__count {
+    margin: 0;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
   }
 
   .theme-catalog__tags,
@@ -63,10 +75,6 @@
     display: flex;
     align-items: center;
     gap: var(--m4x-spacing-1);
-  }
-
-  .theme-catalog__tags button {
-    text-transform: capitalize;
   }
 
   .theme-catalog__mode {

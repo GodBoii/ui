@@ -22,6 +22,8 @@ import { useGoogleFonts } from '#/components/playground/theme/use-google-fonts.t
 import { ThemeCard } from '#/components/theme-catalog/theme-catalog.tsx'
 import { sitePath } from '#/site-path.ts'
 
+import { ThemeSummary } from './theme-summary.tsx'
+
 import '#/components/playground/theme/screens/screens.css'
 import '#/components/playground/theme/theme-editor.css'
 import './theme-detail.css'
@@ -45,6 +47,9 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
 
   const { theme, description, tags } = item
   const css = toCss(theme)
+  const changesSomething = [theme.light, theme.dark, theme.shared].some(
+    (set) => Object.keys(set).length > 0,
+  )
   const related = relatedThemes(name)
 
   return (
@@ -88,7 +93,9 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
           >
             <SquarePen />
           </Button>
-          {css !== '' && <CopyButton label="Copy" size="medium" value={css} variant="primary" />}
+          {changesSomething && (
+            <CopyButton label="Copy" size="medium" value={css} variant="primary" />
+          )}
         </Inline>
       </header>
 
@@ -135,8 +142,21 @@ export function ThemeDetail({ name }: { name: string }): ReactElement | null {
         ))}
       </Tabs>
 
-      {/* dotm4x/ui itself changes nothing, so it has no stylesheet to take. */}
-      {css !== '' && <HighlightedCode code={css} language="css" title={`${theme.name}.css`} />}
+      <Tabs defaultValue="summary" className="theme-detail__about">
+        <Tabs.List aria-label="About the theme">
+          <Tabs.Trigger value="summary">Summary</Tabs.Trigger>
+          {/* dotm4x/ui itself changes nothing, so it has no stylesheet to show. */}
+          {changesSomething && <Tabs.Trigger value="code">Code</Tabs.Trigger>}
+        </Tabs.List>
+        <Tabs.Content value="summary">
+          <ThemeSummary mode={mode} theme={theme} />
+        </Tabs.Content>
+        {changesSomething && (
+          <Tabs.Content value="code">
+            <HighlightedCode code={css} language="css" title={`${theme.name}.css`} />
+          </Tabs.Content>
+        )}
+      </Tabs>
 
       {related.length > 0 && (
         <section aria-labelledby="more-like-this" className="theme-detail__more">

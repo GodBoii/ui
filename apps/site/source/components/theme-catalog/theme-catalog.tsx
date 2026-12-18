@@ -1,11 +1,12 @@
 import {
   Button,
+  ControlGroup,
   CopyButton,
   Heading,
   Paragraph,
   SearchField,
   SegmentedControl,
-  Tabs,
+  Select,
 } from '@dotm4x/ui'
 import { catalog, type CatalogTheme, findThemes } from '@dotm4x/ui-themes/options'
 import { encodeTheme, type Mode, toCss } from '@dotm4x/ui-themes/theme'
@@ -90,9 +91,9 @@ export function ThemeCard({ item, mode }: { item: CatalogTheme; mode: Mode }): R
 /** Every theme the site offers, to search, try, and take. */
 export function ThemeCatalog(): ReactElement {
   const [query, setQuery] = useState('')
-  const [tag, setTag] = useState<string | null>(null)
+  const [tag, setTag] = useState('all')
   const [mode, setMode] = useState<Mode>('dark')
-  const found = findThemes(query, tag)
+  const found = findThemes(query, tag === 'all' ? null : tag)
 
   return (
     <div className="theme-catalog">
@@ -111,60 +112,67 @@ export function ThemeCatalog(): ReactElement {
         </Button>
       </header>
 
-      <Tabs
-        value={tag ?? 'all'}
-        onValueChange={(next) => {
-          setTag(next === 'all' ? null : next)
-        }}
-      >
-        <div className="theme-catalog__filters">
-          <div className="theme-catalog__search">
-            <SearchField
-              aria-label="Search themes"
-              placeholder="Search themes"
-              value={query}
-              onValueChange={setQuery}
-            />
-          </div>
-          <Tabs.List aria-label="Style" className="theme-catalog__tags">
-            {['all', ...tags].map((name) => (
-              <Tabs.Trigger key={name} value={name}>
-                {name === 'all' ? 'All' : name}
-              </Tabs.Trigger>
-            ))}
-          </Tabs.List>
-          <SegmentedControl
-            aria-label="Preview mode"
-            className="theme-catalog__mode"
-            size="small"
-            value={mode}
-            onValueChange={setMode}
+      <div className="theme-catalog__filters">
+        <ControlGroup className="theme-catalog__controls">
+          <SearchField
+            aria-label="Search themes"
+            placeholder="Search themes…"
+            value={query}
+            onValueChange={setQuery}
+          />
+          <Select
+            onValueChange={(value) => {
+              setTag(value ?? 'all')
+            }}
+            value={tag}
           >
-            <SegmentedControl.Item
-              aria-label="Light"
-              icon={<Sun aria-hidden="true" />}
-              value="light"
-            />
-            <SegmentedControl.Item
-              aria-label="Dark"
-              icon={<Moon aria-hidden="true" />}
-              value="dark"
-            />
-          </SegmentedControl>
-        </div>
+            <Select.Trigger aria-label="Filter themes by style">
+              <Select.Value />
+              <Select.Icon />
+            </Select.Trigger>
+            <Select.Content>
+              <Select.List>
+                {['all', ...tags].map((name) => (
+                  <Select.Item key={name} value={name}>
+                    {name === 'all' ? 'All styles' : name}
+                  </Select.Item>
+                ))}
+              </Select.List>
+            </Select.Content>
+          </Select>
+        </ControlGroup>
+        <Paragraph className="theme-catalog__count" role="status" aria-live="polite">
+          {found.length} of {catalog.length} themes
+        </Paragraph>
+        <SegmentedControl
+          aria-label="Preview mode"
+          className="theme-catalog__mode"
+          size="small"
+          value={mode}
+          onValueChange={setMode}
+        >
+          <SegmentedControl.Item
+            aria-label="Light"
+            icon={<Sun aria-hidden="true" />}
+            value="light"
+          />
+          <SegmentedControl.Item
+            aria-label="Dark"
+            icon={<Moon aria-hidden="true" />}
+            value="dark"
+          />
+        </SegmentedControl>
+      </div>
 
-        <Tabs.Content value={tag ?? 'all'}>
-          {found.length === 0 ? (
-            <Paragraph role="status">No theme matches. Try another word or style.</Paragraph>
-          ) : (
-            <ul className="theme-catalog__grid">
-              {found.map((item) => (
-                <ThemeCard key={item.theme.name} item={item} mode={mode} />
-              ))}
-            </ul>
-          )}
-        </Tabs.Content>
-      </Tabs>
+      {found.length === 0 ? (
+        <Paragraph role="status">No theme matches the current search.</Paragraph>
+      ) : (
+        <ul className="theme-catalog__grid">
+          {found.map((item) => (
+            <ThemeCard key={item.theme.name} item={item} mode={mode} />
+          ))}
+        </ul>
+      )}
     </div>
   )
 }
