@@ -9,14 +9,17 @@ export type TokenKind =
   | 'border'
   | 'color'
   | 'focus'
+  | 'image'
   | 'layer'
   | 'motion'
+  | 'opacity'
   | 'radius'
   | 'role'
   | 'shadow'
   | 'size'
   | 'space'
   | 'type'
+  | 'width'
 
 function focusStyle(name: string, use: string): CSSProperties {
   if (name.includes('offset')) {
@@ -42,6 +45,23 @@ function Preview({ kind, name }: { kind: TokenKind; name: string }): ReactElemen
 
   if (kind === 'color') {
     return box({ background: use })
+  }
+
+  if (kind === 'image') {
+    return box({ backgroundImage: use, border: '1px solid var(--m4x-color-border)' })
+  }
+
+  if (kind === 'opacity') {
+    return box({ background: 'var(--m4x-color-text)', opacity: use })
+  }
+
+  if (kind === 'width') {
+    // A page of the widest container, with the content column it stops at drawn to scale.
+    return (
+      <span className="token__page">
+        <span style={{ inlineSize: `calc(${use} * 5 / 90)` }} />
+      </span>
+    )
   }
 
   if (kind === 'radius') {
