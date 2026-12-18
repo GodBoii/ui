@@ -37,6 +37,12 @@ Flags are emoji, which Windows shows as two letters. Give `renderFlag` to draw y
 <PhoneInput renderFlag={(country) => <img alt="" src={`/flags/${country}.svg`} />} />
 ```
 
+Set `flags={false}` to leave them out and show only names and calling codes.
+
+```tsx
+<PhoneInput flags={false} />
+```
+
 ### Controlled
 
 `value` holds the number in the international format. `onValueChange` also reports the details, such as whether the number is complete.

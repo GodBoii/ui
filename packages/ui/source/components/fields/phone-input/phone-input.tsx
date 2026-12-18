@@ -32,6 +32,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
     description,
     disabled = false,
     error,
+    flags = true,
     form,
     invalid = false,
     label,
@@ -95,7 +96,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
     label: names.get(code) ?? code,
     keywords: [code, `+${getCountryCallingCode(code)}`, getCountryCallingCode(code)],
     description: `+${getCountryCallingCode(code)}`,
-    icon: <span className="m4x-phone-input__flag">{renderFlag(code)}</span>,
+    icon: flags ? <span className="m4x-phone-input__flag">{renderFlag(code)}</span> : undefined,
     onSelect: () => {
       choose(code)
     },
@@ -136,9 +137,11 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
               disabled={disabled || readOnly}
               aria-label={`${text.country}: ${names.get(selected) ?? selected} +${getCountryCallingCode(selected)}`}
             >
-              <span className="m4x-phone-input__flag" aria-hidden>
-                {renderFlag(selected)}
-              </span>
+              {flags && (
+                <span className="m4x-phone-input__flag" aria-hidden>
+                  {renderFlag(selected)}
+                </span>
+              )}
               <span>+{getCountryCallingCode(selected)}</span>
               <ChevronDown />
             </Button>

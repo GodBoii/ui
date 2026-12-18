@@ -45,6 +45,11 @@ export interface PhoneInputProps {
   /** Countries listed first. */
   preferredCountries?: readonly PhoneCountry[] | undefined
   /**
+   * Shows a flag beside each country. Turn it off to list only names and calling codes.
+   * @default true
+   */
+  flags?: boolean | undefined
+  /**
    * Draws a flag. Defaults to the flag emoji, which Windows shows as two letters.
    * @default emoji
    */
