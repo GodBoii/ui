@@ -4,4 +4,6 @@
   --m4x-blur-medium: 8px;
   --m4x-blur-strong: 16px;
   --m4x-blur-intense: 24px;
+  /* Behind a surface that floats, such as a menu or a dialog. None is a solid surface. */
+  --m4x-blur-floating: 0px;
 }

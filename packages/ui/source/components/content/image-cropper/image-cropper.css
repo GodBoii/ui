@@ -101,7 +101,7 @@
 
   .m4x-image-cropper[data-disabled] .m4x-image-cropper__frame {
     cursor: default;
-    opacity: 0.55;
+    opacity: var(--m4x-opacity-disabled);
   }
 
   @media (prefers-reduced-motion: reduce) {

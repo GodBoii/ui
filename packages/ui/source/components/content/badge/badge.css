@@ -40,6 +40,7 @@
 
   .m4x-badge--default {
     background: var(--m4x-color-primary);
+    background-image: var(--m4x-image-primary);
     color: var(--m4x-color-on-primary);
   }
 

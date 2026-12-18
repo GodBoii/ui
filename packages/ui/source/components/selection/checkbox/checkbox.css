@@ -70,6 +70,7 @@
   .m4x-checkbox__input:checked + .m4x-checkbox__indicator {
     border-color: var(--m4x-color-primary);
     background: var(--m4x-color-primary);
+    background-image: var(--m4x-image-primary);
   }
 
   .m4x-checkbox__input:checked:not([aria-checked='mixed']) + .m4x-checkbox__indicator {
@@ -84,6 +85,7 @@
   .m4x-checkbox__input:indeterminate + .m4x-checkbox__indicator {
     border-color: var(--m4x-color-primary);
     background: var(--m4x-color-primary);
+    background-image: var(--m4x-image-primary);
     color: var(--m4x-color-on-primary);
   }
 

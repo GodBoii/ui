@@ -13,6 +13,8 @@ Each color has a job. Designs should use the role, not a specific color value.
 - **Primary** marks the main action and the active indicator. It is the main accent of a theme.
 - **Status** colors (danger, success, warning, and information) signal the outcome of an action or the condition of an item. They always appear with text or an icon.
 - **Highlight** is a quiet surface that marks the option under the pointer or keyboard.
+- **Link** colors text that goes somewhere. It never relies on color alone to be told apart from the text around it.
+- **Selection** colors the text that a person has selected, and keeps it readable.
 
 | Do                                                                  | Don't                                                        |
 | ------------------------------------------------------------------- | ------------------------------------------------------------ |

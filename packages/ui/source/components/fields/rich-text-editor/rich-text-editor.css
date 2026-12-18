@@ -96,10 +96,12 @@
   }
 
   .m4x-rich-text-editor__content h1 {
+    font-family: var(--m4x-font-family-display);
     font-size: var(--m4x-font-size-2xl);
   }
 
   .m4x-rich-text-editor__content h2 {
+    font-family: var(--m4x-font-family-display);
     font-size: var(--m4x-font-size-xl);
   }
 
@@ -112,7 +114,7 @@
   }
 
   .m4x-rich-text-editor__content a {
-    color: var(--m4x-color-primary);
+    color: var(--m4x-color-link);
     text-decoration: underline;
   }
 

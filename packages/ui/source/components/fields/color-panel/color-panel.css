@@ -81,7 +81,7 @@
   .m4x-color-area[data-disabled],
   .m4x-color-wheel[data-disabled] {
     cursor: not-allowed;
-    opacity: 0.55;
+    opacity: var(--m4x-opacity-disabled);
   }
 
   /* Area */
@@ -182,7 +182,7 @@
   }
 
   .m4x-color-slider[data-disabled] .m4x-color-slider__track::before {
-    opacity: 0.55;
+    opacity: var(--m4x-opacity-disabled);
   }
 
   .m4x-color-slider[data-disabled] .m4x-color-slider__control,
@@ -273,7 +273,7 @@
 
   .m4x-color-swatches__item:has(input:disabled) {
     cursor: not-allowed;
-    opacity: 0.55;
+    opacity: var(--m4x-opacity-disabled);
   }
 
   @media (prefers-reduced-motion: reduce) {

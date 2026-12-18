@@ -4,12 +4,13 @@ A theme is a named set of values that decides how an interface looks. The guidel
 
 ## What a theme decides
 
-- **Color.** The color of every role, in both modes.
-- **Typeface.** The families for text and for code, the sizes, the weights, and the line heights.
+- **Color.** The color of every role, in both modes, and, where it wants one, a gradient over the main action or a pattern behind the page.
+- **Typeface.** The families for text, for headings, and for code, the sizes, the weights, and the line heights.
 - **Shape.** The steps of the radius scale and the border widths.
 - **Density.** The sizes of controls and the steps of spacing.
-- **Depth.** The shadows and the blur behind modal content.
+- **Depth.** The shadows, and the blur behind modal content and behind floating content.
 - **Motion.** The durations and the easing curves.
+- **State.** How strongly a control shows that it is pointed at, pressed, or unavailable.
 - **Focus.** The color, width, and offset of the focus indicator.
 
 None of these is a departure from the guidelines. A theme with sharp corners, a serif typeface, or calm motion follows them as much as any other.

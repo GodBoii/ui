@@ -27,6 +27,7 @@
     inline-size: 100%;
     border-radius: inherit;
     background: var(--_progress-color, var(--m4x-color-primary));
+    background-image: var(--_progress-image, var(--m4x-image-primary));
     transform: translateX(calc(var(--_progress-value, 0%) - 100%));
     transition: transform var(--m4x-duration-slow) var(--m4x-easing-standard);
   }
@@ -157,10 +158,12 @@
 
   .m4x-progress--success {
     --_progress-color: var(--m4x-color-success);
+    --_progress-image: none;
   }
 
   .m4x-progress--danger {
     --_progress-color: var(--m4x-color-danger);
+    --_progress-image: none;
   }
 
   /* The bar fills from where reading starts. */

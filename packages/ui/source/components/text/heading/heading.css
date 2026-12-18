@@ -1,5 +1,6 @@
 @layer m4x {
   :where(.m4x-heading) {
+    font-family: var(--m4x-font-family-display);
     margin: 0;
     font-weight: var(--m4x-font-weight-semibold);
     line-height: var(--m4x-line-height-tight);

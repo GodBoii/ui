@@ -110,6 +110,7 @@
   .m4x-calendar__day[data-selected] {
     border-color: transparent;
     background: var(--m4x-color-primary);
+    background-image: var(--m4x-image-primary);
     color: var(--m4x-color-on-primary);
   }
 

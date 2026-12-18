@@ -111,6 +111,7 @@
 
   .m4x-pagination__items > .m4x-pagination__indicator {
     background-color: var(--m4x-color-primary);
+    background-image: var(--m4x-image-primary);
   }
 
   .m4x-pagination__ellipsis {

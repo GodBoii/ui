@@ -150,7 +150,7 @@
   }
 
   .m4x-emoji-grid__categories .m4x-emoji-grid__category[data-disabled] {
-    opacity: 0.35;
+    opacity: var(--m4x-opacity-disabled);
     cursor: default;
   }
 

@@ -33,8 +33,7 @@ Floating content is temporary. It appears in response to an action and goes away
 
 Modal content may soften the page behind it so the page recedes and the modal becomes the single
 focus. Blur softens; it never hides: the page stays recognizable through the overlay, and the
-overlay still dims it. Blur belongs to the overlay of modal content only. Floating content, containers,
-and static surfaces do not blur what is behind them, and blur is never used as decoration. When a
+overlay still dims it. Blur belongs to the overlay of modal content. A theme may also let floating content soften what is behind it, as a translucent material does; its text keeps its contrast over any content, and it is solid when a person prefers reduced transparency. Containers and static surfaces do not blur what is behind them, and blur is never used as decoration. When a
 person prefers reduced transparency, the overlay is a solid dim without blur. See
 [Values](./values.md#blur) for the steps.
 

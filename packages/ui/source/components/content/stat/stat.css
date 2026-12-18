@@ -28,6 +28,7 @@
   }
 
   .m4x-stat__value {
+    font-family: var(--m4x-font-family-display);
     font-size: var(--m4x-font-size-xl);
     font-weight: var(--m4x-font-weight-semibold);
     font-variant-numeric: tabular-nums;

@@ -58,6 +58,8 @@ Pixel values assume a root size of 16 px.
 | Surface hover      | `#f5f5f5`      | `#1f1f1f`      |
 | Surface active     | `#ececec`      | `#2a2a2a`      |
 | Highlight          | `#f2f2f2`      | `#252525`      |
+| Link               | Text           | Text           |
+| Selection          | Highlight      | Highlight      |
 | Overlay            | Black, 50%     | Black, 70%     |
 | Text               | `#262626`      | `#f5f5f5`      |
 | Text muted         | `#686868`      | `#8f8f8f`      |
@@ -158,6 +160,27 @@ Pixel values assume a root size of 16 px.
 | Strong  | 16 px  |
 | Intense | 24 px  |
 
+The blur behind floating content is none.
+
+## States
+
+What a control takes on of the text color while it is pointed at or pressed, and how much of itself it keeps while it is unavailable.
+
+| State       | Value |
+| ----------- | ----- |
+| Pointed at  | 5%    |
+| Pressed     | 9%    |
+| Unavailable | 50%   |
+
+## Pictures
+
+A picture laid over a color role, such as a gradient. There is none by default.
+
+| Where   | Value |
+| ------- | ----- |
+| Page    | None  |
+| Primary | None  |
+
 ## Layout
 
 ### Breakpoints
@@ -252,10 +275,11 @@ A movement returns to rest in the Exit duration.
 
 ### Family
 
-| Token  | Value                                                      |
-| ------ | ---------------------------------------------------------- |
-| Family | Geist, with the system font and a sans-serif fallback      |
-| Mono   | Geist Mono, with the system monospace font as the fallback |
+| Token   | Value                                                      |
+| ------- | ---------------------------------------------------------- |
+| Family  | Geist, with the system font and a sans-serif fallback      |
+| Mono    | Geist Mono, with the system monospace font as the fallback |
+| Display | The family of the text                                     |
 
 ### Sizes
 

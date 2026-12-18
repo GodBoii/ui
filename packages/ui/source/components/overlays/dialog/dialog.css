@@ -80,6 +80,7 @@
   }
 
   .m4x-dialog__title {
+    font-family: var(--m4x-font-family-display);
     margin: 0;
     color: var(--m4x-color-text);
     font-size: var(--m4x-font-size-lg);
@@ -147,6 +148,7 @@
   }
 
   .m4x-dialog__page-title {
+    font-family: var(--m4x-font-family-display);
     font-size: var(--m4x-font-size-md);
   }
 

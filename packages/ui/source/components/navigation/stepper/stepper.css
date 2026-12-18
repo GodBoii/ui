@@ -144,6 +144,7 @@
   .m4x-stepper__item[data-status='current'] .m4x-stepper__indicator {
     border-color: var(--m4x-color-primary);
     background: var(--m4x-color-primary);
+    background-image: var(--m4x-image-primary);
     color: var(--m4x-color-on-primary);
   }
 

@@ -92,7 +92,7 @@
   }
 
   .m4x-rating[data-disabled] {
-    opacity: 0.55;
+    opacity: var(--m4x-opacity-disabled);
   }
 
   .m4x-rating[data-disabled] .m4x-rating__choice {

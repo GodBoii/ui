@@ -25,7 +25,7 @@
 
   ::selection {
     color: var(--m4x-color-text);
-    background-color: var(--m4x-color-surface-highlight);
+    background-color: var(--m4x-color-selection);
   }
 
   /*
