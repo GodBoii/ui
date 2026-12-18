@@ -1,6 +1,6 @@
 // The group already says these, so the row does not repeat them.
 const said =
-  /^--m4x-(?:color-|radius-|spacing-|font-size-|font-weight-|line-height-|duration-|easing-|shadow-|blur-)?/
+  /^--m4x-(?:color-|radius-|spacing-|font-size-|font-weight-|line-height-|duration-|easing-|shadow-|blur-|opacity-|image-)?/
 
 /** A variable as a person would call it. */
 export function tokenLabel(name: string): string {
@@ -21,6 +21,10 @@ export interface Range {
 function byUnit(name: string, unit: string): Range {
   if (unit === 'ms') {
     return { min: 0, max: 1600, step: 10 }
+  }
+
+  if (unit === '%') {
+    return { min: 0, max: 100, step: 1 }
   }
 
   if (unit === 'rem') {

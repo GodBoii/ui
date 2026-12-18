@@ -12,7 +12,7 @@ import {
   decodeTheme,
   emptyTheme,
   encodeTheme,
-  isColorToken,
+  isModeToken,
   type Mode,
   type Theme,
   toCss,
@@ -258,7 +258,7 @@ export function Playground({
   )
 
   const set = (token: string, value: string | undefined) => {
-    const key = isColorToken(token) ? mode : 'shared'
+    const key = isModeToken(token) ? mode : 'shared'
     const others = Object.entries(theme[key]).filter(([name]) => name !== token)
     const values =
       value === undefined ? Object.fromEntries(others) : { ...theme[key], [token]: value }

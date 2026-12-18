@@ -1,5 +1,19 @@
+import {
+  bauhaus,
+  brutal,
+  chrome,
+  clay,
+  memphis,
+  neon,
+  pocket,
+  vapor,
+} from './designs/expressive.ts'
+import { civic, glass, graphite, market, mica, swiss } from './designs/languages.ts'
+import { blueprint, newsprint, notebook, phosphor } from './designs/materials.ts'
+import { coffee, fjord, moss, nightshade, pastel, sunlit } from './designs/palettes.ts'
 import { frontier } from './frontier.ts'
-import { spark } from './spark.ts'
+import { material } from './material.ts'
+import { calmMotion, heights, radii, scale, snappyMotion } from './scales.ts'
 import type { Theme } from './theme.ts'
 
 function accent(light: string, dark: string, onDark: string): Pick<Theme, 'dark' | 'light'> {
@@ -48,39 +62,6 @@ export function withAccent(theme: Theme, colors: Pick<Theme, 'dark' | 'light'>):
     dark: { ...without(theme.dark), ...colors.dark },
   }
 }
-
-function scale(prefix: string, names: readonly string[], values: readonly string[]) {
-  return Object.fromEntries(
-    names.map((name, index) => [`--m4x-${prefix}-${name}`, values[index] ?? '0']),
-  )
-}
-
-const radii = (values: readonly string[]) => ({
-  ...scale('radius', ['xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full'], values),
-  '--m4x-radius-field': 'var(--m4x-radius-lg)',
-  '--m4x-radius-action': 'var(--m4x-radius-field)',
-  '--m4x-radius-surface': 'var(--m4x-radius-xl)',
-  '--m4x-radius-overlay': 'var(--m4x-radius-2xl)',
-})
-const heights = (values: readonly string[]) =>
-  scale('control-size', ['small', 'medium', 'large'], values)
-const durations = (values: readonly string[]) =>
-  scale(
-    'duration',
-    [
-      'fast',
-      'base',
-      'medium',
-      'slow',
-      'enter',
-      'exit',
-      'loop-quick',
-      'loop-steady',
-      'loop-slow',
-      'loop-ambient',
-    ],
-    values,
-  )
 
 /** A quick choice: the variables each of its answers sets. An empty answer is dotm4x/ui's own. */
 export interface Choice {
@@ -168,6 +149,32 @@ export const shadows: Choice = {
         ],
       ),
     },
+    {
+      label: 'Hard',
+      value: 'hard',
+      tokens: scale(
+        'shadow',
+        ['sm', 'md', 'lg'],
+        [
+          '2px 2px 0 var(--m4x-color-text)',
+          '4px 4px 0 var(--m4x-color-text)',
+          '6px 6px 0 var(--m4x-color-text)',
+        ],
+      ),
+    },
+    {
+      label: 'Glow',
+      value: 'glow',
+      tokens: scale(
+        'shadow',
+        ['sm', 'md', 'lg'],
+        [
+          '0 0 6px color-mix(in srgb, var(--m4x-color-primary) 45%, transparent)',
+          '0 0 14px color-mix(in srgb, var(--m4x-color-primary) 45%, transparent)',
+          '0 0 28px color-mix(in srgb, var(--m4x-color-primary) 50%, transparent)',
+        ],
+      ),
+    },
   ],
 }
 
@@ -177,35 +184,13 @@ export const motion: Choice = {
     {
       label: 'Calm',
       value: 'calm',
-      tokens: durations([
-        '200ms',
-        '260ms',
-        '320ms',
-        '1200ms',
-        '560ms',
-        '380ms',
-        '1200ms',
-        '3000ms',
-        '6000ms',
-        '8400ms',
-      ]),
+      tokens: calmMotion,
     },
     { label: 'Normal', value: 'default', tokens: {} },
     {
       label: 'Snappy',
       value: 'snappy',
-      tokens: durations([
-        '70ms',
-        '90ms',
-        '120ms',
-        '500ms',
-        '200ms',
-        '140ms',
-        '700ms',
-        '1500ms',
-        '3000ms',
-        '4000ms',
-      ]),
+      tokens: snappyMotion,
     },
   ],
 }
@@ -258,148 +243,99 @@ function entry(description: string, tags: readonly string[], theme: Theme): Cata
   return { description, tags, theme }
 }
 
-/** Neutral grays for light mode, dotm4x/ui's own; true black for dark mode, not gray. */
-const mono: Theme = {
-  name: 'mono',
-  light: {
-    '--m4x-color-primary': '#262626',
-    '--m4x-color-on-primary': '#fafafa',
-    '--m4x-color-primary-hover': '#3a3a3a',
-    '--m4x-color-primary-active': '#4a4a4a',
-    '--m4x-color-secondary': '#f5f5f5',
-    '--m4x-color-on-secondary': '#262626',
-    '--m4x-color-secondary-hover': '#efefef',
-    '--m4x-color-secondary-active': '#e8e8e8',
-    '--m4x-color-background': '#fafafa',
-    '--m4x-color-surface': '#ffffff',
-    '--m4x-color-surface-raised': '#ffffff',
-    '--m4x-color-surface-floating': '#ffffff',
-    '--m4x-color-surface-sunken': '#f7f7f7',
-    '--m4x-color-surface-hover': '#f5f5f5',
-    '--m4x-color-surface-active': '#ececec',
-    '--m4x-color-surface-highlight': '#f2f2f2',
-    '--m4x-color-text': '#262626',
-    '--m4x-color-text-muted': '#686868',
-    '--m4x-color-text-subtle': '#737373',
-    '--m4x-color-text-inverse': '#ffffff',
-    '--m4x-color-border': 'rgb(0 0 0 / 8%)',
-    '--m4x-color-border-strong': 'rgb(0 0 0 / 13%)',
-    '--m4x-color-border-subtle': 'rgb(0 0 0 / 5%)',
-    '--m4x-color-border-disabled': '#e5e5e5',
-    '--m4x-color-focus': '#171717',
-    '--m4x-color-disabled': '#f5f5f5',
-  },
-  dark: {
-    '--m4x-color-primary': '#ededed',
-    '--m4x-color-on-primary': '#0a0a0a',
-    '--m4x-color-primary-hover': '#d4d4d4',
-    '--m4x-color-primary-active': '#bdbdbd',
-    '--m4x-color-secondary': '#1a1a1a',
-    '--m4x-color-on-secondary': '#ededed',
-    '--m4x-color-secondary-hover': '#262626',
-    '--m4x-color-secondary-active': '#2e2e2e',
-    '--m4x-color-background': '#000000',
-    '--m4x-color-surface': '#000000',
-    '--m4x-color-surface-raised': '#0a0a0a',
-    '--m4x-color-surface-floating': '#0a0a0a',
-    '--m4x-color-surface-sunken': '#000000',
-    '--m4x-color-surface-hover': '#111111',
-    '--m4x-color-surface-active': '#1a1a1a',
-    '--m4x-color-surface-highlight': '#1f1f1f',
-    '--m4x-color-text': '#ededed',
-    '--m4x-color-text-muted': '#a1a1a1',
-    '--m4x-color-text-subtle': '#8f8f8f',
-    '--m4x-color-text-inverse': '#0a0a0a',
-    '--m4x-color-border': '#262626',
-    '--m4x-color-border-strong': '#3a3a3a',
-    '--m4x-color-border-subtle': '#171717',
-    '--m4x-color-border-disabled': '#1f1f1f',
-    '--m4x-color-focus': '#0070f3',
-    '--m4x-color-disabled': '#111111',
-  },
-  shared: {},
-}
-
 /** The themes the site offers. They are written here: there is nothing to upload to yet. */
 export const catalog: readonly CatalogTheme[] = [
   entry('The theme dotm4x/ui ships with.', ['Minimal'], preset('default', 'Ink', [])),
   entry(
     'Neutral surfaces, subtle blue accents, and generous rounded controls.',
     ['Minimal', 'Soft', 'Calm'],
-    spark,
+    material,
   ),
   entry('Pure black and white accents with neutral surfaces.', ['Minimal', 'Editorial'], frontier),
   entry(
-    'A calm blue for products people keep open.',
-    ['Minimal', 'Calm'],
-    preset('ocean', 'Blue', []),
+    'Translucent panels over a soft gradient, with menus and dialogs that blur what is behind them.',
+    ['Soft', 'Colorful', 'Translucent'],
+    glass,
   ),
+  entry('Quiet layers, a plain blue, and barely rounded corners.', ['Minimal', 'Calm'], mica),
   entry(
-    'Violet with generous corners.',
-    ['Colorful', 'Soft'],
-    preset('iris', 'Violet', [[corners, 'large']]),
-  ),
-  entry(
-    'Flat, green, and a little square.',
-    ['Minimal', 'Calm'],
-    preset('forest', 'Green', [
-      [corners, 'small'],
-      [shadows, 'none'],
-    ]),
-  ),
-  entry('Rose that answers quickly.', ['Colorful'], preset('rose', 'Rose', [[motion, 'snappy']])),
-  entry(
-    'Monospaced and tight, for tools.',
+    'Square corners, thin lines, and one blue, for dense enterprise screens.',
     ['Technical', 'Dense'],
-    preset('terminal', 'Teal', [
-      [corners, 'none'],
-      [typefaces, 'mono'],
-      [density, 'compact'],
-    ]),
+    graphite,
+  ),
+  entry('Soft corners, a calm green, and plenty of air.', ['Soft', 'Calm'], market),
+  entry(
+    'Big text, thick lines, and a focus ring nobody can miss, for public services.',
+    ['Accessible', 'Bold'],
+    civic,
+  ),
+  entry('A grid, black type, and a single red, with no ornament.', ['Editorial', 'Bold'], swiss),
+  entry(
+    'Thick black lines, flat colors, and shadows with no blur.',
+    ['Bold', 'Playful', 'Colorful'],
+    brutal,
   ),
   entry(
-    'Serif type and slow motion, for reading.',
+    'Puffy, rounded, and pastel, as if pressed out of soft material.',
+    ['Soft', 'Playful'],
+    clay,
+  ),
+  entry('A near-black page, hot magenta, and edges that glow.', ['Bold', 'Colorful'], neon),
+  entry('Pink, violet, and cyan in one gradient, with wide type.', ['Retro', 'Colorful'], vapor),
+  entry('Brushed steel, a glossy blue, and a bright edge on raised things.', ['Retro'], chrome),
+  entry(
+    'Loud colors, thick lines, and stripes across the page.',
+    ['Retro', 'Playful', 'Bold'],
+    memphis,
+  ),
+  entry(
+    'Primary red, yellow, and black on warm paper, with only straight lines.',
+    ['Editorial', 'Bold'],
+    bauhaus,
+  ),
+  entry(
+    'Four greens and a pixel face, like a handheld from the 90s.',
+    ['Retro', 'Playful'],
+    pocket,
+  ),
+  entry(
+    'Green phosphor on black and a monospaced face, for tools that live in a terminal.',
+    ['Technical', 'Retro'],
+    phosphor,
+  ),
+  entry(
+    'Cyanotype blue, fine white lines, and a drafting grid under the page.',
+    ['Technical', 'Editorial'],
+    blueprint,
+  ),
+  entry(
+    'Warm paper, black ink, a serif for text, and rules instead of shadows.',
     ['Editorial', 'Calm'],
-    preset('paper', 'Amber', [
-      [typefaces, 'serif'],
-      [corners, 'small'],
-      [motion, 'calm'],
-      [icons, 'thin'],
-    ]),
+    newsprint,
   ),
   entry(
-    'Round, roomy, and bright.',
-    ['Colorful', 'Soft'],
-    preset('candy', '#a21caf', [
-      [corners, 'large'],
-      [density, 'roomy'],
-      [icons, 'bold'],
-    ]),
+    'Cream pages with blue ink, ruled lines, and a handwritten title.',
+    ['Editorial', 'Playful', 'Calm'],
+    notebook,
+  ),
+  entry('Cold, muted blues and snow whites.', ['Calm', 'Minimal'], fjord),
+  entry(
+    'A dark violet page with pink, green, and cyan, for editors at night.',
+    ['Technical', 'Colorful'],
+    nightshade,
+  ),
+  entry('Soft pastels on a muted mauve, gentle and a little sweet.', ['Soft', 'Colorful'], pastel),
+  entry(
+    'Cream and slate with a clear blue, tuned for reading in daylight.',
+    ['Calm', 'Technical'],
+    sunlit,
   ),
   entry(
-    'Compact rows for screens full of data.',
-    ['Dense', 'Technical'],
-    preset('ledger', '#3730a3', [
-      [typefaces, 'system'],
-      [density, 'compact'],
-      [corners, 'small'],
-    ]),
+    'Browns and cream with a serif for headings and warm shadows.',
+    ['Calm', 'Editorial'],
+    coffee,
   ),
-  entry(
-    'Warm orange with deep shadows.',
-    ['Colorful'],
-    preset('ember', '#c2410c', [[shadows, 'strong']]),
-  ),
-  entry('Neutral grays in light mode, and true black in dark.', ['Minimal', 'Calm'], mono),
-  entry(
-    'Big targets and easy corners.',
-    ['Soft', 'Calm'],
-    preset('meadow', '#3f6212', [
-      [density, 'roomy'],
-      [corners, 'large'],
-      [shadows, 'none'],
-    ]),
-  ),
+  entry('Greens from moss and stone, organic corners, and slow movement.', ['Calm', 'Soft'], moss),
 ]
 
 export const presets: readonly Theme[] = catalog.map(({ theme }) => theme)

@@ -34,12 +34,12 @@ describe('Appearance', () => {
   it('wears the chosen theme, remembers it, and goes back to the default', async () => {
     const user = open()
     await user.click(screen.getByRole('button', { name: 'Appearance' }))
-    await user.click(await screen.findByRole('button', { name: /ocean/i }))
+    await user.click(await screen.findByRole('button', { name: /glass/i }))
 
-    expect(root.dataset.theme).toBe('ocean')
+    expect(root.dataset.theme).toBe('glass')
     expect(root).toHaveClass('smooth-change')
-    expect(document.getElementById('site-theme')?.textContent).toContain("[data-theme='ocean']")
-    expect(window.localStorage.getItem('m4x-theme')).toContain('ocean')
+    expect(document.getElementById('site-theme')?.textContent).toContain("[data-theme='glass']")
+    expect(window.localStorage.getItem('m4x-theme')).toContain('glass')
 
     await user.click(screen.getByRole('button', { name: /default/i }))
 
@@ -53,10 +53,10 @@ describe('Appearance', () => {
     await user.click(screen.getByRole('button', { name: 'Appearance' }))
 
     const search = await screen.findByRole('searchbox', { name: 'Search themes' })
-    await user.type(search, 'ocean')
+    await user.type(search, 'glass')
 
-    expect(screen.getByRole('button', { name: /ocean/i })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /candy/i })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /glass/i })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /clay/i })).not.toBeInTheDocument()
 
     await user.type(search, 'zzz')
 
@@ -64,12 +64,12 @@ describe('Appearance', () => {
   })
 
   it('applies the remembered theme before the page is drawn', () => {
-    window.localStorage.setItem('m4x-theme', JSON.stringify({ name: 'ocean', css: 'a{}' }))
+    window.localStorage.setItem('m4x-theme', JSON.stringify({ name: 'glass', css: 'a{}' }))
 
     // The script is a string that goes in the head of the document: run it as one.
     document.head.append(Object.assign(document.createElement('script'), { text: themeScript }))
 
-    expect(root.dataset.theme).toBe('ocean')
+    expect(root.dataset.theme).toBe('glass')
     expect(document.getElementById('site-theme')?.textContent).toBe('a{}')
   })
 })

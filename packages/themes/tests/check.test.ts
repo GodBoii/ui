@@ -13,7 +13,7 @@ import {
   resolveValue,
 } from '../source/check.ts'
 import { frontier } from '../source/frontier.ts'
-import { spark } from '../source/spark.ts'
+import { material } from '../source/material.ts'
 
 const passingRoles: { [role: string]: string } = {
   background: '#ffffff',
@@ -43,7 +43,7 @@ function toVariables(roles: { [role: string]: string }): { [property: string]: s
   )
 }
 
-describe('Spark', () => {
+describe('Material', () => {
   it('uses known color roles and meets contrast requirements in both modes', () => {
     const colors = readFileSync(
       new URL('../../ui/source/styles/tokens/colors.css', import.meta.url),
@@ -51,10 +51,10 @@ describe('Spark', () => {
     )
     const base = collect(parseBlocks(colors))
 
-    expect(findRoleProblems(base, spark)).toEqual([])
+    expect(findRoleProblems(base, material)).toEqual([])
 
     for (const mode of ['light', 'dark'] as const) {
-      const report = reportMode(modeVariables(mode, base, spark))
+      const report = reportMode(modeVariables(mode, base, material))
       expect(report.checks.filter((check) => !check.passed)).toEqual([])
     }
   })

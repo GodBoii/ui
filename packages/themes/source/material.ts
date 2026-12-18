@@ -1,8 +1,8 @@
 import type { Theme } from './theme.ts'
 
 /** A rounded, neutral theme with restrained blue accents. */
-export const spark: Theme = {
-  name: 'spark',
+export const material: Theme = {
+  name: 'material',
   light: {
     '--m4x-color-primary': '#0b57d0',
     '--m4x-color-on-primary': '#ffffff',

@@ -13,10 +13,10 @@ afterEach(() => {
 
 it('puts the theme of the page on the whole site', async () => {
   const user = userEvent.setup()
-  render(<ThemeDetail name="ocean" />)
+  render(<ThemeDetail name="glass" />)
 
   await user.click(screen.getByRole('button', { name: 'Use' }))
 
-  expect(document.documentElement.dataset.theme).toBe('ocean')
+  expect(document.documentElement.dataset.theme).toBe('glass')
   expect(screen.getByRole('button', { name: 'In use' })).toHaveAttribute('aria-pressed', 'true')
 })

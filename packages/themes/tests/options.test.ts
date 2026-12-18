@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
+import { material } from '../source/material.ts'
 import {
   accents,
   answerOf,
@@ -13,7 +14,6 @@ import {
   withAccent,
   withAnswer,
 } from '../source/options.ts'
-import { spark } from '../source/spark.ts'
 import { emptyTheme, fromCss, toCss } from '../source/theme.ts'
 
 describe('theme editor choices', () => {
@@ -27,18 +27,18 @@ describe('theme editor choices', () => {
   })
 
   it('replaces semantic corner overrides when changing a preset', () => {
-    const large = withAnswer(spark, corners, 'large')
-    const reset = withAnswer(spark, corners, 'default')
+    const large = withAnswer(material, corners, 'large')
+    const reset = withAnswer(material, corners, 'default')
 
     expect(large.shared['--m4x-radius-field']).toBe('var(--m4x-radius-lg)')
     expect(large.shared['--m4x-radius-action']).toBe('var(--m4x-radius-field)')
-    expect(spark.shared['--m4x-radius-action']).toBe('var(--m4x-radius-full)')
+    expect(material.shared['--m4x-radius-action']).toBe('var(--m4x-radius-full)')
     expect(large.shared['--m4x-radius-surface']).toBe('var(--m4x-radius-xl)')
     expect(large.shared['--m4x-radius-overlay']).toBe('var(--m4x-radius-2xl)')
     expect(answerOf(large, corners)).toBe('large')
     expect(reset.shared['--m4x-radius-surface']).toBeUndefined()
     expect(reset.shared['--m4x-radius-action']).toBeUndefined()
-    expect(reset.shared['--m4x-font-family']).toBe(spark.shared['--m4x-font-family'])
+    expect(reset.shared['--m4x-font-family']).toBe(material.shared['--m4x-font-family'])
   })
 
   it('sets the icon stroke only where a theme asks for it', () => {
@@ -47,7 +47,7 @@ describe('theme editor choices', () => {
     expect(bold.shared).toEqual({ '--m4x-icon-stroke': '2.5' })
     expect(answerOf(bold, icons)).toBe('bold')
     expect(answerOf(emptyTheme, icons)).toBe('default')
-    expect(catalog.find(({ theme }) => theme.name === 'ocean')?.theme.shared).toEqual({})
+    expect(catalog.find(({ theme }) => theme.name === 'default')?.theme.shared).toEqual({})
   })
 
   it('swaps the accent without losing other colors', () => {
@@ -73,22 +73,22 @@ describe('theme editor choices', () => {
   })
 
   it('finds themes by words and by tag', () => {
-    expect(findThemes(' MONOSPACED ', null).map(({ theme }) => theme.name)).toEqual(['terminal'])
-    expect(findThemes('', 'Dense').map(({ theme }) => theme.name)).toEqual(['terminal', 'ledger'])
+    expect(findThemes(' MONOSPACED ', null).map(({ theme }) => theme.name)).toEqual(['phosphor'])
+    expect(findThemes('', 'Dense').map(({ theme }) => theme.name)).toEqual(['graphite'])
     expect(findThemes('serif', 'Dense')).toEqual([])
   })
 })
 
 describe('related themes', () => {
   it('offers others that share a tag, never the theme itself', () => {
-    const own = catalog.find(({ theme }) => theme.name === 'ocean')?.tags ?? []
-    const related = relatedThemes('ocean')
+    const own = catalog.find(({ theme }) => theme.name === 'glass')?.tags ?? []
+    const related = relatedThemes('glass')
 
     expect(related.length).toBeGreaterThan(0)
     expect(related.length).toBeLessThanOrEqual(3)
 
     for (const item of related) {
-      expect(item.theme.name).not.toBe('ocean')
+      expect(item.theme.name).not.toBe('glass')
       expect(item.tags.some((tag) => own.includes(tag))).toBe(true)
     }
 

@@ -34,7 +34,7 @@ Components of the same kind share a shape language. A component may vary in size
 
 ## Shared radius roles
 
-The size scale supplies the field, action, surface, and overlay radii. Themes can set these roles independently. Fields use the field radius, buttons use the action radius, persistent containers use the surface radius, and temporary surfaces use the overlay radius. Full rounding is suitable for circles and intentional capsules, including buttons in themes such as Spark.
+The size scale supplies the field, action, surface, and overlay radii. Themes can set these roles independently. Fields use the field radius, buttons use the action radius, persistent containers use the surface radius, and temporary surfaces use the overlay radius. Full rounding is suitable for circles and intentional capsules, including buttons in themes such as Material.
 
 Where content sits against an inset edge, subtract the border and padding from the outer radius. Allow enough padding for the curve so text and controls stay clear of the corners.
 
