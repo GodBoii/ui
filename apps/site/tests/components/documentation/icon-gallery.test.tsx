@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
@@ -33,5 +33,33 @@ describe('icon gallery', () => {
 
     expect(screen.getByRole('button', { name: 'activity' })).toHaveAttribute('aria-pressed')
     expect(screen.queryByRole('link', { name: 'activity' })).not.toBeInTheDocument()
+  })
+
+  it('shows one page of icons and moves between pages', async () => {
+    const user = userEvent.setup()
+    const last = iconCatalog[iconCatalog.length - 1]?.name ?? ''
+    render(<IconGallery />)
+
+    expect(screen.getByRole('link', { name: 'activity' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: last })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Go to last page' }))
+
+    expect(screen.getByRole('link', { name: last })).toBeInTheDocument()
+    // The page that leaves stays until its exit animation ends.
+    await waitFor(() => {
+      expect(screen.queryByRole('link', { name: 'activity' })).not.toBeInTheDocument()
+    })
+  })
+
+  it('returns to the first page and hides the pager when a search fits on one page', async () => {
+    const user = userEvent.setup()
+    render(<IconGallery />)
+
+    await user.click(screen.getByRole('button', { name: 'Go to next page' }))
+    await user.type(screen.getByRole('searchbox', { name: 'Search icons' }), 'pulse')
+
+    expect(screen.getByRole('link', { name: 'activity' })).toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Pagination' })).not.toBeInTheDocument()
   })
 })
