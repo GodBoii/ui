@@ -1,7 +1,7 @@
 import { animate, type AnimationPlaybackControls, useReducedMotion } from 'motion/react'
 import { type ReactElement, type Ref, useCallback, useEffect, useRef } from 'react'
 
-import { springLayout } from '../../../styles/motion.js'
+import { springResize } from '../../../styles/motion.js'
 
 import type { AutoSizeAxis, AutoSizeProps } from './types.js'
 
@@ -37,7 +37,7 @@ function animatesHeight(axis: AutoSizeAxis): boolean {
  */
 export function AutoSize({
   axis = 'vertical',
-  transition = springLayout,
+  transition = springResize,
   animate: animates = true,
   className,
   ref,

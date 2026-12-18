@@ -1,6 +1,6 @@
 import type { ReactNode, Ref } from 'react'
 
-import type { springLayout } from '../../../styles/motion.js'
+import type { springResize } from '../../../styles/motion.js'
 
 /** Dimensions that follow the content size. */
 export type AutoSizeAxis = 'vertical' | 'horizontal' | 'both'
@@ -9,7 +9,7 @@ export type AutoSizeAxis = 'vertical' | 'horizontal' | 'both'
 export interface AutoSizeProps {
   /** Which dimensions animate when the content size changes. Defaults to `vertical`. */
   axis?: AutoSizeAxis | undefined
-  /** Spring or tween applied to each size change. Defaults to the layout spring. */
+  /** Spring or tween applied to each size change. Defaults to a spring that settles without bouncing. */
   transition?: AutoSizeTransition | undefined
   /**
    * Animates the size changes. With `false` they apply at once, as under reduced motion, so
@@ -25,4 +25,4 @@ export interface AutoSizeProps {
 }
 
 /** Motion options accepted for each size change. */
-export type AutoSizeTransition = typeof springLayout | { type: 'tween'; duration: number }
+export type AutoSizeTransition = typeof springResize | { type: 'tween'; duration: number }
