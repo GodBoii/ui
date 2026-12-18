@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "globe-check",
+  "description": "A verified site.",
+  "keywords": ["globe check", "web", "world"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["verified site", "internet"]
+}

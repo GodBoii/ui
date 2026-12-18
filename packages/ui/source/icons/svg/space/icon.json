@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "space",
+  "description": "The space bar.",
+  "keywords": ["space", "spacebar", "key"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["space", "whitespace"]
+}

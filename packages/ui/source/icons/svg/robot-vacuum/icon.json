@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "robot-vacuum",
+  "description": "A robot vacuum.",
+  "keywords": ["robot vacuum", "cleaning"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["cleaning", "smart home"]
+}

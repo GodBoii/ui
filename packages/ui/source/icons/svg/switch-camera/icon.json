@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "switch-camera",
+  "description": "Switches the camera.",
+  "keywords": ["switch camera", "flip camera"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["flip camera", "selfie"]
+}

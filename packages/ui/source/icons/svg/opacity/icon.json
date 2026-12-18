@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "opacity",
+  "description": "Opacity.",
+  "keywords": ["opacity", "transparency"],
+  "categories": ["theme"],
+  "aliases": [],
+  "useCases": ["transparency", "alpha"]
+}

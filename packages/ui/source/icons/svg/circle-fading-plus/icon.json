@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-fading-plus",
+  "description": "Adds while it loads.",
+  "keywords": ["circle fading plus", "adding", "progress"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["adding", "creating"]
+}

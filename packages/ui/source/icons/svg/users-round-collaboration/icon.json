@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "users-round-collaboration",
+  "description": "People working together.",
+  "keywords": ["users round collaboration", "team"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["team", "teamwork"]
+}

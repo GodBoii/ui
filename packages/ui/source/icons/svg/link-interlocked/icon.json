@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "link-interlocked",
+  "description": "Linked rings.",
+  "keywords": ["link interlocked", "connection"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["connection", "linked"]
+}

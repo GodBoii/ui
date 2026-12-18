@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "audio-lines-x",
+  "description": "Audio that is off.",
+  "keywords": ["audio lines x", "mute"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["mute", "no audio"]
+}

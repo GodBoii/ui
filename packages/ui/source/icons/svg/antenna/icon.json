@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "antenna",
+  "description": "An antenna.",
+  "keywords": ["antenna", "broadcast"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["broadcast", "signal"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "notebook-tabs",
+  "description": "A notebook with tabs.",
+  "keywords": ["notebook tabs", "sections"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["sections", "binder"]
+}

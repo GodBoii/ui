@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "stretch-horizontal",
+  "description": "Stretches horizontally.",
+  "keywords": ["stretch horizontal", "fill width"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["fill width", "stretch"]
+}

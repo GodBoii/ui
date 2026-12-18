@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-box",
+  "description": "A folder of packages.",
+  "keywords": ["folder box", "package", "modules"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["packages", "dependencies"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rectangle-horizontal-play",
+  "description": "A video in a frame.",
+  "keywords": ["rectangle horizontal play", "play video"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["play video", "media"]
+}

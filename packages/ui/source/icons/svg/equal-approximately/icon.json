@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "equal-approximately",
+  "description": "About equal.",
+  "keywords": ["equal approximately", "about", "math"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["approximately", "estimate"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ribbon",
+  "description": "A ribbon.",
+  "keywords": ["ribbon", "awareness"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["awareness", "support"]
+}

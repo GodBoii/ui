@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "person-ellipse",
+  "description": "A person on a spot.",
+  "keywords": ["person ellipse", "location", "here"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["you are here", "meeting point"]
+}

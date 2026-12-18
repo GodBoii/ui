@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-exclamation-point",
+  "description": "An alert in a square.",
+  "keywords": ["square exclamation point", "warning", "alert"],
+  "categories": ["status"],
+  "aliases": ["alert-square"],
+  "useCases": ["warning", "needs attention"]
+}

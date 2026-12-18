@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "engine",
+  "description": "An engine.",
+  "keywords": ["engine", "motor"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["motor", "car"]
+}

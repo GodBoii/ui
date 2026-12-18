@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "guitar",
+  "description": "A guitar.",
+  "keywords": ["guitar", "music"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["music", "instrument"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-menu",
+  "description": "A menu in a square.",
+  "keywords": ["square menu", "hamburger", "options"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["open menu", "more options"]
+}

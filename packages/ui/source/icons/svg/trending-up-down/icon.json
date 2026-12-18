@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "trending-up-down",
+  "description": "Goes up and down.",
+  "keywords": ["trending up down", "volatility"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["volatility", "change"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "helicopter",
+  "description": "A helicopter.",
+  "keywords": ["helicopter", "aircraft"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["aircraft", "rescue"]
+}

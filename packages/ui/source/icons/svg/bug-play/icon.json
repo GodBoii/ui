@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bug-play",
+  "description": "Runs a debugger.",
+  "keywords": ["bug play", "debug"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["debug", "run"]
+}

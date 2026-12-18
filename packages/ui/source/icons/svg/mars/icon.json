@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mars",
+  "description": "The male symbol.",
+  "keywords": ["mars", "male"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["male", "gender"]
+}

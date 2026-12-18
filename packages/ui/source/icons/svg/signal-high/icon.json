@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "signal-high",
+  "description": "A high signal.",
+  "keywords": ["signal high", "reception", "network"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["signal strength", "connection"]
+}

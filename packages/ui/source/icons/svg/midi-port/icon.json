@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "midi-port",
+  "description": "A MIDI port.",
+  "keywords": ["midi port", "port"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["port", "music"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "printer-3d",
+  "description": "A 3D printer.",
+  "keywords": ["printer 3d", "3d printing"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["3d printing", "maker"]
+}

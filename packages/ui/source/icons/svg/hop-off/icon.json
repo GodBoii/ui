@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hop-off",
+  "description": "No hops.",
+  "keywords": ["hop off", "gluten free"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["gluten free", "no beer"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-bell-curve",
+  "description": "A normal distribution.",
+  "keywords": ["chart bell curve", "distribution", "statistics"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["distribution", "average"]
+}

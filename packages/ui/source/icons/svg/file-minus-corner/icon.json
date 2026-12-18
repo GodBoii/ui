@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-minus-corner",
+  "description": "Removes a file.",
+  "keywords": ["file minus corner", "delete", "remove"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["remove file", "delete"]
+}

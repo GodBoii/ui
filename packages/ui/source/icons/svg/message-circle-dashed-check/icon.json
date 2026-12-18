@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-circle-dashed-check",
+  "description": "A message that is being sent.",
+  "keywords": ["message circle dashed check", "pending", "sent"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["message pending", "delivered"]
+}

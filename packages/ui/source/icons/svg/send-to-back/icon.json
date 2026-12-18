@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "send-to-back",
+  "description": "Sends to the back.",
+  "keywords": ["send to back", "send backward"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["send backward", "arrange"]
+}

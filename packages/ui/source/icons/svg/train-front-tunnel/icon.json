@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "train-front-tunnel",
+  "description": "A train in a tunnel.",
+  "keywords": ["train front tunnel", "subway"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["subway", "metro"]
+}

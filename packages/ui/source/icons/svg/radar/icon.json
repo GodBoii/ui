@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "radar",
+  "description": "A radar.",
+  "keywords": ["radar", "scan"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["scan", "nearby"]
+}

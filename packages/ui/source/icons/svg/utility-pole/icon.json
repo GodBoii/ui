@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "utility-pole",
+  "description": "A utility pole.",
+  "keywords": ["utility pole", "power line"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["power line", "electricity"]
+}

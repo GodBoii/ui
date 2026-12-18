@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "origami",
+  "description": "An origami bird.",
+  "keywords": ["origami", "paper craft"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["paper craft", "fold"]
+}

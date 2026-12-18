@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "virus-off",
+  "description": "No virus.",
+  "keywords": ["virus off", "sanitized"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["sanitized", "protected"]
+}

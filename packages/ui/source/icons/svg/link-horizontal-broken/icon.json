@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "link-horizontal-broken",
+  "description": "A broken link.",
+  "keywords": ["link horizontal broken", "broken link"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["broken link", "unlink"]
+}

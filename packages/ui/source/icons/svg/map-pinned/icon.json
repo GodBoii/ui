@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "map-pinned",
+  "description": "A pinned place.",
+  "keywords": ["map pinned", "location", "marker"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["pinned location", "saved place"]
+}

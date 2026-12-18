@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "zodiac-gemini",
+  "description": "The twins, sign of the zodiac.",
+  "keywords": ["zodiac gemini", "astrology", "horoscope", "twins"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["horoscope", "star sign"]
+}

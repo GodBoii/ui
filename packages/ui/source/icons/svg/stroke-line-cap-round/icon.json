@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "stroke-line-cap-round",
+  "description": "A line that ends round.",
+  "keywords": ["stroke line cap round", "line end", "cap"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["line cap", "stroke style"]
+}

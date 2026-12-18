@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cigarette",
+  "description": "A cigarette.",
+  "keywords": ["cigarette", "smoking"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["smoking", "area"]
+}

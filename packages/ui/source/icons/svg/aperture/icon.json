@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "aperture",
+  "description": "A camera aperture.",
+  "keywords": ["aperture", "camera"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["camera", "photography"]
+}

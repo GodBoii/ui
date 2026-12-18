@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-fading-play",
+  "description": "Plays while it loads.",
+  "keywords": ["circle fading play", "buffering", "stream"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["buffering", "loading media"]
+}

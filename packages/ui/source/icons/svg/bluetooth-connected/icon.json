@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bluetooth-connected",
+  "description": "A Bluetooth device that is connected.",
+  "keywords": ["bluetooth connected", "paired"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["paired device", "connected"]
+}

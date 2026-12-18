@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "layout-freeform",
+  "description": "Items placed freely.",
+  "keywords": ["layout freeform", "canvas", "free"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["free layout", "canvas"]
+}

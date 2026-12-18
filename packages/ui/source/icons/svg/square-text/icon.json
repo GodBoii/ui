@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-text",
+  "description": "Text in a square.",
+  "keywords": ["square text", "paragraph", "note"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["text block", "note"]
+}

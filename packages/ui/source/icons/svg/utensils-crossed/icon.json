@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "utensils-crossed",
+  "description": "Crossed utensils.",
+  "keywords": ["utensils crossed", "restaurant"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["restaurant", "dining"]
+}

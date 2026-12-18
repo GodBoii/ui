@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "house-cog",
+  "description": "Home settings.",
+  "keywords": ["house cog", "smart home", "settings"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["smart home", "home settings"]
+}

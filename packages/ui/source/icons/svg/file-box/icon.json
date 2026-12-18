@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-box",
+  "description": "A package file.",
+  "keywords": ["file box", "package", "bundle"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["package file", "bundle"]
+}

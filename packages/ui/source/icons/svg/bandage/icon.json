@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bandage",
+  "description": "A bandage.",
+  "keywords": ["bandage", "first aid"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["first aid", "injury"]
+}

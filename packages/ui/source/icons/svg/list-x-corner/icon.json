@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-x-corner",
+  "description": "Removes a list.",
+  "keywords": ["list x corner", "clear", "remove"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["clear list", "remove"]
+}

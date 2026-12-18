@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-list",
+  "description": "A list in a square.",
+  "keywords": ["square list", "items", "bullets"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["list view", "items"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ferris-wheel",
+  "description": "A Ferris wheel.",
+  "keywords": ["ferris wheel", "amusement park"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["amusement park", "fair"]
+}

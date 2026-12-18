@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-exclamation-point",
+  "description": "An account that needs attention.",
+  "keywords": ["user exclamation point", "warning", "alert"],
+  "categories": ["account"],
+  "aliases": [],
+  "useCases": ["account issue", "verify account"]
+}

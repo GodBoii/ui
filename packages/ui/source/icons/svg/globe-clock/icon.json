@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "globe-clock",
+  "description": "Time around the world.",
+  "keywords": ["globe clock", "web", "world"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["time zone", "internet"]
+}

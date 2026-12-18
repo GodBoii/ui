@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "zodiac-scorpio",
+  "description": "The scorpion, sign of the zodiac.",
+  "keywords": ["zodiac scorpio", "astrology", "horoscope", "scorpion"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["horoscope", "star sign"]
+}

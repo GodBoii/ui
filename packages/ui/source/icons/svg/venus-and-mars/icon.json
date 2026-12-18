@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "venus-and-mars",
+  "description": "Female and male symbols.",
+  "keywords": ["venus and mars", "gender"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["gender", "couple"]
+}

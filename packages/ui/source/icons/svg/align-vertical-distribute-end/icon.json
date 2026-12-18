@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "align-vertical-distribute-end",
+  "description": "Spaces items evenly by their ends, one above the other.",
+  "keywords": ["align vertical distribute end", "distribute", "spacing"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["distribute vertically", "even spacing"]
+}

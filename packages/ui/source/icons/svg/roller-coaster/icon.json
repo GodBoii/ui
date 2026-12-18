@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "roller-coaster",
+  "description": "A roller coaster.",
+  "keywords": ["roller coaster", "amusement park"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["amusement park", "ride"]
+}

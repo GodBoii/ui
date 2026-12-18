@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "toothbrush",
+  "description": "A toothbrush.",
+  "keywords": ["toothbrush", "hygiene"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["hygiene", "dental"]
+}

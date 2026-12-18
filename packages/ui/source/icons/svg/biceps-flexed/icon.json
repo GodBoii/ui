@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "biceps-flexed",
+  "description": "A flexed arm.",
+  "keywords": ["biceps flexed", "strength"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["strength", "fitness"]
+}

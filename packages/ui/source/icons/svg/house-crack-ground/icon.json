@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "house-crack-ground",
+  "description": "A house damaged by an earthquake.",
+  "keywords": ["house crack ground", "earthquake"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["earthquake", "damage"]
+}

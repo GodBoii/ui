@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "wallpaper",
+  "description": "A wallpaper.",
+  "keywords": ["wallpaper", "background"],
+  "categories": ["theme"],
+  "aliases": [],
+  "useCases": ["background", "desktop"]
+}

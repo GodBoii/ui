@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ungroup",
+  "description": "Ungroups items.",
+  "keywords": ["ungroup", "ungroup"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["ungroup", "separate"]
+}

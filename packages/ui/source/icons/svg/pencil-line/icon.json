@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pencil-line",
+  "description": "A pencil with a line.",
+  "keywords": ["pencil line", "edit"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["edit", "write"]
+}

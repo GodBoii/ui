@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "gallery-horizontal-end",
+  "description": "A gallery at its end.",
+  "keywords": ["gallery horizontal end", "carousel"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["carousel", "last slide"]
+}

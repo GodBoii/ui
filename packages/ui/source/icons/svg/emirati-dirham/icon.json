@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "emirati-dirham",
+  "description": "The Emirati dirham.",
+  "keywords": ["emirati dirham", "currency"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["currency", "money"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "laptop-minimal-check",
+  "description": "A ready computer.",
+  "keywords": ["laptop minimal check", "device ready"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["device ready", "verified device"]
+}

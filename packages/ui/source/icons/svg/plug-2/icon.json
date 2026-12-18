@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "plug-2",
+  "description": "A plug.",
+  "keywords": ["plug 2", "power"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["power", "connect"]
+}

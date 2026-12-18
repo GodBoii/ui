@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-key",
+  "description": "Access for a person.",
+  "keywords": ["user key", "access", "credentials"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["user access", "credentials"]
+}

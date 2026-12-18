@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mirror-rectangular",
+  "description": "A rectangular mirror.",
+  "keywords": ["mirror rectangular", "mirror"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["mirror", "bathroom"]
+}

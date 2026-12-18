@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "certificate",
+  "description": "A certificate.",
+  "keywords": ["certificate", "diploma"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["diploma", "award"]
+}

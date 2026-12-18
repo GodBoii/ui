@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "laser",
+  "description": "A laser beam.",
+  "keywords": ["laser", "laser"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["laser", "pointer"]
+}

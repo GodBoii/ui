@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rectangle-horizontal-plus",
+  "description": "Adds a frame.",
+  "keywords": ["rectangle horizontal plus", "add section"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["add section", "new block"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "monitor-cloud",
+  "description": "A remote desktop.",
+  "keywords": ["monitor cloud", "remote", "virtual machine"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["remote desktop", "cloud computer"]
+}

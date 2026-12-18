@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-dimensions",
+  "description": "The size of a box.",
+  "keywords": ["square dimensions", "size", "resize"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["dimensions", "resize"]
+}

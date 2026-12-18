@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrow-up-0-1",
+  "description": "Sorts numbers from zero to one, up.",
+  "keywords": ["arrow up 0 1", "sort", "order"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["sort", "order numbers"]
+}

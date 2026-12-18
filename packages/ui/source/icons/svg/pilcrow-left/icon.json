@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pilcrow-left",
+  "description": "A paragraph that reads to the left.",
+  "keywords": ["pilcrow left", "right to left"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["right to left", "paragraph"]
+}

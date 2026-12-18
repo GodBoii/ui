@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bell-electric",
+  "description": "An electric bell.",
+  "keywords": ["bell electric", "school bell"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["school bell", "alarm"]
+}

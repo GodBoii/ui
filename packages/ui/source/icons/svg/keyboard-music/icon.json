@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "keyboard-music",
+  "description": "A music keyboard.",
+  "keywords": ["keyboard music", "piano"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["piano", "synthesizer"]
+}

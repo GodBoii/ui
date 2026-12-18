@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "search-sparkles",
+  "description": "Searches with help.",
+  "keywords": ["search sparkles", "ai search", "smart search"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["smart search", "ai search"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "captions-off",
+  "description": "Captions turned off.",
+  "keywords": ["captions off", "subtitles off"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["hide captions", "subtitles off"]
+}

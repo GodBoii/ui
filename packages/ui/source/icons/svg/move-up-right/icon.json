@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "move-up-right",
+  "description": "Moves up and right.",
+  "keywords": ["move up-right", "drag", "diagonal"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["move diagonally", "reposition"]
+}

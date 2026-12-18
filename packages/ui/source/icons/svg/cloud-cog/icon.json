@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cloud-cog",
+  "description": "Cloud settings.",
+  "keywords": ["cloud cog", "settings", "server"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["cloud settings", "hosting"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "type",
+  "description": "Text type.",
+  "keywords": ["type", "text", "font"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["text tool", "font"]
+}

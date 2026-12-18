@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "person-height",
+  "description": "How tall a person is.",
+  "keywords": ["person height", "tall", "measure"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["height", "body size"]
+}

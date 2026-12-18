@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "check-line",
+  "description": "A check above a line.",
+  "keywords": ["check line", "done"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["done", "complete"]
+}

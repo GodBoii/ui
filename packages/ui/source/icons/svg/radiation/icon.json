@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "radiation",
+  "description": "A radiation sign.",
+  "keywords": ["radiation", "radioactive"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["radioactive", "danger"]
+}

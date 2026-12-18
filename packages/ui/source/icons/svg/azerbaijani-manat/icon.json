@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "azerbaijani-manat",
+  "description": "The Azerbaijani manat.",
+  "keywords": ["azerbaijani manat", "currency"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["currency", "money"]
+}

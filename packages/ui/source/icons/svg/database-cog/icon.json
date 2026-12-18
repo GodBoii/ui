@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "database-cog",
+  "description": "Database settings.",
+  "keywords": ["database cog", "settings", "configure"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["database settings", "configure"]
+}

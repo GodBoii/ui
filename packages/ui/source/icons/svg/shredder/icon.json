@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shredder",
+  "description": "A shredder.",
+  "keywords": ["shredder", "destroy"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["destroy", "secure delete"]
+}

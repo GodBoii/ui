@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "git-compare-arrows",
+  "description": "Compares two versions.",
+  "keywords": ["git compare arrows", "diff", "compare"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["compare versions", "diff"]
+}

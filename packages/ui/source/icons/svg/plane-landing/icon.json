@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "plane-landing",
+  "description": "A plane that lands.",
+  "keywords": ["plane landing", "arrival"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["arrival", "landing"]
+}

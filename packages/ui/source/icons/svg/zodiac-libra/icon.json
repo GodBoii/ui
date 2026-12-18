@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "zodiac-libra",
+  "description": "The scales, sign of the zodiac.",
+  "keywords": ["zodiac libra", "astrology", "horoscope", "scales"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["horoscope", "star sign"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "haze",
+  "description": "Haze.",
+  "keywords": ["haze", "weather"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["weather", "mist"]
+}

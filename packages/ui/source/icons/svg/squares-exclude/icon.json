@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "squares-exclude",
+  "description": "Excludes overlapping shapes.",
+  "keywords": ["squares exclude", "boolean"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["boolean", "exclude"]
+}

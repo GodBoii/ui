@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "milestone",
+  "description": "A milestone sign.",
+  "keywords": ["milestone", "progress"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["progress", "signpost"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hotel",
+  "description": "A hotel.",
+  "keywords": ["hotel", "lodging"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["lodging", "stay"]
+}

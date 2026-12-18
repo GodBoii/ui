@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "scaling",
+  "description": "Scales an object.",
+  "keywords": ["scaling", "resize"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["resize", "scale"]
+}

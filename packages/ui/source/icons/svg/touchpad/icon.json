@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "touchpad",
+  "description": "A touchpad.",
+  "keywords": ["touchpad", "trackpad", "laptop"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["trackpad", "gestures"]
+}

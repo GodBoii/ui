@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "footprints",
+  "description": "Footprints.",
+  "keywords": ["footprints", "walk"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["walk", "steps"]
+}

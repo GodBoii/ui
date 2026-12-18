@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-bookmark",
+  "description": "A saved folder.",
+  "keywords": ["folder bookmark", "favorite", "saved"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["favorite folder", "pinned folder"]
+}

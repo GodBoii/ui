@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "joystick",
+  "description": "A joystick.",
+  "keywords": ["joystick", "game"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["game", "controller"]
+}

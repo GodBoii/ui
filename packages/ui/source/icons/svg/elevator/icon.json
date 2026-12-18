@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "elevator",
+  "description": "An elevator.",
+  "keywords": ["elevator", "lift"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["lift", "floors"]
+}

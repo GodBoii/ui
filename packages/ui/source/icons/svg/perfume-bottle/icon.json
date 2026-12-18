@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "perfume-bottle",
+  "description": "A perfume bottle.",
+  "keywords": ["perfume bottle", "fragrance"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["fragrance", "beauty"]
+}

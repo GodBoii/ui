@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "image-upscale",
+  "description": "Upscales an image.",
+  "keywords": ["image upscale", "enlarge"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["enlarge", "enhance"]
+}

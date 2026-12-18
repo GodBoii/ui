@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "case-lower",
+  "description": "Lowercase text.",
+  "keywords": ["case lower", "lowercase"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["lowercase", "text case"]
+}

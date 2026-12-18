@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "variable",
+  "description": "A variable.",
+  "keywords": ["variable", "x", "math"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["variable", "formula"]
+}

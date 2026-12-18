@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-circle-code",
+  "description": "Code in a message.",
+  "keywords": ["message circle code", "snippet", "chat"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["share code", "snippet"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "trowel",
+  "description": "A trowel.",
+  "keywords": ["trowel", "gardening"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["gardening", "plaster"]
+}

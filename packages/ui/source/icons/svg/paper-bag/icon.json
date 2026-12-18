@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "paper-bag",
+  "description": "A paper bag.",
+  "keywords": ["paper bag", "takeaway"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["takeaway", "shopping"]
+}

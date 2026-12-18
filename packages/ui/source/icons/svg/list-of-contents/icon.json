@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-of-contents",
+  "description": "The contents of a document.",
+  "keywords": ["table of contents", "outline", "chapters"],
+  "categories": ["text"],
+  "aliases": ["table-of-contents"],
+  "useCases": ["table of contents", "outline"]
+}

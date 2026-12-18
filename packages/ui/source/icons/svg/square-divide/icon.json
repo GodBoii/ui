@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-divide",
+  "description": "Divides, in a square.",
+  "keywords": ["square divide", "division", "math"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["divide", "calculator key"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "graph-path",
+  "description": "A path through points.",
+  "keywords": ["graph path", "route"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["route", "path"]
+}

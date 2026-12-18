@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrows-up-from-line",
+  "description": "Things that rise from a line.",
+  "keywords": ["arrows up from line", "upload"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["upload", "lift"]
+}

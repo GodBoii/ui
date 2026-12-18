@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "wind-arrow-up",
+  "description": "Wind going up.",
+  "keywords": ["wind arrow up", "updraft"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["updraft", "weather"]
+}

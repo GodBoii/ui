@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "save-all",
+  "description": "Saves everything.",
+  "keywords": ["save all", "save", "files"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["save all", "store everything"]
+}

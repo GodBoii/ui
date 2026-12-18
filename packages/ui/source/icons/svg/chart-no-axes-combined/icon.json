@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-no-axes-combined",
+  "description": "Columns with a trend line.",
+  "keywords": ["chart no axes combined", "trend", "growth"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["trend", "performance"]
+}

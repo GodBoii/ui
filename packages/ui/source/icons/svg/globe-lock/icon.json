@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "globe-lock",
+  "description": "A secure site.",
+  "keywords": ["globe lock", "web", "world"],
+  "categories": ["navigation"],
+  "aliases": ["earth-lock"],
+  "useCases": ["secure connection", "internet"]
+}

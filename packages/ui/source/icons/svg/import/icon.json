@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "import",
+  "description": "Imports something.",
+  "keywords": ["import", "import"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["import", "bring in"]
+}

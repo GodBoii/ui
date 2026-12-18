@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-text-sparkles",
+  "description": "A generated document.",
+  "keywords": ["file text sparkles", "ai", "summary"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["AI summary", "generated text"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "whole-word",
+  "description": "Matches whole words.",
+  "keywords": ["whole word", "match word"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["match word", "search option"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "waypoints",
+  "description": "Waypoints.",
+  "keywords": ["waypoints", "route"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["route", "stops"]
+}

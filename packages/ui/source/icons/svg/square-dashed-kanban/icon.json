@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-dashed-kanban",
+  "description": "A draft board of columns.",
+  "keywords": ["square dashed kanban", "board", "draft"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["draft board", "planned tasks"]
+}

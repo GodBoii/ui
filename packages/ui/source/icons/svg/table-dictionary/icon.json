@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "table-dictionary",
+  "description": "A table of terms.",
+  "keywords": ["table dictionary", "glossary", "key value"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["glossary", "key value pairs"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "squares-subtract",
+  "description": "Subtracts one shape from another.",
+  "keywords": ["squares subtract", "boolean"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["boolean", "subtract"]
+}

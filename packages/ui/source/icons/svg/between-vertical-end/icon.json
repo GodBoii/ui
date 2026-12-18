@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "between-vertical-end",
+  "description": "Inserts at the end of a column.",
+  "keywords": ["between vertical end", "insert"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["insert", "append"]
+}

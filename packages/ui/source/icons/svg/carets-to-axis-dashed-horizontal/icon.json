@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "carets-to-axis-dashed-horizontal",
+  "description": "Gathers toward a vertical axis, dashed.",
+  "keywords": ["carets to axis dashed horizontal", "resize", "align"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["resize width", "align"]
+}

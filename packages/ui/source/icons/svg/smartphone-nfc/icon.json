@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "smartphone-nfc",
+  "description": "A phone that pays.",
+  "keywords": ["smartphone nfc", "contactless"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["contactless", "tap to pay"]
+}

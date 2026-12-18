@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bot-x",
+  "description": "Stops an agent.",
+  "keywords": ["bot x", "agent", "assistant"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["stop agent", "assistant"]
+}

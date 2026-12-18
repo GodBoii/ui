@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rectangle-vertical-arrow-down",
+  "description": "Sends a frame down.",
+  "keywords": ["rectangle vertical arrow down", "download"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["download", "move down"]
+}

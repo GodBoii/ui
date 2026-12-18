@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "map-minus",
+  "description": "Removes a map.",
+  "keywords": ["map minus", "remove map"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["remove map", "delete place"]
+}

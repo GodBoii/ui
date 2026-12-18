@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-braces-corner",
+  "description": "A data file.",
+  "keywords": ["file braces corner", "json", "data"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["JSON file", "config file"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "book-bookmark",
+  "description": "A book with a bookmark.",
+  "keywords": ["book bookmark", "saved", "reading"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["continue reading", "saved page"]
+}

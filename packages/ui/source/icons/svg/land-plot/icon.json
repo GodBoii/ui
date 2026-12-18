@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "land-plot",
+  "description": "A plot of land.",
+  "keywords": ["land plot", "property"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["property", "parcel"]
+}

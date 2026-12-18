@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "closed-caption",
+  "description": "Closed captions.",
+  "keywords": ["closed caption", "subtitles"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["subtitles", "cc"]
+}

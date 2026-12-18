@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pencil-ruler",
+  "description": "A pencil and a ruler.",
+  "keywords": ["pencil ruler", "design"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["design", "draft"]
+}

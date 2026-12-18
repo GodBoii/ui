@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "door-closed-package",
+  "description": "A parcel at the door.",
+  "keywords": ["door closed package", "delivery"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["delivery", "parcel"]
+}

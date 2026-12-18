@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-search-corner",
+  "description": "Finds a file.",
+  "keywords": ["file search corner", "find", "lookup"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["find file", "search documents"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-fading-check",
+  "description": "Almost done.",
+  "keywords": ["circle fading check", "progress", "nearly done"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["nearly done", "syncing"]
+}

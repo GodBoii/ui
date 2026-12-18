@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "gallery-vertical",
+  "description": "A gallery that scrolls up and down.",
+  "keywords": ["gallery vertical", "feed"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["feed", "slides"]
+}

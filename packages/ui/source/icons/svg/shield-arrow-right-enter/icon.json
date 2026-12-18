@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shield-arrow-right-enter",
+  "description": "Enters a protected area.",
+  "keywords": ["shield arrow right enter", "sign in", "secure"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["secure sign in", "enter"]
+}

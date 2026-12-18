@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "signal-medium",
+  "description": "A medium signal.",
+  "keywords": ["signal medium", "reception", "network"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["signal strength", "connection"]
+}

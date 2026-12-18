@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "copyleft",
+  "description": "Copyleft.",
+  "keywords": ["copyleft", "license"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["license", "open source"]
+}

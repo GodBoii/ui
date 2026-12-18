@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "fire-extinguisher",
+  "description": "A fire extinguisher.",
+  "keywords": ["fire extinguisher", "fire safety"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["fire safety", "emergency"]
+}

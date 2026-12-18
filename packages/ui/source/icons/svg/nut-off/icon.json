@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "nut-off",
+  "description": "Nut free.",
+  "keywords": ["nut off", "allergy"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["allergy", "nut free"]
+}

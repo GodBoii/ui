@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hard-drive-upload",
+  "description": "Uploads from a drive.",
+  "keywords": ["hard drive upload", "storage", "disk"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["upload from disk", "storage"]
+}

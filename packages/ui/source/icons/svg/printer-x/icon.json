@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "printer-x",
+  "description": "A failed print.",
+  "keywords": ["printer x", "print"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["print failed", "printer"]
+}

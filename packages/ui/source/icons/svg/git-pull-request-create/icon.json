@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "git-pull-request-create",
+  "description": "Opens a change request.",
+  "keywords": ["git pull request create", "new"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["new pull request", "propose change"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rocking-chair",
+  "description": "A rocking chair.",
+  "keywords": ["rocking chair", "furniture"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["furniture", "relax"]
+}

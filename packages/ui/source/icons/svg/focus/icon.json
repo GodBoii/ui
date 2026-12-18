@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "focus",
+  "description": "Focus.",
+  "keywords": ["focus", "focus"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["focus", "target"]
+}

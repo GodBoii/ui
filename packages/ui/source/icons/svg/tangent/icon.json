@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "tangent",
+  "description": "A tangent.",
+  "keywords": ["tangent", "tangent"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["tangent", "geometry"]
+}

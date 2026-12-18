@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "eye-dashed",
+  "description": "An eye that is partly hidden.",
+  "keywords": ["eye dashed", "preview"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["preview", "draft"]
+}

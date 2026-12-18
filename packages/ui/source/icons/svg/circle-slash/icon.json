@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-slash",
+  "description": "A slash in a circle.",
+  "keywords": ["circle slash", "divide", "not allowed"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["not allowed", "divide"]
+}

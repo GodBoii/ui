@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "monitor-dot",
+  "description": "A screen with news.",
+  "keywords": ["monitor dot", "notification", "live"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["new activity", "live screen"]
+}

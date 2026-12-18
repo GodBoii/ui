@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "half-note",
+  "description": "A half note.",
+  "keywords": ["half note", "music"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["music", "note"]
+}

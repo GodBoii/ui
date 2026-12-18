@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "stroke-line-cap-square",
+  "description": "A line that ends square, past its end point.",
+  "keywords": ["stroke line cap square", "line end", "cap"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["line cap", "stroke style"]
+}

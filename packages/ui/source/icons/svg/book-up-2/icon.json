@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "book-up-2",
+  "description": "Takes something out of a book.",
+  "keywords": ["book up 2", "publish", "export"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["publish", "export"]
+}

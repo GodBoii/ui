@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "separator-vertical",
+  "description": "A vertical separator.",
+  "keywords": ["separator vertical", "divider"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["divider", "column"]
+}

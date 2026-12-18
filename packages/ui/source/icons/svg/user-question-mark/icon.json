@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-question-mark",
+  "description": "An unknown person.",
+  "keywords": ["user question mark", "unknown", "help"],
+  "categories": ["account"],
+  "aliases": [],
+  "useCases": ["unknown user", "guest"]
+}

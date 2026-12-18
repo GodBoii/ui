@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "fish-symbol",
+  "description": "A fish symbol.",
+  "keywords": ["fish symbol", "fish"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["fish", "seafood"]
+}

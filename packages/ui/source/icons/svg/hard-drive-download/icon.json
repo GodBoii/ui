@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hard-drive-download",
+  "description": "Downloads to a drive.",
+  "keywords": ["hard drive download", "storage", "disk"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["download to disk", "storage"]
+}

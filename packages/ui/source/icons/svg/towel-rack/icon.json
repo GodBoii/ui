@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "towel-rack",
+  "description": "A towel rack.",
+  "keywords": ["towel rack", "bathroom"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["bathroom", "towel"]
+}

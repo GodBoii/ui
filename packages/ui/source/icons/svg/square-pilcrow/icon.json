@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-pilcrow",
+  "description": "A paragraph mark in a square.",
+  "keywords": ["square pilcrow", "paragraph", "formatting"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["show formatting", "paragraph"]
+}

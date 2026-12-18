@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "badge-blank",
+  "description": "A badge.",
+  "keywords": ["badge", "seal", "verified"],
+  "categories": ["status"],
+  "aliases": ["badge"],
+  "useCases": ["badge", "label"]
+}

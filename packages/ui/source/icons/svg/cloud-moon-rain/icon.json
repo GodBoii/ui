@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cloud-moon-rain",
+  "description": "Rain at night.",
+  "keywords": ["cloud moon rain", "weather", "night"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["night rain", "forecast"]
+}

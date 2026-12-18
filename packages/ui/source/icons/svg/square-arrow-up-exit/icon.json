@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-arrow-up-exit",
+  "description": "Leaves the box, going up.",
+  "keywords": ["square arrow up exit", "leave", "out"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["move out", "export"]
+}

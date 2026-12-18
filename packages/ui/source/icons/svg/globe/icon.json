@@ -4,6 +4,6 @@
   "description": "The world.",
   "keywords": ["globe", "web", "language"],
   "categories": ["navigation"],
-  "aliases": [],
+  "aliases": ["earth"],
   "useCases": []
 }

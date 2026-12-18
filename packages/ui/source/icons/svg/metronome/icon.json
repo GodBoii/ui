@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "metronome",
+  "description": "A metronome.",
+  "keywords": ["metronome", "tempo"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["tempo", "music"]
+}

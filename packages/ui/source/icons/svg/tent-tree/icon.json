@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "tent-tree",
+  "description": "A tent by a tree.",
+  "keywords": ["tent tree", "camping"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["camping", "outdoors"]
+}

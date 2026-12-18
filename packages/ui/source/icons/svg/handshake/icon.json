@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "handshake",
+  "description": "A handshake.",
+  "keywords": ["handshake", "agreement"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["agreement", "deal"]
+}

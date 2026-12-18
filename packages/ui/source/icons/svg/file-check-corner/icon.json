@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-check-corner",
+  "description": "A checked file.",
+  "keywords": ["file check corner", "done", "approved"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["approved file", "saved"]
+}

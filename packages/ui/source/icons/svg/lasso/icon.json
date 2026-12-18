@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "lasso",
+  "description": "A lasso.",
+  "keywords": ["lasso", "select"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["select", "rope"]
+}

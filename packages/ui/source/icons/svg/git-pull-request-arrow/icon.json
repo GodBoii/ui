@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "git-pull-request-arrow",
+  "description": "A change that is merged down.",
+  "keywords": ["git pull request arrow", "merge request"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["pull request", "merge"]
+}

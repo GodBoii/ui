@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-bar-decreasing",
+  "description": "Bars that shrink.",
+  "keywords": ["chart bar decreasing", "ranking", "sort"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["top results", "ranking"]
+}

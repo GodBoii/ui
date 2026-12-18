@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mailbox",
+  "description": "A mailbox.",
+  "keywords": ["mailbox", "inbox"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["inbox", "post"]
+}

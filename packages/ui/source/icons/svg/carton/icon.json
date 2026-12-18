@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "carton",
+  "description": "A milk carton.",
+  "keywords": ["carton", "milk"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["milk", "packaging"]
+}

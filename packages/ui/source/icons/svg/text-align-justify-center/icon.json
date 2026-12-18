@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "text-align-justify-center",
+  "description": "Justified text that ends centered.",
+  "keywords": ["text align justify center", "justify", "paragraph"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["justify text", "paragraph"]
+}

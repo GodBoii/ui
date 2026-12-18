@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "waves-arrow-down",
+  "description": "Water goes down.",
+  "keywords": ["waves arrow down", "low tide"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["low tide", "drain"]
+}

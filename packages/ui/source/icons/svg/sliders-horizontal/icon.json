@@ -4,6 +4,6 @@
   "description": "Adjusts values.",
   "keywords": ["sliders horizontal", "settings", "controls"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["settings-2"],
   "useCases": []
 }

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "delete",
+  "description": "Deletes backward.",
+  "keywords": ["delete", "backspace"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["backspace", "delete"]
+}

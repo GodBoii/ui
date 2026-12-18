@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "paint-gun",
+  "description": "A spray paint gun.",
+  "keywords": ["paint gun", "spray"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["spray", "paint"]
+}

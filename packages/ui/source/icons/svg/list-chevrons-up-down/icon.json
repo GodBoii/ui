@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-chevrons-up-down",
+  "description": "Expands a list.",
+  "keywords": ["list chevrons up down", "expand", "unfold"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["expand all", "sort"]
+}

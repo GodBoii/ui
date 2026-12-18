@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "stroke-line-join-round",
+  "description": "Lines that meet in a round corner.",
+  "keywords": ["stroke line join round", "corner", "join"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["line join", "stroke style"]
+}

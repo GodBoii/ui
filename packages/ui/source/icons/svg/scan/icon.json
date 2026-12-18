@@ -4,6 +4,6 @@
   "description": "Scans.",
   "keywords": ["scan", "camera", "read"],
   "categories": ["actions"],
-  "aliases": [],
+  "aliases": ["scan-line"],
   "useCases": []
 }

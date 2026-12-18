@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-start",
+  "description": "Moves to the start of a list.",
+  "keywords": ["list start", "prepend", "first"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["add to start", "prepend"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "brain-cog",
+  "description": "A thinking machine.",
+  "keywords": ["brain cog", "ai settings"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["ai settings", "reasoning"]
+}

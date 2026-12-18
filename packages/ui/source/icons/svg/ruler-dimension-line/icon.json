@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ruler-dimension-line",
+  "description": "A dimension line.",
+  "keywords": ["ruler dimension line", "measure"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["measure", "dimension"]
+}

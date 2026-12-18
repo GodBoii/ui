@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "navigation-vertical-off",
+  "description": "Navigation turned off.",
+  "keywords": ["navigation vertical off", "no gps"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["no gps", "offline"]
+}

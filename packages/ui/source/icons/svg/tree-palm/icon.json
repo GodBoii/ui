@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "tree-palm",
+  "description": "A palm tree.",
+  "keywords": ["tree palm", "beach"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["beach", "tropical"]
+}

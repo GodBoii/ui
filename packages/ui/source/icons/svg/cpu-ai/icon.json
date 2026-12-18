@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cpu-ai",
+  "description": "A processor for AI.",
+  "keywords": ["cpu ai", "ai chip"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["ai chip", "neural engine"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "book-headphones",
+  "description": "An audiobook to listen to.",
+  "keywords": ["book headphones", "audiobook", "listen"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["audiobook", "podcast"]
+}

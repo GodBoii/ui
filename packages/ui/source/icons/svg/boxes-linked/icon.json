@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "boxes-linked",
+  "description": "Linked boxes.",
+  "keywords": ["boxes linked", "dependencies"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["dependencies", "modules"]
+}

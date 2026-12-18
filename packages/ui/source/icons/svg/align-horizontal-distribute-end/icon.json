@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "align-horizontal-distribute-end",
+  "description": "Spaces items evenly by their ends, side by side.",
+  "keywords": ["align horizontal distribute end", "distribute", "spacing"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["distribute horizontally", "even spacing"]
+}

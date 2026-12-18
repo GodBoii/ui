@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-network",
+  "description": "A chart of linked points.",
+  "keywords": ["chart network", "graph", "nodes"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["relationships", "network map"]
+}

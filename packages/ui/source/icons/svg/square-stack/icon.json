@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-stack",
+  "description": "A stack of boxes.",
+  "keywords": ["square stack", "copies", "layers"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["duplicates", "stack"]
+}

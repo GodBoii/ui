@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-bounce",
+  "description": "A bouncing ball.",
+  "keywords": ["circle bounce", "ball", "jump"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["bounce", "physics"]
+}

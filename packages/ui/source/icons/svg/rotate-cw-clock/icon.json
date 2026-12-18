@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rotate-cw-clock",
+  "description": "Turns time forward.",
+  "keywords": ["rotate cw clock", "history", "time"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["schedule later", "restore"]
+}

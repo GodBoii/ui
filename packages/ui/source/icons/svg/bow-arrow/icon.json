@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bow-arrow",
+  "description": "A bow and arrow.",
+  "keywords": ["bow arrow", "archery"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["archery", "target"]
+}

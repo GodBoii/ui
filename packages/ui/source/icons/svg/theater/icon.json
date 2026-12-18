@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "theater",
+  "description": "A theater stage.",
+  "keywords": ["theater", "stage"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["stage", "show"]
+}

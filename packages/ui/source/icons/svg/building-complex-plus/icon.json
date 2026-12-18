@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "building-complex-plus",
+  "description": "Adds a building.",
+  "keywords": ["building complex plus", "add location"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["add location", "new office"]
+}

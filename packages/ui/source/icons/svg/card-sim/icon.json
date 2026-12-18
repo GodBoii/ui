@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "card-sim",
+  "description": "A SIM card.",
+  "keywords": ["card sim", "sim"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["sim", "mobile"]
+}

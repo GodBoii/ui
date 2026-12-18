@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "waves-vertical",
+  "description": "Vertical waves.",
+  "keywords": ["waves vertical", "waves"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["waves", "pattern"]
+}

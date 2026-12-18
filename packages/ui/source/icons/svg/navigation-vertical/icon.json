@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "navigation-vertical",
+  "description": "Points straight ahead.",
+  "keywords": ["navigation vertical", "direction"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["direction", "heading"]
+}

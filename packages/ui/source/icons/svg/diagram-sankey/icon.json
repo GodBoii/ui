@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "diagram-sankey",
+  "description": "A flow diagram of amounts.",
+  "keywords": ["diagram sankey", "flows"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["flows", "sankey"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "robot-arm",
+  "description": "A robot arm.",
+  "keywords": ["robot arm", "automation"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["automation", "factory"]
+}

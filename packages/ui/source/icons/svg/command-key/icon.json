@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "command-key",
+  "description": "The command key.",
+  "keywords": ["command", "cmd", "key"],
+  "categories": ["devices"],
+  "aliases": ["command"],
+  "useCases": ["keyboard shortcut", "command key"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rotate-cw-fading-clock",
+  "description": "Time moving forward, still in progress.",
+  "keywords": ["rotate cw fading clock", "pending", "scheduled"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["scheduled", "waiting"]
+}

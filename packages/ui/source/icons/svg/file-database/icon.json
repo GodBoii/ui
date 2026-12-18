@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-database",
+  "description": "A database file.",
+  "keywords": ["file database", "sql", "data"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["database dump", "data file"]
+}

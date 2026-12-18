@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "kayak",
+  "description": "A kayak.",
+  "keywords": ["kayak", "water sport"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["water sport", "paddle"]
+}

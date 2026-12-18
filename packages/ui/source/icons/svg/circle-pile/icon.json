@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-pile",
+  "description": "A pile of balls.",
+  "keywords": ["circle pile", "stack", "heap"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["stock", "quantity"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "axis-3d",
+  "description": "Three axes.",
+  "keywords": ["axis 3d", "3d"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["3d", "coordinates"]
+}

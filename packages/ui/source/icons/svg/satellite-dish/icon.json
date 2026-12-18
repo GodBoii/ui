@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "satellite-dish",
+  "description": "A satellite dish.",
+  "keywords": ["satellite dish", "broadcast"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["broadcast", "antenna"]
+}

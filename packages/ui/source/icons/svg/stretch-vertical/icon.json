@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "stretch-vertical",
+  "description": "Stretches vertically.",
+  "keywords": ["stretch vertical", "fill height"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["fill height", "stretch"]
+}

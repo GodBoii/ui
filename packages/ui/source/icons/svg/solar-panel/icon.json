@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "solar-panel",
+  "description": "A solar panel.",
+  "keywords": ["solar panel", "energy"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["energy", "solar"]
+}

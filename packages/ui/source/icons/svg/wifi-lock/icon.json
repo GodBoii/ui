@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "wifi-lock",
+  "description": "A secured wireless network.",
+  "keywords": ["wifi lock", "secure network", "password"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["secured network", "wifi password"]
+}

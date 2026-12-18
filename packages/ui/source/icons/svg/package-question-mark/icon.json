@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "package-question-mark",
+  "description": "A package of unknown state.",
+  "keywords": ["package question mark", "where is my order"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["where is my order", "unknown"]
+}

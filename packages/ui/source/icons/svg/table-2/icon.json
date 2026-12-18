@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "table-2",
+  "description": "A grid of cells.",
+  "keywords": ["table 2", "grid", "spreadsheet"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["spreadsheet", "data grid"]
+}

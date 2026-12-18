@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "monitor-cog",
+  "description": "Display settings.",
+  "keywords": ["monitor cog", "settings", "display"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["display settings", "system settings"]
+}

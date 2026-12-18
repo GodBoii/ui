@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "sun-medium",
+  "description": "A mild sun.",
+  "keywords": ["sun medium", "brightness", "weather"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["brightness", "mild weather"]
+}

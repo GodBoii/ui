@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "wifi-sync",
+  "description": "Reconnects a wireless network.",
+  "keywords": ["wifi sync", "reconnect"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["reconnect", "sync"]
+}

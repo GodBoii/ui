@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-code-corner",
+  "description": "A code file.",
+  "keywords": ["file code corner", "source", "script"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["source file", "script"]
+}

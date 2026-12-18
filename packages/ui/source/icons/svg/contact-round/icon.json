@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "contact-round",
+  "description": "A contact card.",
+  "keywords": ["contact round", "contact"],
+  "categories": ["account"],
+  "aliases": [],
+  "useCases": ["contact", "address book"]
+}

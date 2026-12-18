@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "key-square",
+  "description": "A key in a square.",
+  "keywords": ["key square", "access key"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["access key", "password"]
+}

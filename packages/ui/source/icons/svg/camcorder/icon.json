@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "camcorder",
+  "description": "A camcorder.",
+  "keywords": ["camcorder", "video camera"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["video camera", "record"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "nfc",
+  "description": "Contactless.",
+  "keywords": ["nfc", "nfc"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["nfc", "tap to pay"]
+}

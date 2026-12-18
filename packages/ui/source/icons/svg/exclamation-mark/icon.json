@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "exclamation-mark",
+  "description": "An exclamation mark.",
+  "keywords": ["exclamation mark", "important", "alert"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["important", "warning"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "flame-kindling",
+  "description": "A fire on logs.",
+  "keywords": ["flame kindling", "campfire"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["campfire", "kindling"]
+}

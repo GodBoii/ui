@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "gallery-vertical-end",
+  "description": "A gallery at its end.",
+  "keywords": ["gallery vertical end", "feed"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["feed", "last item"]
+}

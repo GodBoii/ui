@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "baseline",
+  "description": "Text on its baseline.",
+  "keywords": ["baseline", "baseline"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["baseline", "typography"]
+}

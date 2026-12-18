@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shipping-container",
+  "description": "A shipping container.",
+  "keywords": ["shipping container", "shipping"],
+  "categories": ["objects"],
+  "aliases": ["container"],
+  "useCases": ["shipping", "freight"]
+}

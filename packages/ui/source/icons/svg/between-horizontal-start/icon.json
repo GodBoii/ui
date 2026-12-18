@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "between-horizontal-start",
+  "description": "Inserts at the start of a row.",
+  "keywords": ["between horizontal start", "insert"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["insert", "prepend"]
+}

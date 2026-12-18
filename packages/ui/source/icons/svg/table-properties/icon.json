@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "table-properties",
+  "description": "The properties of a table.",
+  "keywords": ["table properties", "settings", "attributes"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["table settings", "attributes"]
+}

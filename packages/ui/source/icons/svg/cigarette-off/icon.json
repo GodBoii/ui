@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cigarette-off",
+  "description": "No smoking.",
+  "keywords": ["cigarette off", "no smoking"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["no smoking", "prohibited"]
+}

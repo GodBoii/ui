@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "vibrate-off",
+  "description": "Vibration turned off.",
+  "keywords": ["vibrate off", "silent", "no buzz"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["vibration off", "do not disturb"]
+}

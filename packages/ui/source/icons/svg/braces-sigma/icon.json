@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "braces-sigma",
+  "description": "A sum in braces.",
+  "keywords": ["braces sigma", "formula"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["formula", "aggregate"]
+}

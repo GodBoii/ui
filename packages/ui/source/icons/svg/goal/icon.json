@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "goal",
+  "description": "A goal.",
+  "keywords": ["goal", "target"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["target", "achievement"]
+}

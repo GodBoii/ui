@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "signpost-big",
+  "description": "A big signpost.",
+  "keywords": ["signpost big", "directions"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["directions", "sign"]
+}

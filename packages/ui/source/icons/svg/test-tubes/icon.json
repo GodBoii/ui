@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "test-tubes",
+  "description": "Test tubes.",
+  "keywords": ["test tubes", "lab"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["lab", "chemistry"]
+}

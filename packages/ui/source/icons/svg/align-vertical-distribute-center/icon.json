@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "align-vertical-distribute-center",
+  "description": "Spaces items evenly by their centers, one above the other.",
+  "keywords": ["align vertical distribute center", "distribute", "spacing"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["distribute vertically", "even spacing"]
+}

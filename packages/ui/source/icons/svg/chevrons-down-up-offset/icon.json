@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chevrons-down-up-offset",
+  "description": "Collapses, off center.",
+  "keywords": ["chevrons down up offset", "collapse"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["collapse", "fold"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shell",
+  "description": "A shell.",
+  "keywords": ["shell", "beach"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["beach", "sea"]
+}

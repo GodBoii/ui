@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "scale-3d",
+  "description": "Scales in three dimensions.",
+  "keywords": ["scale 3d", "resize"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["resize", "3d"]
+}

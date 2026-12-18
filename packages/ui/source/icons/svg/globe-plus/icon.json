@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "globe-plus",
+  "description": "Adds a site or a region.",
+  "keywords": ["globe plus", "web", "world"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["add website", "internet"]
+}

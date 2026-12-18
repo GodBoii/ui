@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "paint-bucket",
+  "description": "A paint bucket.",
+  "keywords": ["paint bucket", "fill"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["fill", "color"]
+}

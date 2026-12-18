@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "contrast",
+  "description": "Contrast.",
+  "keywords": ["contrast", "contrast"],
+  "categories": ["theme"],
+  "aliases": [],
+  "useCases": ["contrast", "display"]
+}

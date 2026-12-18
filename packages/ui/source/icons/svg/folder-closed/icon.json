@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-closed",
+  "description": "A closed folder.",
+  "keywords": ["folder closed", "directory", "collapsed"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["collapsed folder", "closed directory"]
+}

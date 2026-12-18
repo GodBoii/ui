@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-bottom-dashed-scissors",
+  "description": "Cuts along a dashed edge.",
+  "keywords": ["square bottom dashed scissors", "cut", "clip"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["cut out", "clipping"]
+}

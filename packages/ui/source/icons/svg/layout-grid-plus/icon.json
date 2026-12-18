@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "layout-grid-plus",
+  "description": "Adds to a grid.",
+  "keywords": ["layout grid plus", "add tile", "widget"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["add widget", "add tile"]
+}

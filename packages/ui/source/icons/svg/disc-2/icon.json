@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "disc-2",
+  "description": "A disc.",
+  "keywords": ["disc 2", "cd"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["cd", "record"]
+}

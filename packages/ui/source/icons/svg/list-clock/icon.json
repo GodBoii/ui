@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-clock",
+  "description": "A list of recent items.",
+  "keywords": ["list clock", "history", "recent"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["history", "recent items"]
+}

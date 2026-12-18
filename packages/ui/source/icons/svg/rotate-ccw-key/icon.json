@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rotate-ccw-key",
+  "description": "Renews a key.",
+  "keywords": ["rotate ccw key", "reset password", "rotate key"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["reset password", "rotate key"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "globe-ban",
+  "description": "A blocked site.",
+  "keywords": ["globe ban", "web", "world"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["blocked website", "internet"]
+}

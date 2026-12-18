@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-star",
+  "description": "A star in a circle.",
+  "keywords": ["circle star", "favorite", "featured"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["featured", "rating"]
+}

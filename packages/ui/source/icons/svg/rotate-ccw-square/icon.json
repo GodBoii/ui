@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rotate-ccw-square",
+  "description": "Rotates an object counterclockwise.",
+  "keywords": ["rotate ccw square", "rotate", "turn"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["rotate object", "turn"]
+}

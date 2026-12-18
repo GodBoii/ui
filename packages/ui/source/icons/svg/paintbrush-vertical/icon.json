@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "paintbrush-vertical",
+  "description": "A paintbrush.",
+  "keywords": ["paintbrush vertical", "paint"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["paint", "art"]
+}

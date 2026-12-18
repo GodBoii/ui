@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "table-cells-merge",
+  "description": "Merges cells.",
+  "keywords": ["table cells merge", "combine", "join"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["merge cells", "combine"]
+}

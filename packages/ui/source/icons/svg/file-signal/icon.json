@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-signal",
+  "description": "A file that is shared live.",
+  "keywords": ["file signal", "broadcast", "stream"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["live document", "broadcast"]
+}

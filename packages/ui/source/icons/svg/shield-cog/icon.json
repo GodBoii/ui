@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shield-cog",
+  "description": "Security settings.",
+  "keywords": ["shield cog", "settings", "security"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["security settings", "protection"]
+}

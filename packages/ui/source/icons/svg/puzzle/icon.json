@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "puzzle",
+  "description": "A puzzle piece.",
+  "keywords": ["puzzle", "plugin"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["plugin", "extension"]
+}

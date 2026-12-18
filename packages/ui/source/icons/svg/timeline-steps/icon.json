@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "timeline-steps",
+  "description": "Steps over time.",
+  "keywords": ["timeline steps", "history"],
+  "categories": ["time"],
+  "aliases": ["timeline"],
+  "useCases": ["history", "roadmap"]
+}

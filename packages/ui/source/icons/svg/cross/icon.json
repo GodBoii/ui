@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cross",
+  "description": "A cross.",
+  "keywords": ["cross", "medical", "health"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["first aid", "health"]
+}

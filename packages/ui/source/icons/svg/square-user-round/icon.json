@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-user-round",
+  "description": "A person in a square, shown in full.",
+  "keywords": ["square user round", "profile", "account"],
+  "categories": ["account"],
+  "aliases": [],
+  "useCases": ["profile picture", "account"]
+}

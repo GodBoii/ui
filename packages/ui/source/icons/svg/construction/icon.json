@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "construction",
+  "description": "Work in progress.",
+  "keywords": ["construction", "under construction"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["under construction", "roadwork"]
+}

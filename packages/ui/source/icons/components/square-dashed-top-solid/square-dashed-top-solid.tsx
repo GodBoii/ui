@@ -1,0 +1,24 @@
+import { createAnimatedIcon } from '../../primitives/animated-icon/create-animated-icon.js'
+import { ownMotion } from '../../svg/square-dashed-top-solid/animation.js'
+import type { IconNode } from '../../types.js'
+
+const iconNode: IconNode = [
+  ['path', { d: 'M21 9v1' }],
+  ['path', { d: 'M21 14v1' }],
+  ['path', { d: 'M21 19a2 2 0 0 1-2 2' }],
+  ['path', { d: 'M14 21h1' }],
+  ['path', { d: 'M9 21h1' }],
+  ['path', { d: 'M5 21a2 2 0 0 1-2-2' }],
+  ['path', { d: 'M3 14v1' }],
+  ['path', { d: 'M3 9v1' }],
+  ['path', { d: 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2' }],
+]
+
+/**
+ * A box with a solid top edge.
+ */
+export const SquareDashedTopSolid = createAnimatedIcon({
+  name: 'SquareDashedTopSolid',
+  iconNode,
+  ...ownMotion,
+})

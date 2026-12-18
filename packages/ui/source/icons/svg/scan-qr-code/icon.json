@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "scan-qr-code",
+  "description": "Scans a QR code.",
+  "keywords": ["scan qr code", "qr", "camera"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["scan code", "pair device"]
+}

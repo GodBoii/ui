@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "book-a",
+  "description": "A book of words.",
+  "keywords": ["book a", "dictionary", "language"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["dictionary", "glossary"]
+}

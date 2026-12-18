@@ -4,6 +4,6 @@
   "description": "A book with a problem.",
   "keywords": ["book alert", "read"],
   "categories": ["content"],
-  "aliases": [],
+  "aliases": ["book-exclamation-point"],
   "useCases": []
 }

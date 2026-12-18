@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-stop",
+  "description": "Stops, in a square.",
+  "keywords": ["square stop", "halt", "end"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["stop recording", "stop"]
+}

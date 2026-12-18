@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "alarm-smoke",
+  "description": "A smoke alarm.",
+  "keywords": ["alarm smoke", "smoke detector"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["smoke detector", "fire safety"]
+}

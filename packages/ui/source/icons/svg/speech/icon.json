@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "speech",
+  "description": "Speech.",
+  "keywords": ["speech", "speak"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["speak", "talk"]
+}

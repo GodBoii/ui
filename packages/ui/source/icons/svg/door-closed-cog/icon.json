@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "door-closed-cog",
+  "description": "Door settings.",
+  "keywords": ["door closed cog", "access settings"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["access settings", "smart lock"]
+}

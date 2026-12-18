@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cable",
+  "description": "A cable with plugs.",
+  "keywords": ["cable", "cable"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["cable", "connect"]
+}

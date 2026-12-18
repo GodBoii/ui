@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mouse-pointer-2",
+  "description": "An arrow cursor.",
+  "keywords": ["mouse pointer 2", "cursor", "select"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["select", "cursor"]
+}

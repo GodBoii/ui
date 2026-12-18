@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "carton-off",
+  "description": "No dairy.",
+  "keywords": ["carton off", "dairy free"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["dairy free", "lactose"]
+}

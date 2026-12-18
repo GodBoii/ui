@@ -4,6 +4,6 @@
   "description": "Angry.",
   "keywords": ["angry", "face", "mad"],
   "categories": ["status"],
-  "aliases": [],
+  "aliases": ["face-angry"],
   "useCases": []
 }

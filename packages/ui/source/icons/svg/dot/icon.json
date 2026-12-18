@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "dot",
+  "description": "A single point.",
+  "keywords": ["dot", "point", "bullet"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["bullet", "separator"]
+}

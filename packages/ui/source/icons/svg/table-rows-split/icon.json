@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "table-rows-split",
+  "description": "Splits rows.",
+  "keywords": ["table rows split", "divide", "rows"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["split rows", "separate"]
+}

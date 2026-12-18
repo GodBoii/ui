@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "microchip",
+  "description": "A microchip.",
+  "keywords": ["microchip", "chip"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["chip", "processor"]
+}

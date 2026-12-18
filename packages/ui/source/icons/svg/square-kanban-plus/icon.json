@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-kanban-plus",
+  "description": "Adds to a board.",
+  "keywords": ["square kanban plus", "board", "add"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["new card", "add column"]
+}

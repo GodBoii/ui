@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "text-initial",
+  "description": "Text with a large first letter.",
+  "keywords": ["text initial", "drop cap", "paragraph"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["drop cap", "article"]
+}

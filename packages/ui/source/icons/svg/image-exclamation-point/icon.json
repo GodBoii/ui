@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "image-exclamation-point",
+  "description": "An image that failed.",
+  "keywords": ["image exclamation point", "broken image", "error"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["image error", "broken image"]
+}

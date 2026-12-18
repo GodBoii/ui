@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "monitor-activity",
+  "description": "Monitors activity.",
+  "keywords": ["monitor activity", "system", "health"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["system monitor", "performance"]
+}

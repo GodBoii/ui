@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "group",
+  "description": "A group of items.",
+  "keywords": ["group", "group"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["group", "select"]
+}

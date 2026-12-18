@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "layer-arrow-up",
+  "description": "Moves a layer up.",
+  "keywords": ["layer arrow up", "bring forward"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["bring forward", "layer"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "component",
+  "description": "A component.",
+  "keywords": ["component", "component"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["component", "module"]
+}

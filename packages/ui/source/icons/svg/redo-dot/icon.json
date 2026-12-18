@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "redo-dot",
+  "description": "Redoes from a point.",
+  "keywords": ["redo dot", "repeat"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["redo", "step forward"]
+}

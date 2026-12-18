@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ship-wheel",
+  "description": "A ship wheel.",
+  "keywords": ["ship wheel", "steer"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["steer", "sailing"]
+}

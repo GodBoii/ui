@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "diff-symbol",
+  "description": "Added and removed lines.",
+  "keywords": ["diff", "changes", "compare"],
+  "categories": ["development"],
+  "aliases": ["diff"],
+  "useCases": ["changes", "compare"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "squares-unite",
+  "description": "Unites shapes.",
+  "keywords": ["squares unite", "boolean"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["boolean", "union"]
+}

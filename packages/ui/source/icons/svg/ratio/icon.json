@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ratio",
+  "description": "A ratio.",
+  "keywords": ["ratio", "aspect ratio"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["aspect ratio", "proportion"]
+}

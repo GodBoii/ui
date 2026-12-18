@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "equal-not",
+  "description": "Not equal.",
+  "keywords": ["equal not", "unequal", "math"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["not equal", "compare"]
+}

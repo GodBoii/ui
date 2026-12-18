@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cheese",
+  "description": "A wedge of cheese.",
+  "keywords": ["cheese", "dairy"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["dairy", "food"]
+}

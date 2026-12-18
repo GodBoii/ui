@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "audio-waveform",
+  "description": "A sound wave.",
+  "keywords": ["audio waveform", "audio"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["audio", "recording"]
+}

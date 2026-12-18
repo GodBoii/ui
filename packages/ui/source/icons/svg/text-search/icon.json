@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "text-search",
+  "description": "Searches text.",
+  "keywords": ["text search", "find", "lookup"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["find in text", "search"]
+}

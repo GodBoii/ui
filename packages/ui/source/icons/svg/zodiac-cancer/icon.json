@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "zodiac-cancer",
+  "description": "The crab, sign of the zodiac.",
+  "keywords": ["zodiac cancer", "astrology", "horoscope", "crab"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["horoscope", "star sign"]
+}

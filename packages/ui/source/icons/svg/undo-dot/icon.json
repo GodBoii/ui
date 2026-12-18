@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "undo-dot",
+  "description": "Undoes to a point.",
+  "keywords": ["undo dot", "revert"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["undo", "step back"]
+}

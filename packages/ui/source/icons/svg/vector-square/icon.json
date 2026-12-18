@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "vector-square",
+  "description": "A vector square.",
+  "keywords": ["vector square", "path"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["path", "vector"]
+}

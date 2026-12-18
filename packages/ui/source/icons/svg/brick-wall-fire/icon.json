@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "brick-wall-fire",
+  "description": "A firewall in flames.",
+  "keywords": ["brick wall fire", "firewall"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["firewall", "blocked"]
+}

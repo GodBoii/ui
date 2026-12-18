@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "printer-check",
+  "description": "A printed page.",
+  "keywords": ["printer check", "print"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["print done", "printer"]
+}

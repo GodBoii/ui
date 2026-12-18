@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "turntable",
+  "description": "A turntable.",
+  "keywords": ["turntable", "vinyl"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["vinyl", "dj"]
+}

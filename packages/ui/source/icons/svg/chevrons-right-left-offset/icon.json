@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chevrons-right-left-offset",
+  "description": "Collapses sideways.",
+  "keywords": ["chevrons right left offset", "collapse"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["collapse", "narrow"]
+}

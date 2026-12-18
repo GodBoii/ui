@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "inspection-panel",
+  "description": "An inspection panel.",
+  "keywords": ["inspection panel", "access panel"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["access panel", "hatch"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "transgender",
+  "description": "The transgender symbol.",
+  "keywords": ["transgender", "gender"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["gender", "transgender"]
+}

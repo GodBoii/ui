@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "handle-bottom-right",
+  "description": "A resize handle.",
+  "keywords": ["handle bottom right", "resize"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["resize", "corner"]
+}

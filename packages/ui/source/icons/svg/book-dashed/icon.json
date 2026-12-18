@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "book-dashed",
+  "description": "A draft book.",
+  "keywords": ["book dashed", "draft", "template"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["draft", "unpublished"]
+}

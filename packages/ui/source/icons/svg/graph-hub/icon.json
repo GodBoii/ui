@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "graph-hub",
+  "description": "A hub of linked points.",
+  "keywords": ["graph hub", "network"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["network", "hub"]
+}

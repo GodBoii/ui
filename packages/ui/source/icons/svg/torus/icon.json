@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "torus",
+  "description": "A torus.",
+  "keywords": ["torus", "ring"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["ring", "3d"]
+}

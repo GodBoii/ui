@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "radio-receiver",
+  "description": "A radio receiver.",
+  "keywords": ["radio receiver", "radio"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["radio", "tuner"]
+}

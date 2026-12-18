@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "venetian-mask",
+  "description": "A Venetian mask.",
+  "keywords": ["venetian mask", "carnival"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["carnival", "disguise"]
+}

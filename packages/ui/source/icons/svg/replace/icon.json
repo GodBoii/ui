@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "replace",
+  "description": "Replaces one with another.",
+  "keywords": ["replace", "replace"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["replace", "swap"]
+}

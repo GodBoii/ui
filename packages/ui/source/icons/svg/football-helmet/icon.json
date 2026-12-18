@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "football-helmet",
+  "description": "A football helmet.",
+  "keywords": ["football helmet", "sport"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["sport", "protection"]
+}

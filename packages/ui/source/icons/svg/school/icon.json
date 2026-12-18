@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "school",
+  "description": "A school.",
+  "keywords": ["school", "education"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["education", "campus"]
+}

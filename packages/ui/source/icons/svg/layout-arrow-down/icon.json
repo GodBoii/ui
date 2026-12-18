@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "layout-arrow-down",
+  "description": "Adds a block below.",
+  "keywords": ["layout arrow down", "insert below", "stack"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["insert below", "stack"]
+}

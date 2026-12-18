@@ -1,0 +1,38 @@
+import type { IconOwnMotion } from '../../types.js'
+
+export const ownMotion: IconOwnMotion = {
+  animation: [
+    {
+      parts: [0],
+      origin: '12px 12px',
+      keyframes: {
+        transform: [
+          'translateX(0px)',
+          'translateX(-1px)',
+          'translateX(1px)',
+          'translateX(-1px)',
+          'translateX(0px)',
+        ],
+      },
+      duration: 0.5,
+    },
+    {
+      parts: [1, 2],
+      origin: '12px 12px',
+      keyframes: {
+        opacity: [1, 0.3, 1],
+      },
+      delay: 0.1,
+      duration: 0.6,
+    },
+    {
+      parts: [3, 4],
+      origin: '12px 12px',
+      keyframes: {
+        opacity: [1, 0.3, 1],
+      },
+      delay: 0.2,
+      duration: 0.6,
+    },
+  ],
+}

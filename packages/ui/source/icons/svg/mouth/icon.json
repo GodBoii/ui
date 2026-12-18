@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mouth",
+  "description": "A mouth.",
+  "keywords": ["mouth", "speak"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["speak", "lips"]
+}

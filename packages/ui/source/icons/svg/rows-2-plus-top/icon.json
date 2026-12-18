@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rows-2-plus-top",
+  "description": "Adds a row above.",
+  "keywords": ["rows 2 plus top", "add row"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["add row", "insert above"]
+}

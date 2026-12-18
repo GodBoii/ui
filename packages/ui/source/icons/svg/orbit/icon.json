@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "orbit",
+  "description": "An orbit.",
+  "keywords": ["orbit", "space"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["space", "satellite"]
+}

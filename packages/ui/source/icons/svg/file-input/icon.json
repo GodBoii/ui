@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-input",
+  "description": "Brings something into a file.",
+  "keywords": ["file input", "import", "enter"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["import into file", "insert"]
+}

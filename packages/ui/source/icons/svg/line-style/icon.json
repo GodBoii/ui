@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "line-style",
+  "description": "Styles of a line.",
+  "keywords": ["line style", "dashed", "dotted"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["border style", "stroke style"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-dashed-bottom",
+  "description": "A box with a dashed bottom edge.",
+  "keywords": ["square dashed bottom", "placeholder", "drop"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["open bottom", "placeholder"]
+}

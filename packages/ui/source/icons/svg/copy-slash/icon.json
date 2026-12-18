@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "copy-slash",
+  "description": "Copying is not allowed.",
+  "keywords": ["copy slash", "no copy"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["copy disabled", "protected"]
+}

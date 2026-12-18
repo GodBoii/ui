@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-dashed-top-solid",
+  "description": "A box with a solid top edge.",
+  "keywords": ["square dashed top solid", "header", "placeholder"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["top section", "placeholder"]
+}

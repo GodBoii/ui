@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "waves-ladder",
+  "description": "A pool ladder.",
+  "keywords": ["waves ladder", "swimming pool"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["swimming pool", "pool"]
+}

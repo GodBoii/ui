@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-chart-line",
+  "description": "A file of a line chart.",
+  "keywords": ["file chart line", "report", "trend"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["trend report", "analytics"]
+}

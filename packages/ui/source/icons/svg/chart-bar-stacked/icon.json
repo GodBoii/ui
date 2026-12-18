@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-bar-stacked",
+  "description": "A bar chart of parts.",
+  "keywords": ["chart bar stacked", "parts", "breakdown"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["breakdown", "composition"]
+}

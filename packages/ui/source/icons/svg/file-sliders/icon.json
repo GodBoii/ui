@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-sliders",
+  "description": "Adjusts a file.",
+  "keywords": ["file sliders", "settings", "adjust"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["file options", "adjust"]
+}

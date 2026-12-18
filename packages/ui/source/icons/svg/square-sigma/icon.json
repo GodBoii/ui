@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-sigma",
+  "description": "A sum in a square.",
+  "keywords": ["square sigma", "sum", "math"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["sum", "total"]
+}

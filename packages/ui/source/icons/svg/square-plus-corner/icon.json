@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-plus-corner",
+  "description": "Adds to a box.",
+  "keywords": ["square plus corner", "add", "new"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["add item", "new box"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-filter-plus",
+  "description": "Adds a filter.",
+  "keywords": ["list filter plus", "filter", "add"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["add filter", "refine"]
+}

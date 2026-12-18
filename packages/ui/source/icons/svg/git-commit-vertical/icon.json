@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "git-commit-vertical",
+  "description": "A commit in a vertical history.",
+  "keywords": ["git commit vertical", "commit", "history"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["commit", "history"]
+}

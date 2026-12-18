@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "zodiac-virgo",
+  "description": "The maiden, sign of the zodiac.",
+  "keywords": ["zodiac virgo", "astrology", "horoscope", "maiden"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["horoscope", "star sign"]
+}

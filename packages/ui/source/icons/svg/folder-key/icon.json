@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-key",
+  "description": "A folder of keys.",
+  "keywords": ["folder key", "secrets", "protected"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["secrets", "protected folder"]
+}

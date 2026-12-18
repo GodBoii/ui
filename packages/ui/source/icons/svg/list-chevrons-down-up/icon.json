@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-chevrons-down-up",
+  "description": "Collapses a list.",
+  "keywords": ["list chevrons down up", "collapse", "fold"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["collapse all", "fold list"]
+}

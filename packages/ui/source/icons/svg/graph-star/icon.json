@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "graph-star",
+  "description": "A star of linked points.",
+  "keywords": ["graph star", "network"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["network", "connections"]
+}

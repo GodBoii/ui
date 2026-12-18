@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "table-cells-split",
+  "description": "Splits a cell.",
+  "keywords": ["table cells split", "divide", "separate"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["split cell", "divide"]
+}

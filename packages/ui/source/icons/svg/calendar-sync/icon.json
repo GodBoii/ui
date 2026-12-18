@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "calendar-sync",
+  "description": "Syncs a calendar.",
+  "keywords": ["calendar sync", "refresh", "update"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["sync calendar", "refresh events"]
+}

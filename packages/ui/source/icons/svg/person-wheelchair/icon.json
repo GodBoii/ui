@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "person-wheelchair",
+  "description": "A person in a wheelchair.",
+  "keywords": ["person wheelchair", "accessible", "disability"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["accessible entrance", "accessibility"]
+}

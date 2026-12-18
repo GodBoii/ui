@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "touchpad-off",
+  "description": "Touchpad turned off.",
+  "keywords": ["touchpad off", "trackpad off"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["disable trackpad", "touchpad off"]
+}

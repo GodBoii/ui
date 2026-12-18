@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "air-vent",
+  "description": "Air from a vent.",
+  "keywords": ["air vent", "air conditioning"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["air conditioning", "ventilation"]
+}

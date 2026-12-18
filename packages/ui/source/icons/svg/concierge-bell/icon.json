@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "concierge-bell",
+  "description": "A desk bell.",
+  "keywords": ["concierge bell", "service"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["service", "reception"]
+}

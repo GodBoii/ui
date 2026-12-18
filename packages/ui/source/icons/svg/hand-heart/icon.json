@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hand-heart",
+  "description": "A hand that gives with care.",
+  "keywords": ["hand heart", "charity"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["charity", "care"]
+}

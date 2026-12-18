@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-symlink",
+  "description": "A link to a file.",
+  "keywords": ["file symlink", "shortcut", "alias"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["shortcut", "linked file"]
+}

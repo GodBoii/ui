@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "fingerprint-pattern",
+  "description": "A fingerprint.",
+  "keywords": ["fingerprint pattern", "biometrics"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["biometrics", "identity"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-dot-dashed",
+  "description": "A point in a dashed circle.",
+  "keywords": ["circle dot dashed", "pending", "target"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["pending state", "in progress"]
+}

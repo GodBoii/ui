@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "search-code",
+  "description": "Searches code.",
+  "keywords": ["search code", "find in code"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["find in code", "search source"]
+}

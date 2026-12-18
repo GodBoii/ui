@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "lambda",
+  "description": "The letter lambda.",
+  "keywords": ["lambda", "function", "math"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["function", "serverless"]
+}

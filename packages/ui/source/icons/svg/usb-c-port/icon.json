@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "usb-c-port",
+  "description": "A USB-C port.",
+  "keywords": ["usb c port", "port"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["port", "charging"]
+}

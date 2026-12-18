@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-stack",
+  "description": "A stack of files.",
+  "keywords": ["file stack", "documents", "copies"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["many files", "batch"]
+}

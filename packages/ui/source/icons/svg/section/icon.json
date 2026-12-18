@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "section",
+  "description": "A section sign.",
+  "keywords": ["section", "section"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["section", "law"]
+}

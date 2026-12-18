@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-video",
+  "description": "A video playlist.",
+  "keywords": ["list video", "playlist", "queue"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["video playlist", "up next"]
+}

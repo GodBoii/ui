@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-collapse",
+  "description": "Collapses items of a list.",
+  "keywords": ["list collapse", "fold", "outline"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["collapse items", "outline"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-chevrons-left",
+  "description": "Goes far left, in a circle.",
+  "keywords": ["circle chevrons left", "back", "first"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["first page", "rewind"]
+}

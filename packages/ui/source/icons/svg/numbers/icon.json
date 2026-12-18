@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "numbers",
+  "description": "Numbers.",
+  "keywords": ["numbers", "digits"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["digits", "numeric"]
+}

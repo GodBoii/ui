@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "text-pen",
+  "description": "Writes text.",
+  "keywords": ["text pen", "write", "edit"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["write", "edit text"]
+}

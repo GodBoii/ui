@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "calendar-cog",
+  "description": "Calendar settings.",
+  "keywords": ["calendar cog", "settings", "preferences"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["calendar settings", "availability"]
+}

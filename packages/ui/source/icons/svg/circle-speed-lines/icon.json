@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-speed-lines",
+  "description": "A fast moving ball.",
+  "keywords": ["circle speed lines", "fast", "motion"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["speed", "quick"]
+}

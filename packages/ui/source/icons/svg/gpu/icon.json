@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "gpu",
+  "description": "A graphics card.",
+  "keywords": ["gpu", "graphics card"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["graphics card", "hardware"]
+}

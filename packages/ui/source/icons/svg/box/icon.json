@@ -4,6 +4,6 @@
   "description": "Represents a package or an object.",
   "keywords": ["box", "package"],
   "categories": ["objects"],
-  "aliases": [],
+  "aliases": ["package"],
   "useCases": ["package"]
 }

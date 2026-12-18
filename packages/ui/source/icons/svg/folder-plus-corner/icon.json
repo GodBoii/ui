@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-plus-corner",
+  "description": "Adds a folder.",
+  "keywords": ["folder plus corner", "new folder", "create"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["new folder", "create directory"]
+}

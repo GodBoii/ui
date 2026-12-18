@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "door-stairwell",
+  "description": "A stairwell door.",
+  "keywords": ["door stairwell", "stairs"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["stairs", "emergency exit"]
+}
