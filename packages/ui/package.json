@@ -113,7 +113,6 @@
     "lexical": "^0.53.0",
     "libphonenumber-js": "^1.13.17",
     "motion": "^14.14.0",
-    "perfect-freehand": "^1.2.3",
     "react-resizable-panels": "^4.24.3",
     "shiki": "^4.6.0",
     "uqr": "^0.1.3",
