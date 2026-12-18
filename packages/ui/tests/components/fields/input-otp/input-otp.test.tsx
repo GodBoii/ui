@@ -125,6 +125,59 @@ describe('InputOTP', () => {
     expect(getSlots(container)[0]).toHaveAttribute('data-active')
   })
 
+  it('moves between the slots with the arrow keys, Home, and End', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<InputOTP label="Code" length={4} defaultValue="123" />)
+    const active = () => getSlots(container).findIndex((slot) => slot.hasAttribute('data-active'))
+
+    await user.click(screen.getByRole('textbox', { name: 'Code' }))
+    expect(active()).toBe(3)
+
+    await user.keyboard('{ArrowLeft}{ArrowLeft}')
+    expect(active()).toBe(1)
+
+    await user.keyboard('{Home}')
+    expect(active()).toBe(0)
+
+    await user.keyboard('{End}')
+    expect(active()).toBe(3)
+  })
+
+  it('replaces the character of the active slot', async () => {
+    const user = userEvent.setup()
+    render(<InputOTP label="Code" length={4} defaultValue="123" />)
+    const input = screen.getByRole('textbox', { name: 'Code' })
+
+    await user.click(input)
+    await user.keyboard('{ArrowLeft}{ArrowLeft}9')
+
+    expect(input).toHaveValue('193')
+  })
+
+  it('refuses a pasted code that does not match as a whole', async () => {
+    const user = userEvent.setup()
+    render(<InputOTP label="Code" length={6} />)
+    const input = screen.getByRole('textbox', { name: 'Code' })
+
+    await user.click(input)
+    await user.paste('12 34')
+    expect(input).toHaveValue('')
+
+    await user.paste('123456')
+    expect(input).toHaveValue('123456')
+  })
+
+  it('calls onComplete once, when the code gets to its length', async () => {
+    const user = userEvent.setup()
+    const onComplete = vi.fn()
+    render(<InputOTP label="Code" length={3} onComplete={onComplete} />)
+
+    await user.type(screen.getByRole('textbox', { name: 'Code' }), '123{Backspace}3')
+
+    expect(onComplete).toHaveBeenCalledTimes(2)
+    expect(onComplete).toHaveBeenLastCalledWith('123')
+  })
+
   it('does not accept typing when disabled', async () => {
     const user = userEvent.setup()
     render(<InputOTP label="Code" disabled />)
