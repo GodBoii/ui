@@ -32,7 +32,8 @@ function Block({
   return (
     <Card className="wall__card">
       <Card.Header>
-        <Card.Title>{title}</Card.Title>
+        {/* Sample content, not a section of the page: it stays out of the outline. */}
+        <Card.Title as="p">{title}</Card.Title>
         <Card.Description>{description}</Card.Description>
       </Card.Header>
       <Card.Content className="wall__content">{children}</Card.Content>
