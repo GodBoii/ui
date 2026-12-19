@@ -1,0 +1,50 @@
+---
+title: Section rail
+description: Vertical dot navigator for jumping between sections with a hover preview card.
+tags: [rail, navigator, pager, minimap, dots, sections, chat]
+---
+
+## Usage
+
+```tsx
+import { SectionRail } from '@dotm4x/ui'
+
+const sections = [
+  { id: 'intro', label: 'Introduction', description: 'Overview of the topic.', meta: '10:00 AM' },
+  { id: 'setup', label: 'Setup', description: 'Install and configure.', meta: '10:02 AM' },
+  { id: 'summary', label: 'Summary', description: 'Key takeaways.', meta: '10:05 AM' },
+]
+
+export function Example() {
+  return <SectionRail aria-label="Sections" items={sections} />
+}
+```
+
+Use a section rail alongside long chats, markdown documents, or multi-section pages so people can jump directly to any section and preview its contents on hover or focus.
+
+## Examples
+
+### Default
+
+Hover or focus any dot to reveal its preview card, or click to make it active.
+
+<Demo name="default" />
+
+### Start side
+
+Use `side="start"` when the rail sits along the trailing edge so the preview card opens inward.
+
+<Demo name="startSide" />
+
+### With content sections
+
+Pair `activeId` and `onSelect` to drive any list of steps, turns, or document sections. Use `formatCount` to customize the footer counter.
+
+<Demo name="withSections" />
+
+## Accessibility
+
+- Renders a `<nav>` landmark with a customizable `aria-label`.
+- Marks the active dot with `aria-current="true"`.
+- Supports keyboard navigation with `ArrowUp`, `ArrowDown`, `Home`, and `End`.
+- Respects `prefers-reduced-motion: reduce`.
