@@ -6,7 +6,7 @@ const meta = {
   title: 'Layout/Split',
   component: Split,
   tags: ['autodocs'],
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'centered' },
   args: { sideWidth: '10rem' },
 } satisfies Meta<typeof Split>
 

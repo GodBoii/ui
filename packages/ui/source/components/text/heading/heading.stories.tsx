@@ -6,7 +6,7 @@ const meta = {
   title: 'Text/Heading',
   component: Heading,
   tags: ['autodocs'],
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'centered' },
   args: { children: 'A heading' },
 } satisfies Meta<typeof Heading>
 

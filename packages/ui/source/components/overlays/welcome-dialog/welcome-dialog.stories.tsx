@@ -6,6 +6,7 @@ const meta = {
   title: 'Components/Welcome Dialog',
   component: WelcomeDialog,
   tags: ['autodocs'],
+  parameters: { layout: 'centered' },
 } satisfies Meta<typeof WelcomeDialog>
 
 export default meta

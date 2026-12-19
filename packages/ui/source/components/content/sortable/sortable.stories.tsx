@@ -34,6 +34,7 @@ const meta = {
   component: Example,
   tags: ['autodocs'],
   parameters: {
+    layout: 'centered',
     docs: {
       description: {
         component:

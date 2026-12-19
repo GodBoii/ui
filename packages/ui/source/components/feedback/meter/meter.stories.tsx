@@ -7,6 +7,7 @@ const meta = {
   component: Meter,
   tags: ['autodocs'],
   parameters: {
+    layout: 'centered',
     docs: {
       description: {
         component:

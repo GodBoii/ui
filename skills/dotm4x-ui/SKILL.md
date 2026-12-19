@@ -10,7 +10,7 @@ keyboard, in light and dark, with or without motion.
 
 ## Where the truth is
 
-Do not write components, props, or values from memory: the library is in alpha and changes. Ask the
+Do not write components, props, or values from memory: the library changes across releases. Ask the
 MCP server, at `https://ui.dotm4x.com/mcp`. If it is not connected, say so and offer to add it:
 
 ```bash
