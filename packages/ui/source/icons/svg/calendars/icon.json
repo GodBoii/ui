@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "calendars",
+  "description": "Several calendars.",
+  "keywords": ["calendars", "schedules"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["schedules", "shared calendar"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-dashed-text",
+  "description": "A text placeholder.",
+  "keywords": ["square dashed text", "text box", "draft"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["text area", "draft text"]
+}

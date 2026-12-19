@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hdmi-port",
+  "description": "An HDMI port.",
+  "keywords": ["hdmi port", "port"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["port", "video"]
+}

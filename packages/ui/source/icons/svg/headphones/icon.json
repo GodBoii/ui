@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "headphones",
+  "description": "Headphones.",
+  "keywords": ["headphones", "audio"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["audio", "music"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "zodiac-capricorn",
+  "description": "The goat, sign of the zodiac.",
+  "keywords": ["zodiac capricorn", "astrology", "horoscope", "goat"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["horoscope", "star sign"]
+}

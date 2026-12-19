@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "x-line-top",
+  "description": "A cross under a line.",
+  "keywords": ["x line top", "remove"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["remove", "close"]
+}

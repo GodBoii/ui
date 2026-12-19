@@ -18,6 +18,18 @@
       transform var(--m4x-duration-base) var(--_floating-surface-easing, var(--m4x-easing-standard));
   }
 
+  /* What floats may soften what is behind it when the theme asks (--m4x-blur-floating). With none,
+     the popup keeps no extra layer, and it is always solid for people who prefer less transparency. */
+  :is(.m4x-floating-surface, .m4x-dialog, .m4x-sheet, .m4x-tooltip__content, .m4x-toast) {
+    backdrop-filter: blur(var(--m4x-blur-floating));
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    :is(.m4x-floating-surface, .m4x-dialog, .m4x-sheet, .m4x-tooltip__content, .m4x-toast) {
+      backdrop-filter: none;
+    }
+  }
+
   .m4x-floating-surface[data-starting-style],
   .m4x-floating-surface[data-ending-style] {
     opacity: 0;

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "memory-stick",
+  "description": "A memory stick.",
+  "keywords": ["memory stick", "ram"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["ram", "memory"]
+}

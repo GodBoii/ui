@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "galaxy",
+  "description": "A galaxy.",
+  "keywords": ["galaxy", "space"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["space", "stars"]
+}

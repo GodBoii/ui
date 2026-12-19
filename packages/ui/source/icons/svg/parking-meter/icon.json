@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "parking-meter",
+  "description": "A parking meter.",
+  "keywords": ["parking meter", "parking"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["parking", "pay"]
+}

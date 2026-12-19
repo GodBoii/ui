@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "text-align-justify-start",
+  "description": "Justified text that ends at the start.",
+  "keywords": ["text align justify start", "justify", "paragraph"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["justify text", "paragraph"]
+}

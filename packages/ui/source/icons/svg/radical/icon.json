@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "radical",
+  "description": "A square root.",
+  "keywords": ["radical", "root", "math"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["square root", "formula"]
+}

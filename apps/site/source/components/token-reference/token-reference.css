@@ -57,6 +57,25 @@
     background: var(--m4x-color-primary);
   }
 
+  /* The track is the widest container, 90rem, drawn at 5rem. */
+  .token__page {
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: 5rem;
+    block-size: 1.75rem;
+    padding-block: 0.25rem;
+    border: var(--m4x-border-width) dashed var(--m4x-color-border);
+    border-radius: var(--m4x-radius-sm);
+  }
+
+  .token__page > span {
+    display: block;
+    max-inline-size: 100%;
+    border-radius: 1px;
+    background: var(--m4x-color-primary);
+  }
+
   .token__type {
     font-size: var(--m4x-font-size-lg);
     line-height: 1.2;

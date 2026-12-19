@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "castle",
+  "description": "A castle.",
+  "keywords": ["castle", "fortress"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["fortress", "kingdom"]
+}

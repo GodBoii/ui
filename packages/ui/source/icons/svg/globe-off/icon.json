@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "globe-off",
+  "description": "Offline.",
+  "keywords": ["globe off", "offline", "no internet"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["offline", "no connection"]
+}

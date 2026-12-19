@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "between-horizontal-end",
+  "description": "Inserts at the end of a row.",
+  "keywords": ["between horizontal end", "insert"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["insert", "append"]
+}

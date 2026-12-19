@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "case-upper",
+  "description": "Uppercase text.",
+  "keywords": ["case upper", "uppercase"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["uppercase", "text case"]
+}

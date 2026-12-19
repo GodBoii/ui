@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-archive",
+  "description": "An archived folder.",
+  "keywords": ["folder archive", "zip", "stored"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["archived folder", "compressed folder"]
+}

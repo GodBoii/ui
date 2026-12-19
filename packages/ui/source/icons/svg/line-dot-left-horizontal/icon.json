@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "line-dot-left-horizontal",
+  "description": "A line that ends in a point on the left.",
+  "keywords": ["line dot left horizontal", "connector", "endpoint"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["connector", "timeline"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "line-height",
+  "description": "The space between lines of text.",
+  "keywords": ["line height", "leading", "spacing"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["line spacing", "leading"]
+}

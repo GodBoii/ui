@@ -17,6 +17,14 @@
     text-align: center;
   }
 
+  .icon-gallery__swap {
+    min-inline-size: 0;
+  }
+
+  .icon-gallery__pagination {
+    justify-self: center;
+  }
+
   .icon-gallery__count {
     margin: 0;
     color: var(--m4x-color-text-muted);

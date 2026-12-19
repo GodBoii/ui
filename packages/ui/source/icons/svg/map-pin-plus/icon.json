@@ -4,6 +4,6 @@
   "description": "Adds a place.",
   "keywords": ["map pin plus", "location"],
   "categories": ["navigation"],
-  "aliases": [],
+  "aliases": ["map-pin-plus-inside"],
   "useCases": []
 }

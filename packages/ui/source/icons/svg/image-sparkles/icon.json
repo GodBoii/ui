@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "image-sparkles",
+  "description": "A generated image.",
+  "keywords": ["image sparkles", "ai image", "enhance"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["generate image", "enhance"]
+}

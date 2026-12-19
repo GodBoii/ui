@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "table-columns-split",
+  "description": "Splits columns.",
+  "keywords": ["table columns split", "divide", "columns"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["split columns", "separate"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shelving-unit",
+  "description": "Shelves.",
+  "keywords": ["shelving unit", "storage"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["storage", "shelf"]
+}

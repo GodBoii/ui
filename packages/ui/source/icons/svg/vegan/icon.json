@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "vegan",
+  "description": "Vegan.",
+  "keywords": ["vegan", "plant based"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["plant based", "vegan"]
+}

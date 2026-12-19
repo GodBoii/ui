@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "git-pull-request-draft",
+  "description": "A draft change request.",
+  "keywords": ["git pull request draft", "work in progress"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["draft pull request", "work in progress"]
+}

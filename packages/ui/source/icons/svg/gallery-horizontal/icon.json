@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "gallery-horizontal",
+  "description": "A gallery that scrolls sideways.",
+  "keywords": ["gallery horizontal", "carousel"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["carousel", "slides"]
+}

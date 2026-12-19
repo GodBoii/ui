@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "calendar-plus-2",
+  "description": "Adds an event.",
+  "keywords": ["calendar plus 2", "new event", "add"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["new event", "schedule"]
+}

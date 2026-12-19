@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "git-merge-conflict",
+  "description": "Branches that cannot merge.",
+  "keywords": ["git merge conflict", "conflict", "merge"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["merge conflict", "resolve"]
+}

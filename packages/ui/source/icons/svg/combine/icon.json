@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "combine",
+  "description": "Combines items.",
+  "keywords": ["combine", "merge"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["merge", "group"]
+}

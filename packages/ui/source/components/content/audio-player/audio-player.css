@@ -48,6 +48,24 @@
     text-decoration-color: var(--m4x-color-primary);
     border-radius: var(--m4x-radius-md);
     cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .m4x-audio-player__wave {
+    display: block;
+  }
+
+  /* The part that has played is the same wave in its own color, shown up to the current time. */
+  .m4x-audio-player__played {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 0;
+    overflow: hidden;
+    pointer-events: none;
   }
 
   .m4x-audio-player__waveform:focus-visible {

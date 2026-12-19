@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-output",
+  "description": "Moves something out of a folder.",
+  "keywords": ["folder output", "export", "move out"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["move out of folder", "export"]
+}

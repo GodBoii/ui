@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cuboid",
+  "description": "A cuboid.",
+  "keywords": ["cuboid", "box"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["box", "3d"]
+}

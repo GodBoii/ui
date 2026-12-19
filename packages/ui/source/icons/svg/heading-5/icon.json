@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "heading-5",
+  "description": "A heading of level five.",
+  "keywords": ["heading 5", "heading"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["heading", "title"]
+}

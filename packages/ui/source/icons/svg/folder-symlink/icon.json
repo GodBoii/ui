@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-symlink",
+  "description": "A link to a folder.",
+  "keywords": ["folder symlink", "shortcut", "alias"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["shortcut", "linked folder"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "test-tube-diagonal",
+  "description": "A tilted test tube.",
+  "keywords": ["test tube diagonal", "lab"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["lab", "experiment"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "webhook",
+  "description": "A webhook.",
+  "keywords": ["webhook", "webhook"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["webhook", "integration"]
+}

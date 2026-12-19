@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "calendar-fold",
+  "description": "A calendar page turning.",
+  "keywords": ["calendar fold", "page", "date"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["next page", "date"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "search-slash",
+  "description": "Search turned off.",
+  "keywords": ["search slash", "no results"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["no results", "search disabled"]
+}

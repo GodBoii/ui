@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "type-outline",
+  "description": "Text type in outline.",
+  "keywords": ["type outline", "outline text"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["outline text", "font"]
+}

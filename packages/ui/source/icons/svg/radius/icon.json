@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "radius",
+  "description": "A radius.",
+  "keywords": ["radius", "radius"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["radius", "size"]
+}

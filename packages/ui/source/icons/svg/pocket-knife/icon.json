@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pocket-knife",
+  "description": "A pocket knife.",
+  "keywords": ["pocket knife", "tool"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["tool", "camping"]
+}

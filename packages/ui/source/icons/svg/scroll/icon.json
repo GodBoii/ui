@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "scroll",
+  "description": "A scroll.",
+  "keywords": ["scroll", "document"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["document", "history"]
+}

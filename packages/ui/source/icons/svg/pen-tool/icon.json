@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pen-tool",
+  "description": "A pen tool.",
+  "keywords": ["pen tool", "vector"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["vector", "bezier"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hammer-ball-peen",
+  "description": "A ball peen hammer.",
+  "keywords": ["hammer ball peen", "tool"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["tool", "repair"]
+}

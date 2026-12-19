@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cloud-backup",
+  "description": "A backup in the cloud.",
+  "keywords": ["cloud backup", "restore", "history"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["backup", "restore"]
+}

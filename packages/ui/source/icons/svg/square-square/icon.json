@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-square",
+  "description": "A box inside a box.",
+  "keywords": ["square square", "inner", "frame"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["nested box", "select object"]
+}

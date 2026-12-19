@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "image-play",
+  "description": "An animated image.",
+  "keywords": ["image play", "gif", "video"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["animated image", "gif"]
+}

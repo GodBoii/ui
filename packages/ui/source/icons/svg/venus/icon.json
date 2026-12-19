@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "venus",
+  "description": "The female symbol.",
+  "keywords": ["venus", "female"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["female", "gender"]
+}

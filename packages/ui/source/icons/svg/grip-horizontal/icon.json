@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "grip-horizontal",
+  "description": "A horizontal grip.",
+  "keywords": ["grip horizontal", "drag handle"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["drag handle", "reorder"]
+}

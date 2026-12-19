@@ -1,8 +1,8 @@
 import { googleFontUrls } from './google-fonts.ts'
 
 /**
- * A theme as the editor holds it: only the variables that differ from dotm4x/ui. Colors differ in
- * light and dark; everything else is shared by both modes.
+ * A theme as the editor holds it: only the variables that differ from dotm4x/ui. Colors, and the
+ * pictures laid over them, differ in light and dark; everything else is shared by both modes.
  */
 export interface Theme {
   name: string
@@ -19,6 +19,11 @@ const prefix = '--m4x-'
 
 export function isColorToken(token: string): boolean {
   return token.startsWith(`${prefix}color-`)
+}
+
+/** A variable that a theme says once for each mode: a color, or a picture laid over one. */
+export function isModeToken(token: string): boolean {
+  return isColorToken(token) || token.startsWith(`${prefix}image-`)
 }
 
 /** A name that is safe inside a selector and a file name. */
@@ -81,7 +86,7 @@ export function fromCss(css: string): Theme {
 
       if (isSafeValue(value)) {
         const mode = dark ? theme.dark : theme.light
-        const target = isColorToken(token) ? mode : theme.shared
+        const target = isModeToken(token) ? mode : theme.shared
         target[token] = value
       }
     }

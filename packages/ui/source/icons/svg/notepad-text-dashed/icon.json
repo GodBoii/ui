@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "notepad-text-dashed",
+  "description": "A draft notepad.",
+  "keywords": ["notepad text dashed", "draft notes"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["draft notes", "memo"]
+}

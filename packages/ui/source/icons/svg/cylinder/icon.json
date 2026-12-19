@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cylinder",
+  "description": "A cylinder.",
+  "keywords": ["cylinder", "cylinder"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["cylinder", "3d"]
+}

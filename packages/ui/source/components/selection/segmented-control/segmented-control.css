@@ -92,7 +92,6 @@
 
   .m4x-segmented-control__indicator[data-disabled] {
     background-color: var(--m4x-color-disabled);
-    opacity: 0.75;
   }
 
   .m4x-segmented-control__item {
@@ -195,7 +194,7 @@
 
   .m4x-segmented-control[data-disabled] {
     border-color: var(--m4x-color-border-disabled);
-    opacity: 0.65;
+    opacity: var(--m4x-opacity-disabled);
     cursor: not-allowed;
   }
 

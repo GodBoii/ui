@@ -1,22 +1,19 @@
-import { getStroke } from 'perfect-freehand'
-
 import type { Signature, SignatureImageOptions, SignatureStroke } from '../types.js'
+
+import { getStrokeOutline } from './stroke.js'
 
 export const padSize = { width: 600, height: 200 }
 
 /** The outline of a stroke as an SVG path. */
 export function getStrokePath(stroke: SignatureStroke, strokeWidth: number): string {
   const first = stroke[0]
-  const outline = getStroke(
-    stroke.map(([x, y, pressure]) => [x, y, pressure]),
-    {
-      size: strokeWidth,
-      thinning: 0.6,
-      // A mouse or a finger reports one pressure throughout; the speed then shapes the line.
-      simulatePressure: stroke.every((point) => point[2] === first?.[2]),
-      last: true,
-    },
-  )
+  const outline = getStrokeOutline(stroke, {
+    size: strokeWidth,
+    thinning: 0.6,
+    // A mouse or a finger reports one pressure throughout; the speed then shapes the line.
+    simulatePressure: stroke.every((point) => point[2] === first?.[2]),
+    last: true,
+  })
 
   if (outline.length === 0) {
     return ''

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "layout-template",
+  "description": "A page template.",
+  "keywords": ["layout template", "page", "blocks"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["page template", "layout"]
+}

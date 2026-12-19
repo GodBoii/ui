@@ -4,6 +4,6 @@
   "description": "Water.",
   "keywords": ["waves", "sea"],
   "categories": ["objects"],
-  "aliases": [],
+  "aliases": ["waves-horizontal"],
   "useCases": []
 }

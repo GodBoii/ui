@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-archive",
+  "description": "A compressed file.",
+  "keywords": ["file archive", "zip", "compressed"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["zip file", "download archive"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "globe-x",
+  "description": "Removes a site or a region.",
+  "keywords": ["globe x", "web", "world"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["remove website", "internet"]
+}

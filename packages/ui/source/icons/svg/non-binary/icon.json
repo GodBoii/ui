@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "non-binary",
+  "description": "The non-binary symbol.",
+  "keywords": ["non binary", "gender"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["gender", "non-binary"]
+}

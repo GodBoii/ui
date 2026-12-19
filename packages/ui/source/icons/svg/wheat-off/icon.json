@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "wheat-off",
+  "description": "Gluten free.",
+  "keywords": ["wheat off", "gluten free"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["gluten free", "allergy"]
+}

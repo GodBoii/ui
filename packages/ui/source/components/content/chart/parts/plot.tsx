@@ -1,5 +1,3 @@
-import { max, min } from 'd3-array'
-import { scaleBand, scaleLinear } from 'd3-scale'
 import {
   forwardRef,
   type ReactElement,
@@ -12,6 +10,7 @@ import {
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { chartPlotContext, useChart } from '../context.js'
+import { createBandScale, createLinearScale } from '../helpers/scales.js'
 import { readValue } from '../helpers/series.js'
 import type { ChartMargin, ChartPlotProps } from '../types.js'
 
@@ -89,12 +88,7 @@ export const ChartPlot = forwardRef<HTMLDivElement, ChartPlotProps>(function Cha
   const innerHeight = Math.max(0, height - resolvedMargin.top - resolvedMargin.bottom)
 
   const xScale = useMemo(
-    () =>
-      scaleBand<number>()
-        .domain(chart.labels.map((_, index) => index))
-        .range([0, innerWidth])
-        .paddingInner(0.3)
-        .paddingOuter(0.15),
+    () => createBandScale(chart.labels.length, innerWidth, 0.3, 0.15),
     [chart.labels, innerWidth],
   )
 
@@ -102,11 +96,9 @@ export const ChartPlot = forwardRef<HTMLDivElement, ChartPlotProps>(function Cha
     const values = chart.data
       .flatMap((datum) => chart.series.map((series) => readValue(datum, series.key)))
       .filter(isNumber)
-    const low = yDomain?.[0] ?? Math.min(0, min(values) ?? 0)
-    const high = yDomain?.[1] ?? Math.max(0, max(values) ?? 0)
-    const scale = scaleLinear()
-      .domain(low === high ? [low, low + 1] : [low, high])
-      .range([innerHeight, 0])
+    const low = yDomain?.[0] ?? values.reduce((least, value) => Math.min(least, value), 0)
+    const high = yDomain?.[1] ?? values.reduce((most, value) => Math.max(most, value), 0)
+    const scale = createLinearScale(low, low === high ? low + 1 : high, innerHeight, 0)
 
     return yDomain ? scale : scale.nice()
   }, [chart.data, chart.series, innerHeight, yDomain])

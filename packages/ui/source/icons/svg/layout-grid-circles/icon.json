@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "layout-grid-circles",
+  "description": "A grid of round items.",
+  "keywords": ["layout grid circles", "avatars", "gallery"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["avatar grid", "gallery"]
+}

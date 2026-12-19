@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pointer-off",
+  "description": "No pointer.",
+  "keywords": ["pointer off", "hide cursor"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["hide cursor", "disabled"]
+}

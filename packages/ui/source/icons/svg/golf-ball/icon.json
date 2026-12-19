@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "golf-ball",
+  "description": "A golf ball on a tee.",
+  "keywords": ["golf ball", "golf"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["golf", "sport"]
+}

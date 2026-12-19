@@ -232,6 +232,7 @@
   }
 
   .m4x-sheet__title {
+    font-family: var(--m4x-font-family-display);
     margin: 0;
     color: var(--m4x-color-text);
     font-size: var(--m4x-font-size-lg);

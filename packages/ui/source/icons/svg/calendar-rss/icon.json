@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "calendar-rss",
+  "description": "A calendar feed.",
+  "keywords": ["calendar rss", "subscribe", "feed"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["subscribe to calendar", "calendar feed"]
+}

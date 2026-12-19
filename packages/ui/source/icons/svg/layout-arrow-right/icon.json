@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "layout-arrow-right",
+  "description": "Adds a block to the right.",
+  "keywords": ["layout arrow right", "insert after", "row"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["insert after", "row"]
+}

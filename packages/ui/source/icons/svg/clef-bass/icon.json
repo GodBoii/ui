@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "clef-bass",
+  "description": "A bass clef.",
+  "keywords": ["clef bass", "music"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["music", "notation"]
+}

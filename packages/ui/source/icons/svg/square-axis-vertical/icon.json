@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-axis-vertical",
+  "description": "A box cut by a vertical axis.",
+  "keywords": ["square axis vertical", "mirror", "symmetry"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["flip horizontally", "vertical symmetry"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rotate-3d",
+  "description": "Rotates in three dimensions.",
+  "keywords": ["rotate 3d", "orbit", "turn"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["rotate model", "orbit"]
+}

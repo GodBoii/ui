@@ -45,7 +45,7 @@
   .m4x-button:disabled,
   .m4x-button[aria-disabled='true'] {
     pointer-events: none;
-    opacity: 0.5;
+    opacity: var(--m4x-opacity-disabled);
     cursor: not-allowed;
   }
 
@@ -72,28 +72,41 @@
     color: var(--m4x-color-on-danger);
   }
 
+  /* A picture laid over the fill, such as a gradient. It keeps its place when the fill changes below it. */
+  .m4x-button--primary {
+    background-image: var(--m4x-image-primary);
+  }
+
   .m4x-button--primary:hover:not(:disabled),
   .m4x-button--danger:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--_fill) 90%, transparent);
+    background-color: color-mix(in srgb, var(--_fill) 90%, transparent);
   }
 
   .m4x-button--primary:active:not(:disabled),
   .m4x-button--danger:active:not(:disabled) {
-    background: color-mix(in srgb, var(--_fill) 80%, transparent);
+    background-color: color-mix(in srgb, var(--_fill) 80%, transparent);
     box-shadow: none;
   }
 
   .m4x-button--secondary {
-    background: color-mix(in srgb, var(--m4x-color-text) 5%, transparent);
+    background: color-mix(in srgb, var(--m4x-color-text) var(--m4x-opacity-hover), transparent);
     color: var(--m4x-color-text);
   }
 
   .m4x-button--secondary:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--m4x-color-text) 8%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--m4x-color-text) calc(var(--m4x-opacity-hover) + 3%),
+      transparent
+    );
   }
 
   .m4x-button--secondary:active:not(:disabled) {
-    background: color-mix(in srgb, var(--m4x-color-text) 12%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--m4x-color-text) calc(var(--m4x-opacity-pressed) + 3%),
+      transparent
+    );
   }
 
   .m4x-button--outline {
@@ -104,11 +117,19 @@
   }
 
   .m4x-button--outline:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--m4x-color-text) 5%, var(--m4x-color-input-background));
+    background: color-mix(
+      in srgb,
+      var(--m4x-color-text) var(--m4x-opacity-hover),
+      var(--m4x-color-input-background)
+    );
   }
 
   .m4x-button--outline:active:not(:disabled) {
-    background: color-mix(in srgb, var(--m4x-color-text) 9%, var(--m4x-color-input-background));
+    background: color-mix(
+      in srgb,
+      var(--m4x-color-text) var(--m4x-opacity-pressed),
+      var(--m4x-color-input-background)
+    );
   }
 
   .m4x-button--ghost {
@@ -117,11 +138,11 @@
   }
 
   .m4x-button--ghost:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--m4x-color-text) 5%, transparent);
+    background: color-mix(in srgb, var(--m4x-color-text) var(--m4x-opacity-hover), transparent);
   }
 
   .m4x-button--ghost:active:not(:disabled) {
-    background: color-mix(in srgb, var(--m4x-color-text) 9%, transparent);
+    background: color-mix(in srgb, var(--m4x-color-text) var(--m4x-opacity-pressed), transparent);
   }
 
   /* A press nudges it down, as in shadcn/ui. */

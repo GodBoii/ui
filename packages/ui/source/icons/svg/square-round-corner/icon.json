@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-round-corner",
+  "description": "A box with a rounded corner.",
+  "keywords": ["square round corner", "radius", "border"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["corner radius", "rounded corners"]
+}

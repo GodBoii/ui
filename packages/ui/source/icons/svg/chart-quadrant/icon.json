@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-quadrant",
+  "description": "Points in four quadrants.",
+  "keywords": ["chart quadrant", "matrix", "priority"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["priority matrix", "positioning"]
+}

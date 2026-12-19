@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "summary",
+  "description": "A summary.",
+  "keywords": ["summary", "summary"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["summary", "overview"]
+}

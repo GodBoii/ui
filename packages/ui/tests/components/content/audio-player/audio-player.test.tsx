@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -8,24 +8,6 @@ import {
 } from '../../../../source/components/content/audio-player/index.js'
 import { LocaleProvider } from '../../../../source/components/content/locale-provider/index.js'
 import { useMediaPlayer } from '../../../../source/components/content/media-player/index.js'
-
-const wave = vi.hoisted(() => ({
-  create: vi.fn(),
-  destroy: vi.fn(),
-  errors: [] as (() => void)[],
-}))
-
-vi.mock('wavesurfer.js', () => ({
-  default: {
-    create: wave.create.mockImplementation(() => ({
-      destroy: wave.destroy,
-      setOptions: vi.fn(),
-      on: (_event: string, listener: () => void) => {
-        wave.errors.push(listener)
-      },
-    })),
-  },
-}))
 
 const tracks: AudioTrack[] = [
   { src: '/one.mp3', title: 'First', artist: 'Ada', duration: 61 },
@@ -46,12 +28,11 @@ describe('AudioPlayer', () => {
   beforeEach(() => {
     vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
     vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => undefined)
-    wave.errors.length = 0
   })
 
   afterEach(() => {
     vi.restoreAllMocks()
-    wave.create.mockClear()
+    vi.unstubAllGlobals()
   })
 
   it('names the region after the title and plays', async () => {
@@ -112,23 +93,34 @@ describe('AudioPlayer', () => {
     expect(screen.getByRole('button', { name: 'Repeat' })).toHaveAttribute('aria-pressed', 'true')
   })
 
-  it('draws the wave, and falls back to a bar when it cannot read the file', async () => {
+  it('draws the wave from the peaks', () => {
     // jsdom never picks a source, which a browser does as soon as it reads `src`.
     vi.spyOn(HTMLMediaElement.prototype, 'currentSrc', 'get').mockReturnValue('/one.mp3')
-    render(<AudioPlayer src="/one.mp3" peaks={[[0, 1, 0]]} />)
+    const roundRect = vi.fn()
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+      beginPath: vi.fn(),
+      closePath: vi.fn(),
+      fill: vi.fn(),
+      rect: vi.fn(),
+      roundRect,
+    } as unknown as CanvasRenderingContext2D)
+    const { container } = render(<AudioPlayer src="/one.mp3" peaks={[[0, 1, 0]]} />)
+    fireEvent.loadStart(audioElement())
+
+    expect(screen.getByRole('slider', { name: 'Seek' })).toHaveAttribute('aria-valuetext')
+    expect(container.querySelectorAll('.m4x-audio-player__wave')).toHaveLength(2)
+    expect(document.querySelector('.m4x-media__timeline')).not.toBeInTheDocument()
+  })
+
+  it('falls back to a bar when it cannot read the file', async () => {
+    vi.spyOn(HTMLMediaElement.prototype, 'currentSrc', 'get').mockReturnValue('/one.mp3')
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')))
+    render(<AudioPlayer src="/one.mp3" />)
     fireEvent.loadStart(audioElement())
 
     await vi.waitFor(() => {
-      expect(wave.create).toHaveBeenCalled()
+      expect(document.querySelector('.m4x-media__timeline')).toBeInTheDocument()
     })
-
-    expect(screen.getByRole('slider', { name: 'Seek' })).toHaveAttribute('aria-valuetext')
-
-    act(() => {
-      wave.errors.at(-1)?.()
-    })
-
-    expect(document.querySelector('.m4x-media__timeline')).toBeInTheDocument()
   })
 
   it('lets a custom control read the state', () => {

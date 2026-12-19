@@ -107,6 +107,14 @@
     min-inline-size: 0;
   }
 
+  /* A figure on a card is set on the card itself, not on a second card inside it. */
+  .wall__content .m4x-stat {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
   .wall__content {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -157,5 +165,185 @@
   .home__place span {
     color: var(--m4x-color-text-muted);
     line-height: var(--m4x-line-height-relaxed);
+  }
+}
+
+@layer m4x {
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: calc(-1 * var(--m4x-spacing-8)) 0;
+  }
+
+  .cell {
+    display: grid;
+    align-content: start;
+    gap: var(--m4x-spacing-5);
+    min-inline-size: 0;
+    padding: var(--m4x-spacing-8);
+    border-block-end: var(--_line);
+  }
+
+  .cell:nth-child(odd) {
+    border-inline-end: var(--_line);
+  }
+
+  .cell:nth-last-child(-n + 2) {
+    border-block-end: 0;
+  }
+
+  .cell--icons,
+  .cell--themes {
+    grid-column: span 4;
+  }
+
+  .cell--states,
+  .cell--keyboard {
+    grid-column: span 2;
+  }
+
+  .cell header {
+    display: grid;
+    gap: var(--m4x-spacing-2);
+  }
+
+  .cell h2 {
+    margin: 0;
+    font-size: var(--m4x-font-size-xl);
+    font-weight: var(--m4x-font-weight-semibold);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .cell h2 strong {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cell header a {
+    justify-self: start;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+  }
+
+  .cell__icons {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: var(--m4x-spacing-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (width <= 48rem) {
+    .cell__icons {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  .cell__icons li {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-md);
+    color: var(--m4x-color-text);
+  }
+
+  .cell__drawings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--m4x-spacing-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cell__drawings li {
+    display: grid;
+    gap: var(--m4x-spacing-2);
+    justify-items: center;
+  }
+
+  .cell__drawings svg {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .cell__drawings span {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-xs);
+  }
+
+  .cell__lead {
+    margin: 0;
+    color: var(--m4x-color-text-muted);
+    line-height: var(--m4x-line-height-relaxed);
+  }
+
+  .cell--themes {
+    grid-template-rows: auto 1fr;
+  }
+
+  .cell__themes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: var(--m4x-spacing-4);
+  }
+
+  /* One theme dresses this box. It paints its own background and text, since the page's are not
+     the theme's. */
+  .themed {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--m4x-spacing-4);
+    padding: var(--m4x-spacing-5);
+    border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-surface);
+    background: var(--m4x-color-surface);
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .themed header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--m4x-spacing-2);
+  }
+
+  .themed__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--m4x-spacing-2);
+  }
+
+  .themed__name {
+    margin-block-start: auto;
+    color: var(--m4x-color-text-muted);
+    font-family: var(--m4x-font-family-mono);
+    font-size: var(--m4x-font-size-xs);
+  }
+
+  .cell__command {
+    inline-size: 100%;
+  }
+
+  @media (width <= 48rem) {
+    .cell--icons,
+    .cell--themes,
+    .cell--states,
+    .cell--keyboard {
+      grid-column: 1 / -1;
+      border-inline-end: 0;
+    }
+
+    .cell:nth-last-child(-n + 2) {
+      border-block-end: var(--_line);
+    }
+
+    .cell:last-child {
+      border-block-end: 0;
+    }
   }
 }

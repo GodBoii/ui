@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "blender",
+  "description": "A blender.",
+  "keywords": ["blender", "kitchen"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["kitchen", "smoothie"]
+}

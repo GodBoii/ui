@@ -98,7 +98,7 @@
 
   .m4x-choice-grid__item:disabled {
     cursor: not-allowed;
-    opacity: 0.5;
+    opacity: var(--m4x-opacity-disabled);
   }
 
   .m4x-choice-grid__link {

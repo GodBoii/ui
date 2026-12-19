@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "credit-card-reader",
+  "description": "A card reader.",
+  "keywords": ["credit card reader", "payment terminal"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["payment terminal", "card reader"]
+}

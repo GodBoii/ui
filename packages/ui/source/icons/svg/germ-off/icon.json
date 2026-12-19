@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "germ-off",
+  "description": "No germs.",
+  "keywords": ["germ off", "sanitized"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["sanitized", "clean"]
+}

@@ -29,7 +29,7 @@ const modes = [
 ] as const
 
 // Every tile is drawn, so only these are; searching finds the rest.
-const shown = 24
+const shown = 30
 
 /** Picks the mode and one of the catalog's themes for the whole site. */
 export function Appearance(): ReactElement {

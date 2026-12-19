@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "baggage-claim",
+  "description": "A baggage belt.",
+  "keywords": ["baggage claim", "luggage"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["luggage", "airport"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "smartphone-user-round",
+  "description": "A phone account.",
+  "keywords": ["smartphone user round", "mobile profile"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["mobile profile", "user"]
+}

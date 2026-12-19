@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ticket-slash",
+  "description": "A canceled ticket.",
+  "keywords": ["ticket slash", "void", "canceled"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["canceled ticket", "void"]
+}

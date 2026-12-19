@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "clipboard-type",
+  "description": "Pastes text.",
+  "keywords": ["clipboard type", "paste text"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["paste as text", "plain text"]
+}

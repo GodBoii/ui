@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "workflow",
+  "description": "A workflow.",
+  "keywords": ["workflow", "automation"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["automation", "process"]
+}

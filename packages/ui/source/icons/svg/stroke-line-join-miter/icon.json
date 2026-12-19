@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "stroke-line-join-miter",
+  "description": "Lines that meet in a sharp corner.",
+  "keywords": ["stroke line join miter", "corner", "join"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["line join", "stroke style"]
+}

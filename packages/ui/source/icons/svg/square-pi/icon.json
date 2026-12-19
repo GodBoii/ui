@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-pi",
+  "description": "Pi in a square.",
+  "keywords": ["square pi", "math", "constant"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["math constant", "formula"]
+}

@@ -19,10 +19,38 @@
 
   .m4x-resizable__handle[aria-orientation='vertical'] {
     width: var(--m4x-border-width);
+    cursor: ew-resize;
   }
 
   .m4x-resizable__handle[aria-orientation='horizontal'] {
     height: var(--m4x-border-width);
+    cursor: ns-resize;
+  }
+
+  /* The line is thin, so the part that takes the pointer is wider than it. */
+  .m4x-resizable__handle::before {
+    content: '';
+    position: absolute;
+  }
+
+  .m4x-resizable__handle[aria-orientation='vertical']::before {
+    inset-block: 0;
+    inset-inline: calc(var(--m4x-spacing-1) * -1);
+  }
+
+  .m4x-resizable__handle[aria-orientation='horizontal']::before {
+    inset-inline: 0;
+    inset-block: calc(var(--m4x-spacing-1) * -1);
+  }
+
+  @media (pointer: coarse) {
+    .m4x-resizable__handle[aria-orientation='vertical']::before {
+      inset-inline: calc(var(--m4x-spacing-2) * -1);
+    }
+
+    .m4x-resizable__handle[aria-orientation='horizontal']::before {
+      inset-block: calc(var(--m4x-spacing-2) * -1);
+    }
   }
 
   .m4x-resizable__handle[data-separator='hover'],

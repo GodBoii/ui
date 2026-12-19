@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-square-share",
+  "description": "Shares a message.",
+  "keywords": ["message square share", "forward", "share"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["share message", "forward"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-digit",
+  "description": "A file of numbers.",
+  "keywords": ["file digit", "number", "binary"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["binary file", "numbers"]
+}

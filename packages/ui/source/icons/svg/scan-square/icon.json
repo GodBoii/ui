@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "scan-square",
+  "description": "Scans an area.",
+  "keywords": ["scan square", "capture", "focus"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["capture area", "focus"]
+}

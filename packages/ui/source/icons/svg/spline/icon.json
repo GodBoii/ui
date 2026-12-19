@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "spline",
+  "description": "A curve between points.",
+  "keywords": ["spline", "bezier"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["bezier", "curve"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "blend",
+  "description": "Two shapes that blend.",
+  "keywords": ["blend", "blend mode"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["blend mode", "mix"]
+}

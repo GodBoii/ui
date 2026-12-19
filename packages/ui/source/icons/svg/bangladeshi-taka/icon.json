@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bangladeshi-taka",
+  "description": "The Bangladeshi taka.",
+  "keywords": ["bangladeshi taka", "currency"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["currency", "money"]
+}

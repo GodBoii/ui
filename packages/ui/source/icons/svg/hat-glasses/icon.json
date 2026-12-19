@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hat-glasses",
+  "description": "A hat and glasses.",
+  "keywords": ["hat glasses", "incognito"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["incognito", "private"]
+}

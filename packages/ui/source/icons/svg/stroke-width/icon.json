@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "stroke-width",
+  "description": "The weight of a line.",
+  "keywords": ["stroke width", "thickness", "weight"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["line weight", "border width"]
+}

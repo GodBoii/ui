@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "angle",
+  "description": "An angle.",
+  "keywords": ["angle", "angle"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["angle", "geometry"]
+}

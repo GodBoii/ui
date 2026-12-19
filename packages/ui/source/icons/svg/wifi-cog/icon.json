@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "wifi-cog",
+  "description": "Wireless settings.",
+  "keywords": ["wifi cog", "network settings"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["network settings", "router"]
+}

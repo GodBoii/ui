@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cog",
+  "description": "A cog.",
+  "keywords": ["cog", "settings"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["settings", "mechanics"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "videotape",
+  "description": "A videotape.",
+  "keywords": ["videotape", "vhs"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["vhs", "cassette"]
+}

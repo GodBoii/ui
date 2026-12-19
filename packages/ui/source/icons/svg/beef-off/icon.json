@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "beef-off",
+  "description": "No meat.",
+  "keywords": ["beef off", "vegetarian"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["vegetarian", "no meat"]
+}

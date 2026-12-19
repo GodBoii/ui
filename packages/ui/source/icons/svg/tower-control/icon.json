@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "tower-control",
+  "description": "An air traffic control tower.",
+  "keywords": ["tower control", "airport"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["airport", "control"]
+}

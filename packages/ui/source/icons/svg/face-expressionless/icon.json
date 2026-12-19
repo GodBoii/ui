@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "face-expressionless",
+  "description": "A face with no expression.",
+  "keywords": ["face expressionless", "blank", "emoji"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["no reaction", "unimpressed"]
+}

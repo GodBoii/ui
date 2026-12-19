@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cloud-sync",
+  "description": "Syncs with the cloud.",
+  "keywords": ["cloud sync", "refresh", "upload"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["sync", "cloud backup"]
+}

@@ -1,6 +1,7 @@
 @layer m4x {
   body {
     background: var(--m4x-color-background);
+    background-image: var(--m4x-image-background);
     color: var(--m4x-color-text);
     line-height: var(--m4x-line-height-normal);
   }

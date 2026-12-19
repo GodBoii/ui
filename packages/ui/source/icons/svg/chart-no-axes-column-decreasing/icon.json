@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-no-axes-column-decreasing",
+  "description": "Columns that shrink.",
+  "keywords": ["chart no axes column decreasing", "decline", "bars"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["decline", "falling numbers"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "fishing-rod",
+  "description": "A fishing rod.",
+  "keywords": ["fishing rod", "fishing"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["fishing", "hobby"]
+}

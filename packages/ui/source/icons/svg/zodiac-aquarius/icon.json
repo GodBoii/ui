@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "zodiac-aquarius",
+  "description": "The water bearer, sign of the zodiac.",
+  "keywords": ["zodiac aquarius", "astrology", "horoscope", "water bearer"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["horoscope", "star sign"]
+}

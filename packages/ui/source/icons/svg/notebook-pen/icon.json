@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "notebook-pen",
+  "description": "Writes in a notebook.",
+  "keywords": ["notebook pen", "write notes"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["write notes", "journal"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-arrow-down-left-exit",
+  "description": "Leaves the circle, going down and left.",
+  "keywords": ["circle arrow down-left exit", "leave", "out"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["open outside", "exit"]
+}

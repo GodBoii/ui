@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "drone",
+  "description": "A drone.",
+  "keywords": ["drone", "aerial"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["aerial", "camera"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "clock-fading",
+  "description": "Time running out.",
+  "keywords": ["clock fading", "pending", "timeout"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["pending", "timeout"]
+}

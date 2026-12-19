@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mars-stroke",
+  "description": "The male symbol with a stroke.",
+  "keywords": ["mars stroke", "gender"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["gender", "transgender"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-square-code",
+  "description": "Code in a message.",
+  "keywords": ["message square code", "snippet", "chat"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["share code", "snippet"]
+}

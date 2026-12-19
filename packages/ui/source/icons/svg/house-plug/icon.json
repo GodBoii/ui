@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "house-plug",
+  "description": "Power at home.",
+  "keywords": ["house plug", "energy", "electricity"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["home energy", "electricity"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "train-high-speed",
+  "description": "A high speed train.",
+  "keywords": ["train high speed", "rail"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["rail", "fast"]
+}

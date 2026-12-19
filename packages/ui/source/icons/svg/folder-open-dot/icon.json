@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-open-dot",
+  "description": "An open folder with changes.",
+  "keywords": ["folder open dot", "modified", "unsaved"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["open folder with changes", "current folder"]
+}

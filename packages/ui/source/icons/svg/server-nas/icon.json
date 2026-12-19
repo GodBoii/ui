@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "server-nas",
+  "description": "A network storage server.",
+  "keywords": ["server nas", "nas"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["nas", "storage"]
+}

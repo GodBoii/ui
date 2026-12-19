@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "volcano",
+  "description": "A volcano.",
+  "keywords": ["volcano", "eruption"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["eruption", "nature"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "git-pull-request-closed",
+  "description": "A closed change request.",
+  "keywords": ["git pull request closed", "rejected"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["closed pull request", "declined"]
+}

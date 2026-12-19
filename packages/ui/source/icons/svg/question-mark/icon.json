@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "question-mark",
+  "description": "A question mark.",
+  "keywords": ["question mark", "help", "unknown"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["help", "unknown"]
+}

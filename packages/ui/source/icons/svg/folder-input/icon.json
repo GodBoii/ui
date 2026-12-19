@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-input",
+  "description": "Moves something into a folder.",
+  "keywords": ["folder input", "import", "move in"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["move into folder", "import"]
+}

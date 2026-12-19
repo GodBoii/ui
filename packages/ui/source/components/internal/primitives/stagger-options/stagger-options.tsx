@@ -72,12 +72,13 @@ function stagger(popup: HTMLElement): () => void {
   }
 }
 
-/** Brings the rows of the popup it sits in one after another, each time that popup opens. */
+/** Brings the rows of the popup it sits in one after another, each time that popup opens. The popup is the closest `.m4x-floating-surface` above it. */
 export function StaggerOptions(): ReactElement {
   const marker = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    const popup = marker.current?.parentElement
+    // The marker may sit in a wrapper inside the popup, as in the menubar, so look up to the surface.
+    const popup = marker.current?.closest<HTMLElement>('.m4x-floating-surface')
 
     if (!popup) {
       return undefined

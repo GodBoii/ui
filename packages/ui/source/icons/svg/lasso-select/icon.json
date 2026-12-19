@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "lasso-select",
+  "description": "Selects with a lasso.",
+  "keywords": ["lasso select", "freeform selection"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["freeform selection", "lasso"]
+}

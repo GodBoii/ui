@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "park",
+  "description": "A park bench.",
+  "keywords": ["park", "park"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["park", "outdoors"]
+}

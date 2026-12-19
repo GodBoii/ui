@@ -8,7 +8,13 @@ import {
   Popover,
   Slider,
 } from '@dotm4x/ui'
-import { isColorToken, isSafeValue, type Mode, type Theme } from '@dotm4x/ui-themes/theme'
+import {
+  isColorToken,
+  isModeToken,
+  isSafeValue,
+  type Mode,
+  type Theme,
+} from '@dotm4x/ui-themes/theme'
 import { ChevronDown, RotateCcw } from '@dotm4x/ui/icons'
 import { type ReactElement, useState } from 'react'
 
@@ -126,7 +132,7 @@ export function Variables({
   expanded?: boolean
 }): ReactElement {
   const [open, setOpen] = useState<string[]>(() => groups.slice(0, 1).map((group) => group.id))
-  const ownOf = (name: string) => (isColorToken(name) ? theme[mode] : theme.shared)[name]
+  const ownOf = (name: string) => (isModeToken(name) ? theme[mode] : theme.shared)[name]
 
   const control = (name: string, value: string) => {
     const label = tokenLabel(name)

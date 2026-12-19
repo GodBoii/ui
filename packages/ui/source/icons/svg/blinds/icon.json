@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "blinds",
+  "description": "Window blinds.",
+  "keywords": ["blinds", "window"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["window", "shade"]
+}

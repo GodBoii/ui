@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "zodiac-ophiuchus",
+  "description": "The serpent bearer, sometimes counted as a sign of the zodiac.",
+  "keywords": ["zodiac ophiuchus", "astrology", "horoscope", "serpent bearer"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["horoscope", "star sign"]
+}

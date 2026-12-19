@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "stroke-line-cap-butt",
+  "description": "A line that ends flat.",
+  "keywords": ["stroke line cap butt", "line end", "cap"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["line cap", "stroke style"]
+}

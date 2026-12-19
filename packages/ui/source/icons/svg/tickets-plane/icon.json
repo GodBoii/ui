@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "tickets-plane",
+  "description": "Plane tickets.",
+  "keywords": ["tickets plane", "flight"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["flight", "travel"]
+}

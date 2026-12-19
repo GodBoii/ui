@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "route-arrow-right",
+  "description": "A route that heads right.",
+  "keywords": ["route arrow right", "directions"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["directions", "route"]
+}

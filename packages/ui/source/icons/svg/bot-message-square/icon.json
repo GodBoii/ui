@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bot-message-square",
+  "description": "A message from an agent.",
+  "keywords": ["bot message square", "chatbot", "assistant"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["chatbot", "assistant reply"]
+}

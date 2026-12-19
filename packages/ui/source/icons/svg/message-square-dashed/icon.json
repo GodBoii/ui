@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-square-dashed",
+  "description": "A draft message.",
+  "keywords": ["message square dashed", "draft", "chat"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["draft message", "typing"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-bar-big",
+  "description": "A bar chart with wide bars.",
+  "keywords": ["chart bar big", "bars", "statistics"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["report", "comparison"]
+}

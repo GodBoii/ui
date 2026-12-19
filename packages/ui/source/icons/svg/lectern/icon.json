@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "lectern",
+  "description": "A lectern.",
+  "keywords": ["lectern", "speech"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["speech", "presentation"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "line-dot-bottom-vertical",
+  "description": "A line that ends in a point at the bottom.",
+  "keywords": ["line dot bottom vertical", "connector", "endpoint"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["connector", "timeline"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-bar-increasing",
+  "description": "Bars that grow.",
+  "keywords": ["chart bar increasing", "ranking", "growth"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["growth", "ranking"]
+}

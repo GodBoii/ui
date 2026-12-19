@@ -1,6 +1,6 @@
-import type { ScaleBand, ScaleLinear } from 'd3-scale'
 import { createContext, useContext } from 'react'
 
+import type { BandScale, LinearScale } from './helpers/scales.js'
 import type { ChartDatum, ChartMargin } from './types.js'
 
 export interface ChartSeries {
@@ -26,8 +26,8 @@ export interface ChartPlotContextValue {
   readonly registerBar: (key: string) => () => void
   readonly setActiveIndex: (index: number | null) => void
   readonly width: number
-  readonly xScale: ScaleBand<number>
-  readonly yScale: ScaleLinear<number, number>
+  readonly xScale: BandScale
+  readonly yScale: LinearScale
 }
 
 export const chartContext = createContext<ChartContextValue | null>(null)

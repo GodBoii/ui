@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-round-stethoscope",
+  "description": "A doctor.",
+  "keywords": ["user round stethoscope", "doctor", "medical"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["doctor", "health professional"]
+}

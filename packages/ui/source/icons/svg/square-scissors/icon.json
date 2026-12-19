@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-scissors",
+  "description": "Cuts, in a square.",
+  "keywords": ["square scissors", "cut", "clip"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["cut", "trim"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chevrons-left-right-ellipsis",
+  "description": "Expands hidden content.",
+  "keywords": ["chevrons left right ellipsis", "expand"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["expand", "more"]
+}

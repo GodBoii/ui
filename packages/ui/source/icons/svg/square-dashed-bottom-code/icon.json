@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-dashed-bottom-code",
+  "description": "Code in a box with a dashed bottom edge.",
+  "keywords": ["square dashed bottom code", "snippet", "embed"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["code snippet", "embed code"]
+}

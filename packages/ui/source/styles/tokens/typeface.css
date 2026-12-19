@@ -30,3 +30,10 @@
   /* Letter spacing */
   --m4x-letter-spacing-display: -0.03em;
 }
+
+/* Headings, and other large text that speaks for the page. It is the text family unless a theme says otherwise. */
+:root,
+[data-theme],
+[data-mode] {
+  --m4x-font-family-display: var(--m4x-font-family);
+}

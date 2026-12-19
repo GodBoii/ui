@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "map-pin-pen",
+  "description": "Edits a location.",
+  "keywords": ["map pin pen", "edit location"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["edit address", "change location"]
+}

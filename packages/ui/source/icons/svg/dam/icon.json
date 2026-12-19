@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "dam",
+  "description": "A dam.",
+  "keywords": ["dam", "water"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["water", "power"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "loader-pinwheel",
+  "description": "A pinwheel that spins.",
+  "keywords": ["loader pinwheel", "loading"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["loading", "processing"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-type",
+  "description": "A font file.",
+  "keywords": ["file type", "font", "text"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["font file", "typeface"]
+}

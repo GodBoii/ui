@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-star",
+  "description": "A star in a square.",
+  "keywords": ["square star", "favorite", "rating"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["featured", "favorite"]
+}

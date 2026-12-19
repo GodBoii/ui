@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-person-arms-spread",
+  "description": "A person with open arms.",
+  "keywords": ["circle person arms spread", "welcome", "accessibility"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["welcome", "accessibility"]
+}

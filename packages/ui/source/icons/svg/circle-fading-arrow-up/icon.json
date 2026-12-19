@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-fading-arrow-up",
+  "description": "Goes up while it loads.",
+  "keywords": ["circle fading arrow up", "upgrade", "progress"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["upgrading", "uploading"]
+}

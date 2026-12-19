@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "tic-tac-toe",
+  "description": "A game of tic-tac-toe.",
+  "keywords": ["tic tac toe", "game"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["game", "grid"]
+}

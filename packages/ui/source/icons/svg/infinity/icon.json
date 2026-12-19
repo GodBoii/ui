@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "infinity",
+  "description": "Without end.",
+  "keywords": ["infinity", "endless", "loop"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["unlimited", "loop"]
+}

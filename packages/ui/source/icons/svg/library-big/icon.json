@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "library-big",
+  "description": "A big library.",
+  "keywords": ["library big", "books"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["books", "collection"]
+}

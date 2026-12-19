@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "recycle",
+  "description": "Recycling.",
+  "keywords": ["recycle", "recycle"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["recycle", "environment"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "monitor-pc",
+  "description": "A desktop computer.",
+  "keywords": ["monitor pc", "desktop", "workstation"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["desktop computer", "workstation"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "wheat",
+  "description": "Wheat.",
+  "keywords": ["wheat", "grain"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["grain", "farm"]
+}

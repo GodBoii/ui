@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "link-horizontal",
+  "description": "A link.",
+  "keywords": ["link horizontal", "link"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["link", "url"]
+}

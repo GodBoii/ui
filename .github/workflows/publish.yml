@@ -92,6 +92,13 @@ jobs:
         if: steps.release.outputs.publish == 'true'
         run: pnpm --filter @dotm4x/ui build
 
+      - name: Check the package exports and types
+        if: steps.release.outputs.publish == 'true'
+        working-directory: packages/ui
+        run: |
+          npx --yes publint --strict
+          npx --yes @arethetypeswrong/cli --pack --profile esm-only
+
       - name: Publish
         if: steps.release.outputs.publish == 'true'
         working-directory: packages/ui

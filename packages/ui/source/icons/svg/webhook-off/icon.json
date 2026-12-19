@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "webhook-off",
+  "description": "Webhook turned off.",
+  "keywords": ["webhook off", "disable webhook"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["disable webhook", "integration off"]
+}

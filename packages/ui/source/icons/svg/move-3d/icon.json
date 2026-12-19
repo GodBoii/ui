@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "move-3d",
+  "description": "Moves in three dimensions.",
+  "keywords": ["move 3d", "axis", "transform"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["3D transform", "move object"]
+}

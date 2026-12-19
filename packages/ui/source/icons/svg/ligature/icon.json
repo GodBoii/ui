@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ligature",
+  "description": "A ligature.",
+  "keywords": ["ligature", "typography"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["typography", "font"]
+}

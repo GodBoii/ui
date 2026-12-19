@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest'
 
-import { contrast, decodeTheme, encodeTheme, fromCss, toCss, toThemeName } from '../source/theme.ts'
+import {
+  contrast,
+  decodeTheme,
+  encodeTheme,
+  fromCss,
+  isColorToken,
+  isModeToken,
+  toCss,
+  toThemeName,
+} from '../source/theme.ts'
 
 const theme = {
   name: 'acme',
@@ -30,5 +39,31 @@ describe('theme editor model', () => {
   it('measures contrast as WCAG does', () => {
     expect(contrast([0, 0, 0], [255, 255, 255])).toBeCloseTo(21)
     expect(contrast([119, 119, 119], [255, 255, 255])).toBeCloseTo(4.48, 1)
+  })
+})
+
+describe('variables that depend on the mode', () => {
+  it('count the pictures laid over colors with the colors, and nothing else', () => {
+    expect(isModeToken('--m4x-color-text')).toBe(true)
+    expect(isModeToken('--m4x-image-background')).toBe(true)
+    expect(isModeToken('--m4x-blur-floating')).toBe(false)
+    expect(isColorToken('--m4x-image-background')).toBe(false)
+  })
+
+  it('keep a picture for each mode when a theme goes through its stylesheet', () => {
+    const grid = {
+      name: 'grid',
+      light: { '--m4x-image-background': 'linear-gradient(red, white)' },
+      dark: { '--m4x-image-background': 'linear-gradient(black, navy)' },
+      shared: { '--m4x-blur-floating': '12px' },
+    }
+
+    expect(fromCss(toCss(grid))).toEqual(grid)
+  })
+
+  it('refuse a picture that loads an address', () => {
+    const css = "[data-theme='x'] { --m4x-image-background: url(https://example.com/a.png); }"
+
+    expect(fromCss(css).light).toEqual({})
   })
 })

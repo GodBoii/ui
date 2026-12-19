@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hand-metal",
+  "description": "A rock hand sign.",
+  "keywords": ["hand metal", "rock"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["rock", "music"]
+}

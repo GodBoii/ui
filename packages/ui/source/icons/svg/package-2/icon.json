@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "package-2",
+  "description": "A sealed package.",
+  "keywords": ["package 2", "parcel"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["parcel", "shipping"]
+}

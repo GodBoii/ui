@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-root",
+  "description": "The top folder.",
+  "keywords": ["folder root", "home", "top level"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["root directory", "top level"]
+}

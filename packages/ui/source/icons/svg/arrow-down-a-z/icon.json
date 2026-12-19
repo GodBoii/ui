@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "arrow-down-a-z",
+  "description": "Sorts letters from A to Z, down.",
+  "keywords": ["arrow down a z", "sort", "order"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["sort", "order letters"]
+}

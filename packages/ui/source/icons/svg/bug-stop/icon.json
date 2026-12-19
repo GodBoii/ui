@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bug-stop",
+  "description": "Stops a debugger.",
+  "keywords": ["bug stop", "stop debugging"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["stop debugging", "halt"]
+}

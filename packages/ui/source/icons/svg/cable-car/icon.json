@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cable-car",
+  "description": "A cable car.",
+  "keywords": ["cable car", "gondola"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["gondola", "mountain"]
+}

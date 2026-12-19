@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "dock",
+  "description": "A dock of apps.",
+  "keywords": ["dock", "taskbar"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["taskbar", "launcher"]
+}

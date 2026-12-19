@@ -72,6 +72,7 @@
 
   .m4x-switch__input:checked + .m4x-switch__track {
     background: var(--m4x-color-primary);
+    background-image: var(--m4x-image-primary);
   }
 
   .m4x-switch__control[data-dragging] .m4x-switch__track {
@@ -108,7 +109,7 @@
 
   .m4x-switch__input:disabled:checked + .m4x-switch__track {
     background: var(--m4x-color-primary);
-    opacity: 0.55;
+    opacity: var(--m4x-opacity-disabled);
   }
 
   .m4x-switch__input:disabled + .m4x-switch__track .m4x-switch__thumb {

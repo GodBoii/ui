@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "party-popper",
+  "description": "A party popper.",
+  "keywords": ["party popper", "celebrate"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["celebrate", "party"]
+}

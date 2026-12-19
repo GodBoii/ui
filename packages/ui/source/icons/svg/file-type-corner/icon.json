@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-type-corner",
+  "description": "A font file.",
+  "keywords": ["file type corner", "font", "text"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["font file", "text file"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "squares-intersect",
+  "description": "Keeps the overlap of shapes.",
+  "keywords": ["squares intersect", "boolean"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["boolean", "intersect"]
+}

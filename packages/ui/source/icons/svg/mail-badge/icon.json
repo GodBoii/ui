@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mail-badge",
+  "description": "Mail with a badge.",
+  "keywords": ["mail badge", "new mail"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["new mail", "notification"]
+}

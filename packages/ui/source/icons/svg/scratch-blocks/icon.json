@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "scratch-blocks",
+  "description": "Code blocks.",
+  "keywords": ["scratch blocks", "visual programming"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["visual programming", "blocks"]
+}

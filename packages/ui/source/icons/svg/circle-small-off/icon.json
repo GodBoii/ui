@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-small-off",
+  "description": "No small circle.",
+  "keywords": ["circle small off", "disabled", "no dot"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["hide dots", "disabled"]
+}

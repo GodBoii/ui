@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "gallery-thumbnails",
+  "description": "A gallery with thumbnails.",
+  "keywords": ["gallery thumbnails", "gallery"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["gallery", "preview"]
+}

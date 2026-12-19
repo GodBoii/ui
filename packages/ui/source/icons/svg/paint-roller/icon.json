@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "paint-roller",
+  "description": "A paint roller.",
+  "keywords": ["paint roller", "paint"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["paint", "decorate"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-chart-column-increasing",
+  "description": "A file of a growing chart.",
+  "keywords": ["file chart column increasing", "report", "growth"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["growth report", "statistics"]
+}

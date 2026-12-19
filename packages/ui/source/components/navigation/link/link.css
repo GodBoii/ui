@@ -3,7 +3,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--m4x-spacing-1);
-    color: var(--m4x-color-text);
+    color: var(--m4x-color-link);
     font-weight: var(--m4x-font-weight-medium);
     text-decoration: none;
     border-radius: var(--m4x-radius-xs);

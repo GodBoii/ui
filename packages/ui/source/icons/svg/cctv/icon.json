@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cctv",
+  "description": "A security camera.",
+  "keywords": ["cctv", "surveillance"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["surveillance", "camera"]
+}

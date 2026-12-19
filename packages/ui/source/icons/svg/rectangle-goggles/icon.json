@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rectangle-goggles",
+  "description": "Goggles.",
+  "keywords": ["rectangle goggles", "vr"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["vr", "virtual reality"]
+}

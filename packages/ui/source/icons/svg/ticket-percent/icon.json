@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ticket-percent",
+  "description": "A discount ticket.",
+  "keywords": ["ticket percent", "coupon", "discount"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["coupon", "discount"]
+}

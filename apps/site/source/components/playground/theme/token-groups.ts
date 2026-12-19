@@ -31,6 +31,8 @@ const rules: readonly [TabId, string, RegExp][] = [
   ['layout', 'Borders and focus', /--m4x-(?:border|focus)/],
   ['effects', 'Shadows', /--m4x-shadow/],
   ['effects', 'Blur', /--m4x-blur/],
+  ['effects', 'States', /--m4x-opacity/],
+  ['effects', 'Fills', /--m4x-image/],
   ['effects', 'Durations', /--m4x-duration/],
   ['effects', 'Easing', /--m4x-easing/],
   ['layout', 'Other', /./],

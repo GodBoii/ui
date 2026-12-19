@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "newspaper",
+  "description": "A newspaper.",
+  "keywords": ["newspaper", "news"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["news", "article"]
+}

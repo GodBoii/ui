@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "brain-circuit",
+  "description": "A brain with circuits.",
+  "keywords": ["brain circuit", "ai"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["ai", "neural network"]
+}

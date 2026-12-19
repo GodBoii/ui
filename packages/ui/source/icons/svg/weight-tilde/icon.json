@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "weight-tilde",
+  "description": "About this heavy.",
+  "keywords": ["weight tilde", "approximate weight"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["approximate weight", "mass"]
+}

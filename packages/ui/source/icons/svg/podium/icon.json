@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "podium",
+  "description": "A podium.",
+  "keywords": ["podium", "winners"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["winners", "ranking"]
+}

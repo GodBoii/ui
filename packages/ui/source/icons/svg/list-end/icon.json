@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "list-end",
+  "description": "Moves to the end of a list.",
+  "keywords": ["list end", "append", "last"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["add to end", "append"]
+}

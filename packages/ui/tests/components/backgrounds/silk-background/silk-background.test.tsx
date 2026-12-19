@@ -1,0 +1,34 @@
+import { render, screen } from '@testing-library/react'
+import { createRef } from 'react'
+import { describe, expect, it } from 'vitest'
+
+import { SilkBackground } from '../../../../source/components/backgrounds/silk-background/index.js'
+
+describe('SilkBackground', () => {
+  it('renders, forwards its ref, and merges the class name', () => {
+    const ref = createRef<HTMLDivElement>()
+
+    render(
+      <SilkBackground ref={ref} className="custom" data-testid="subject">
+        Content
+      </SilkBackground>,
+    )
+
+    const subject = screen.getByTestId('subject')
+
+    expect(ref.current).toBe(subject)
+    expect(subject).toHaveClass('custom')
+  })
+
+  it('unmounts without errors', () => {
+    const { unmount } = render(
+      <SilkBackground className="custom" data-testid="subject">
+        Content
+      </SilkBackground>,
+    )
+
+    expect(() => {
+      unmount()
+    }).not.toThrow()
+  })
+})

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-output",
+  "description": "Takes something out of a file.",
+  "keywords": ["file output", "export", "leave"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["export from file", "extract"]
+}

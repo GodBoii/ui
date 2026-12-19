@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-chart-pie",
+  "description": "A file of a pie chart.",
+  "keywords": ["file chart pie", "report", "share"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["report", "breakdown"]
+}

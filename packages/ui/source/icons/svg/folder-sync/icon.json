@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-sync",
+  "description": "Syncs a folder.",
+  "keywords": ["folder sync", "refresh", "update"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["sync folder", "backup"]
+}

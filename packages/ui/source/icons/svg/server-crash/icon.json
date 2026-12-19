@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "server-crash",
+  "description": "A server that crashed.",
+  "keywords": ["server crash", "outage", "error"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["outage", "server error"]
+}

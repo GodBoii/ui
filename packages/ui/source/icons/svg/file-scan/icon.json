@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-scan",
+  "description": "Scans a document.",
+  "keywords": ["file scan", "scanner", "document"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["scan document", "capture"]
+}

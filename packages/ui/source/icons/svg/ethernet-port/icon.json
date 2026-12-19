@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ethernet-port",
+  "description": "An ethernet port.",
+  "keywords": ["ethernet port", "network"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["network", "lan"]
+}

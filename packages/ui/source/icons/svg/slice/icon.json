@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "slice",
+  "description": "A slice.",
+  "keywords": ["slice", "cut"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["cut", "slice"]
+}

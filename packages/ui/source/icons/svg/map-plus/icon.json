@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "map-plus",
+  "description": "Adds a map.",
+  "keywords": ["map plus", "new map", "add place"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["new map", "add place"]
+}

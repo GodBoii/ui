@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "columns-3-cog",
+  "description": "Column settings.",
+  "keywords": ["columns 3 cog", "column settings"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["column settings", "table options"]
+}

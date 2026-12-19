@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "spline-pointer",
+  "description": "Edits a curve.",
+  "keywords": ["spline pointer", "bezier"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["bezier", "edit path"]
+}

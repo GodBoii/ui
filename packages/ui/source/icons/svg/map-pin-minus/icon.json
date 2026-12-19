@@ -4,6 +4,6 @@
   "description": "Removes a place.",
   "keywords": ["map pin minus", "location"],
   "categories": ["navigation"],
-  "aliases": [],
+  "aliases": ["map-pin-minus-inside"],
   "useCases": []
 }

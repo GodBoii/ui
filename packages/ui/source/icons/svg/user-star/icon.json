@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-star",
+  "description": "A favorite person.",
+  "keywords": ["user star", "favorite", "vip"],
+  "categories": ["account"],
+  "aliases": [],
+  "useCases": ["favorite contact", "premium member"]
+}

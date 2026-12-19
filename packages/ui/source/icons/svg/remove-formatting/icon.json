@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "remove-formatting",
+  "description": "Removes formatting.",
+  "keywords": ["remove formatting", "clear formatting"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["clear formatting", "plain text"]
+}

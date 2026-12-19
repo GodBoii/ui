@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-network",
+  "description": "A folder on a network.",
+  "keywords": ["folder network", "shared", "drive"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["network drive", "shared folder"]
+}

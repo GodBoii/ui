@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "server-cog",
+  "description": "Server settings.",
+  "keywords": ["server cog", "settings", "configure"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["server settings", "configure"]
+}

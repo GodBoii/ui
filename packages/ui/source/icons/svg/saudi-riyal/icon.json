@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "saudi-riyal",
+  "description": "The Saudi riyal.",
+  "keywords": ["saudi riyal", "currency"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["currency", "money"]
+}

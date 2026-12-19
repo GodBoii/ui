@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "vault",
+  "description": "A vault.",
+  "keywords": ["vault", "safe"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["safe", "secure"]
+}

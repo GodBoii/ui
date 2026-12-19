@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "georgian-lari",
+  "description": "The Georgian lari.",
+  "keywords": ["georgian lari", "currency"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["currency", "money"]
+}

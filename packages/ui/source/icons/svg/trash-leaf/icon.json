@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "trash-leaf",
+  "description": "Compost.",
+  "keywords": ["trash leaf", "compost"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["compost", "organic waste"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "diagram-flow-horizontal",
+  "description": "A flow from left to right.",
+  "keywords": ["diagram flow horizontal", "workflow"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["workflow", "process"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "grid-lines-vertical",
+  "description": "Vertical grid lines.",
+  "keywords": ["grid lines vertical", "guides"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["guides", "columns"]
+}

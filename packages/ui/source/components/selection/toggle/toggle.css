@@ -40,7 +40,7 @@
   .m4x-toggle:disabled,
   .m4x-toggle[data-disabled] {
     pointer-events: none;
-    opacity: 0.5;
+    opacity: var(--m4x-opacity-disabled);
     color: var(--m4x-color-text-disabled);
     cursor: not-allowed;
   }

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-chart-gantt",
+  "description": "A timeline of tasks in a square.",
+  "keywords": ["square chart gantt", "timeline", "schedule"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["project plan", "schedule"]
+}

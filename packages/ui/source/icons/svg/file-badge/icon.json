@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-badge",
+  "description": "A certified file.",
+  "keywords": ["file badge", "certificate", "verified"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["certificate", "verified document"]
+}

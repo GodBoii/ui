@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "package-pen",
+  "description": "Edits a package.",
+  "keywords": ["package pen", "edit order"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["edit order", "label"]
+}

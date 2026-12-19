@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "signal-zero",
+  "description": "No signal.",
+  "keywords": ["signal zero", "reception", "network"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["signal strength", "connection"]
+}

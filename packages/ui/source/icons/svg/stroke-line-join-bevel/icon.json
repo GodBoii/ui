@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "stroke-line-join-bevel",
+  "description": "Lines that meet in a cut corner.",
+  "keywords": ["stroke line join bevel", "corner", "join"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["line join", "stroke style"]
+}

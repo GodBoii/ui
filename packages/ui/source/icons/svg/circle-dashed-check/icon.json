@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-dashed-check",
+  "description": "A check that is not yet final.",
+  "keywords": ["circle dashed check", "pending", "draft"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["pending approval", "partly done"]
+}

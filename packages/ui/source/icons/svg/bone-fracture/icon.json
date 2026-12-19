@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bone-fracture",
+  "description": "A broken bone.",
+  "keywords": ["bone fracture", "injury"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["injury", "fracture"]
+}

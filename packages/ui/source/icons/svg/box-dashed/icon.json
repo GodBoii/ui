@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "box-dashed",
+  "description": "A box that is not packed yet.",
+  "keywords": ["box dashed", "draft package"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["draft package", "placeholder"]
+}

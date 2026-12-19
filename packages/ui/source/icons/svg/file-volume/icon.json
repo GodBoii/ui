@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-volume",
+  "description": "An audio file.",
+  "keywords": ["file volume", "sound", "audio"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["audio file", "sound"]
+}

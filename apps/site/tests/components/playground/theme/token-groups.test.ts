@@ -48,3 +48,23 @@ it('searches every tab at once', () => {
     'Layout: Corners',
   ])
 })
+
+it('puts the state layers and the pictures in the effects tab, each in a group of its own', () => {
+  expect(
+    groupTokens(['--m4x-opacity-hover', '--m4x-image-primary', '--m4x-blur-floating'], 'effects'),
+  ).toEqual([
+    { id: 'effects:Blur', title: 'Blur', names: ['--m4x-blur-floating'] },
+    { id: 'effects:States', title: 'States', names: ['--m4x-opacity-hover'] },
+    { id: 'effects:Fills', title: 'Fills', names: ['--m4x-image-primary'] },
+  ])
+})
+
+it('keeps the display family with the other families', () => {
+  expect(groupTokens(['--m4x-font-family-display'], 'typography')).toEqual([
+    {
+      id: 'typography:Families',
+      title: 'Families',
+      names: ['--m4x-font-family-display'],
+    },
+  ])
+})

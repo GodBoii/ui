@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "binoculars",
+  "description": "Binoculars.",
+  "keywords": ["binoculars", "explore"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["explore", "look"]
+}

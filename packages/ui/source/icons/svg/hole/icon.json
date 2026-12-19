@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hole",
+  "description": "A hole.",
+  "keywords": ["hole", "hole"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["hole", "opening"]
+}

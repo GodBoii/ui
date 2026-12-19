@@ -24,12 +24,14 @@
   }
 
   .m4x-quote__text {
+    font-family: var(--m4x-font-family-display);
     margin: 0;
     font-size: var(--m4x-font-size-lg);
     line-height: var(--m4x-line-height-relaxed);
   }
 
   .m4x-quote--featured .m4x-quote__text {
+    font-family: var(--m4x-font-family-display);
     font-size: var(--m4x-font-size-2xl);
     line-height: var(--m4x-line-height-tight);
   }

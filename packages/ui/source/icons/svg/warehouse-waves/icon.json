@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "warehouse-waves",
+  "description": "A warehouse by the sea.",
+  "keywords": ["warehouse waves", "port"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["port", "storage"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-key",
+  "description": "A key file.",
+  "keywords": ["file key", "certificate", "secret"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["private key", "license file"]
+}

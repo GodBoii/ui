@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shield-house",
+  "description": "A protected home.",
+  "keywords": ["shield house", "home security", "insurance"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["home security", "insurance"]
+}

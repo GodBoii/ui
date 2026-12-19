@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mic-signal",
+  "description": "A microphone with signal.",
+  "keywords": ["mic signal", "broadcast"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["broadcast", "live"]
+}

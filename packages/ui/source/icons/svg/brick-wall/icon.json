@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "brick-wall",
+  "description": "A brick wall.",
+  "keywords": ["brick wall", "wall"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["wall", "firewall"]
+}

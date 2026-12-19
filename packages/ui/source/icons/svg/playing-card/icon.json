@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "playing-card",
+  "description": "A playing card.",
+  "keywords": ["playing card", "cards"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["cards", "game"]
+}

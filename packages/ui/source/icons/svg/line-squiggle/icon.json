@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "line-squiggle",
+  "description": "A wavy line.",
+  "keywords": ["line squiggle", "wave", "scribble"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["freehand", "wave"]
+}

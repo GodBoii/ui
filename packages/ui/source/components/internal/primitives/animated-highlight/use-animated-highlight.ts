@@ -1,6 +1,8 @@
 import type { RefObject } from 'react'
 import { useEffect } from 'react'
 
+import { durationFast } from '../../../../styles/motion.js'
+
 /** Position, size, and corner radius of a highlight, relative to its container's padding box. */
 export interface HighlightBounds {
   top: number
@@ -14,7 +16,10 @@ export interface HighlightBounds {
 }
 
 export interface HighlightUpdate {
-  /** Measured target bounds. Kept while no target exists so the highlight can fade out in place. */
+  /**
+   * Measured target bounds, or null while no target exists. On null the surface keeps its last
+   * position and only fades out, so the next target appears without gliding from a stale spot.
+   */
   bounds: HighlightBounds | null
   /** Whether a valid target is currently highlighted. */
   targeted: boolean
@@ -166,6 +171,7 @@ export function useAnimatedHighlight(
     let lastTarget: HTMLElement | null = null
     let lastBounds: HighlightBounds | null = null
     let lastHasTarget = false
+    let forgetTimer: number | null = null
 
     const update = () => {
       frame = null
@@ -176,13 +182,25 @@ export function useAnimatedHighlight(
         if (lastHasTarget) {
           lastHasTarget = false
           onUpdate({
-            bounds: lastBounds,
+            bounds: null,
             targeted: false,
             skipAnimation: false,
           })
+          // A target that returns within the fade keeps gliding from the old position. After the
+          // fade, the next target jumps instead of gliding from a stale spot.
+          forgetTimer = window.setTimeout(() => {
+            forgetTimer = null
+            lastBounds = null
+            lastTarget = null
+          }, durationFast * 1000)
         }
 
         return
+      }
+
+      if (forgetTimer !== null) {
+        clearTimeout(forgetTimer)
+        forgetTimer = null
       }
 
       if (lastHasTarget && lastTarget === target && isSameBounds(lastBounds, nextBounds)) {
@@ -244,6 +262,10 @@ export function useAnimatedHighlight(
 
       if (settleTimer !== null) {
         clearTimeout(settleTimer)
+      }
+
+      if (forgetTimer !== null) {
+        clearTimeout(forgetTimer)
       }
 
       mutationObserver.disconnect()

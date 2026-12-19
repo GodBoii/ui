@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "zodiac-sagittarius",
+  "description": "The archer, sign of the zodiac.",
+  "keywords": ["zodiac sagittarius", "astrology", "horoscope", "archer"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["horoscope", "star sign"]
+}

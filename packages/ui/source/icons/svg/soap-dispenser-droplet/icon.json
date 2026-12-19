@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "soap-dispenser-droplet",
+  "description": "A soap dispenser.",
+  "keywords": ["soap dispenser droplet", "hygiene"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["hygiene", "wash"]
+}

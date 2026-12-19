@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "asterism",
+  "description": "Three stars of a section break.",
+  "keywords": ["asterism", "section break"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["section break", "note"]
+}

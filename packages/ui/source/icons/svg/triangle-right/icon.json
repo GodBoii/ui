@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "triangle-right",
+  "description": "A triangle pointing right.",
+  "keywords": ["triangle right", "play"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["play", "arrow"]
+}

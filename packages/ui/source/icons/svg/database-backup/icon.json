@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "database-backup",
+  "description": "Backs up a database.",
+  "keywords": ["database backup", "restore", "snapshot"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["backup", "restore point"]
+}

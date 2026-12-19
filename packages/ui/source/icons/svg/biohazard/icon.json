@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "biohazard",
+  "description": "A biohazard sign.",
+  "keywords": ["biohazard", "danger"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["danger", "infection"]
+}

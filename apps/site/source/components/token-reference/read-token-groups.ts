@@ -15,6 +15,8 @@ interface Group {
 }
 
 const isRole = (name: string) => name.startsWith('--m4x-color-')
+const isImage = (name: string) => name.startsWith('--m4x-image-')
+const isOpacity = (name: string) => name.startsWith('--m4x-opacity-')
 
 const groups: readonly Group[] = [
   {
@@ -29,7 +31,14 @@ const groups: readonly Group[] = [
     note: 'The raw colors the roles of the default theme point to.',
     file: 'colors.css',
     kind: 'color',
-    only: (name) => !isRole(name),
+    only: (name) => !isRole(name) && !isImage(name),
+  },
+  {
+    title: 'Pictures',
+    note: 'A gradient or a pattern laid over a color. None leaves the color as it is.',
+    file: 'colors.css',
+    kind: 'image',
+    only: isImage,
   },
   {
     title: 'Typeface',
@@ -44,12 +53,20 @@ const groups: readonly Group[] = [
     kind: 'radius',
   },
   { title: 'Spacing', note: 'The scale of gaps and padding.', file: 'spacing.css', kind: 'space' },
-  { title: 'Layout', note: 'The widths a page stops at.', file: 'layout.css', kind: 'size' },
+  { title: 'Layout', note: 'The widths a page stops at.', file: 'layout.css', kind: 'width' },
   {
     title: 'Controls and icons',
     note: 'Heights of controls and sizes of icons.',
     file: 'controls.css',
     kind: 'size',
+    only: (name) => !isOpacity(name),
+  },
+  {
+    title: 'Opacity',
+    note: 'How much of the text color a control takes on when pointed at or pressed, and how much of itself it keeps when off.',
+    file: 'controls.css',
+    kind: 'opacity',
+    only: isOpacity,
   },
   { title: 'Borders', note: 'Widths of lines.', file: 'borders.css', kind: 'border' },
   {

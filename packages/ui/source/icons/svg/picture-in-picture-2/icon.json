@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "picture-in-picture-2",
+  "description": "A picture in a picture.",
+  "keywords": ["picture in picture 2", "mini player"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["mini player", "overlay"]
+}

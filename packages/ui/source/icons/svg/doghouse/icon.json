@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "doghouse",
+  "description": "A doghouse.",
+  "keywords": ["doghouse", "pet"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["pet", "kennel"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "steering-wheel",
+  "description": "A steering wheel.",
+  "keywords": ["steering wheel", "drive"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["drive", "car"]
+}

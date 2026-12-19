@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "tool-case",
+  "description": "A tool case.",
+  "keywords": ["tool case", "tools"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["tools", "repair"]
+}

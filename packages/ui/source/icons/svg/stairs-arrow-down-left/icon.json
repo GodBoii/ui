@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "stairs-arrow-down-left",
+  "description": "Goes down the stairs.",
+  "keywords": ["stairs arrow down left", "downstairs"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["downstairs", "exit"]
+}

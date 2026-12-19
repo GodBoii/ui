@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-dashed-x-corner",
+  "description": "Removes a selection.",
+  "keywords": ["square dashed x corner", "clear selection"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["clear selection", "deselect"]
+}

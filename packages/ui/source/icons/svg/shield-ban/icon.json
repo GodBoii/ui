@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shield-ban",
+  "description": "Blocked by protection.",
+  "keywords": ["shield ban", "blocked", "firewall"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["blocked", "firewall"]
+}

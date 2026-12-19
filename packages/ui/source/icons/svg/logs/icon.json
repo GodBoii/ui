@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "logs",
+  "description": "Log lines.",
+  "keywords": ["logs", "logs"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["logs", "output"]
+}

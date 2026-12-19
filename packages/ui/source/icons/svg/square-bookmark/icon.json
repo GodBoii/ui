@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-bookmark",
+  "description": "A box with a bookmark ribbon.",
+  "keywords": ["square bookmark", "saved"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["saved item", "bookmarked page"]
+}

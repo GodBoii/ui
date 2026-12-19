@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "carets-from-axis-horizontal",
+  "description": "Spreads from a vertical axis.",
+  "keywords": ["carets from axis horizontal", "resize", "align"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["resize width", "align"]
+}

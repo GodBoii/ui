@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mouse-right",
+  "description": "The right mouse button.",
+  "keywords": ["mouse right", "click", "button"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["right click", "mouse input"]
+}

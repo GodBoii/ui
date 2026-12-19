@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "move-diagonal",
+  "description": "Moves along a diagonal.",
+  "keywords": ["move diagonal", "resize", "drag"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["resize", "move diagonally"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-round-pen",
+  "description": "Edits a profile.",
+  "keywords": ["user round pen", "edit profile"],
+  "categories": ["account"],
+  "aliases": [],
+  "useCases": ["edit profile", "rename"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "equal-approximately-not",
+  "description": "Not about equal.",
+  "keywords": ["equal approximately not", "math"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["not approximately", "compare"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "a-arrow-down",
+  "description": "Makes text smaller.",
+  "keywords": ["a arrow down", "decrease font size"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["decrease font size", "smaller text"]
+}

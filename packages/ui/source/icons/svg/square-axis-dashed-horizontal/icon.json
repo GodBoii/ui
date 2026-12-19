@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-axis-dashed-horizontal",
+  "description": "A box cut by a horizontal axis, dashed.",
+  "keywords": ["square axis dashed horizontal", "mirror", "symmetry"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["flip vertically", "horizontal symmetry"]
+}

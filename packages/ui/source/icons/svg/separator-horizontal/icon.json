@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "separator-horizontal",
+  "description": "A horizontal separator.",
+  "keywords": ["separator horizontal", "divider"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["divider", "section"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "belarusian-ruble",
+  "description": "The Belarusian ruble.",
+  "keywords": ["belarusian ruble", "currency"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["currency", "money"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hd",
+  "description": "High definition.",
+  "keywords": ["hd", "hd"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["hd", "quality"]
+}

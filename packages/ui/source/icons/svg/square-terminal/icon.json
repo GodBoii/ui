@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-terminal",
+  "description": "A command prompt in a square.",
+  "keywords": ["square terminal", "console", "shell"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["open terminal", "command line"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "tube-lotion",
+  "description": "A tube of lotion.",
+  "keywords": ["tube lotion", "cream"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["cream", "skincare"]
+}

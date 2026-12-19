@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "phi",
+  "description": "The letter phi.",
+  "keywords": ["phi", "golden ratio", "math"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["golden ratio", "formula"]
+}

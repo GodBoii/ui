@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "monitor-speaker",
+  "description": "A computer with a speaker.",
+  "keywords": ["monitor speaker", "audio", "desktop"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["sound output", "media setup"]
+}

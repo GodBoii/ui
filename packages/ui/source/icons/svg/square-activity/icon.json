@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-activity",
+  "description": "A pulse in a square.",
+  "keywords": ["square activity", "pulse", "monitor"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["health check", "live activity"]
+}

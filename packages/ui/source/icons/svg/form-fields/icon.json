@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "form-fields",
+  "description": "A form.",
+  "keywords": ["form fields", "form"],
+  "categories": ["ui"],
+  "aliases": ["form"],
+  "useCases": ["form", "inputs"]
+}

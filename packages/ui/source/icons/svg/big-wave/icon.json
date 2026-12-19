@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "big-wave",
+  "description": "A big wave.",
+  "keywords": ["big wave", "surf"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["surf", "ocean"]
+}

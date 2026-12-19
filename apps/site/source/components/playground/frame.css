@@ -2,6 +2,7 @@
   .playground-frame {
     min-block-size: 100dvh;
     background: var(--m4x-color-background);
+    background-image: var(--m4x-image-background);
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family);
   }

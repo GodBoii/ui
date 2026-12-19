@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-square-diff",
+  "description": "Comments on a change.",
+  "keywords": ["message square diff", "review", "changes"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["code review", "suggested change"]
+}

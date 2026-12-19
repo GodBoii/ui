@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "baby",
+  "description": "A baby.",
+  "keywords": ["baby", "child"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["child", "infant"]
+}

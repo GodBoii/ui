@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-dollar-sign-off",
+  "description": "No payment.",
+  "keywords": ["circle dollar sign off", "free", "no money"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["free", "no charge"]
+}

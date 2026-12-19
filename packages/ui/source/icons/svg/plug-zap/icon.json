@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "plug-zap",
+  "description": "Power from a plug.",
+  "keywords": ["plug zap", "charging"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["charging", "electricity"]
+}

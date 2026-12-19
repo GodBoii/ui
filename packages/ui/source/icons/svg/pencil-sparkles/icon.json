@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "pencil-sparkles",
+  "description": "A pencil with sparkles.",
+  "keywords": ["pencil sparkles", "ai writing"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["ai writing", "magic edit"]
+}

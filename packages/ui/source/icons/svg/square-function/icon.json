@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-function",
+  "description": "A function in a square.",
+  "keywords": ["square function", "formula", "math"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["formula", "function"]
+}

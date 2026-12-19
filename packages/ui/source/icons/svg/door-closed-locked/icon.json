@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "door-closed-locked",
+  "description": "A locked door.",
+  "keywords": ["door closed locked", "locked", "private"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["locked room", "private"]
+}

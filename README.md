@@ -12,9 +12,6 @@
 
 Components, motion, themes, and illustrations for every state.
 
-> [!WARNING]
-> dotm4x/ui is in alpha. Components, tokens, and APIs are still changing.
-
 ## Why dotm4x/ui
 
 - **Themes, not forks.** Pick one from the [catalogue](https://ui.dotm4x.com/themes) or make your own in the editor. Each has a light and a dark mode.

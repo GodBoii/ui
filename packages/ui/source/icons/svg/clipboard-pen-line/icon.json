@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "clipboard-pen-line",
+  "description": "Signs a form.",
+  "keywords": ["clipboard pen line", "sign", "form"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["sign form", "notes"]
+}

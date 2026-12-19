@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "option",
+  "description": "The option key.",
+  "keywords": ["option", "alt", "key"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["keyboard shortcut", "alt key"]
+}

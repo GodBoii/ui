@@ -78,6 +78,7 @@
     width: 100%;
     border-radius: inherit;
     background: var(--m4x-color-primary);
+    background-image: var(--m4x-image-primary);
     transition:
       inset-inline-start var(--m4x-duration-base) var(--m4x-easing-standard),
       width var(--m4x-duration-base) var(--m4x-easing-standard),
@@ -214,7 +215,7 @@
   }
 
   .m4x-slider[data-disabled] .m4x-slider__indicator {
-    opacity: 0.55;
+    opacity: var(--m4x-opacity-disabled);
   }
 
   .m4x-slider[data-disabled] .m4x-slider__thumb {

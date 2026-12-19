@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shrimp-off",
+  "description": "No shellfish.",
+  "keywords": ["shrimp off", "allergy"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["allergy", "shellfish free"]
+}

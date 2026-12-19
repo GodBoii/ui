@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "a-large-small",
+  "description": "Text in two sizes.",
+  "keywords": ["a large small", "font size"],
+  "categories": ["formatting"],
+  "aliases": [],
+  "useCases": ["font size", "text size"]
+}

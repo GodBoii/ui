@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hand-platter",
+  "description": "A hand that serves a dish.",
+  "keywords": ["hand platter", "serve"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["serve", "catering"]
+}

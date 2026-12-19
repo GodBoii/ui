@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ampersand",
+  "description": "An ampersand.",
+  "keywords": ["ampersand", "and"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["and", "typography"]
+}

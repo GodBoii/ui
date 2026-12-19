@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mic-audio-lines",
+  "description": "Recording sound.",
+  "keywords": ["mic audio lines", "voice input"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["voice input", "recording"]
+}

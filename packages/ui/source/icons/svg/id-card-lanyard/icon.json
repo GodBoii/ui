@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "id-card-lanyard",
+  "description": "An ID card on a lanyard.",
+  "keywords": ["id card lanyard", "badge"],
+  "categories": ["account"],
+  "aliases": [],
+  "useCases": ["badge", "staff"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "calendar-1",
+  "description": "A single day.",
+  "keywords": ["calendar 1", "day", "today"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["one day", "today"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "lens-concave",
+  "description": "A concave lens.",
+  "keywords": ["lens concave", "optics"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["optics", "diverging"]
+}

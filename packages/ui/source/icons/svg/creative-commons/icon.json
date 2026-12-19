@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "creative-commons",
+  "description": "Creative Commons.",
+  "keywords": ["creative commons", "license"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["license", "attribution"]
+}

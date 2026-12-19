@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "car-taxi-front",
+  "description": "The front of a taxi.",
+  "keywords": ["car taxi front", "taxi"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["taxi", "ride"]
+}

@@ -60,6 +60,19 @@ describe('PhoneInput', () => {
     expect(container.querySelector('input[name="phone"]')).toHaveValue('+14155552671')
   })
 
+  it('leaves the flags out when asked', async () => {
+    const user = userEvent.setup()
+    const { container, rerender } = render(<PhoneInput label="Phone" defaultCountry="ES" />)
+
+    expect(container.querySelector('.m4x-phone-input__flag')).toBeInTheDocument()
+
+    rerender(<PhoneInput label="Phone" defaultCountry="ES" flags={false} />)
+    await user.click(screen.getByRole('button', { name: /^Country/ }))
+    await screen.findByRole('option', { name: /Spain/ })
+
+    expect(document.querySelector('.m4x-phone-input__flag')).not.toBeInTheDocument()
+  })
+
   it('lets people delete the formatting', async () => {
     const user = userEvent.setup()
     render(<PhoneInput label="Phone" />)

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rotate-ccw-clock",
+  "description": "Turns time back.",
+  "keywords": ["rotate ccw clock", "history", "time"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["history", "restore"]
+}

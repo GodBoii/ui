@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-percent",
+  "description": "A percentage in a square.",
+  "keywords": ["square percent", "discount", "rate"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["discount", "percentage"]
+}

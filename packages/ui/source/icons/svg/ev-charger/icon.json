@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ev-charger",
+  "description": "An electric car charger.",
+  "keywords": ["ev charger", "charging station"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["charging station", "ev"]
+}

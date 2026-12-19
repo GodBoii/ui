@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bluetooth-searching",
+  "description": "Looks for Bluetooth devices.",
+  "keywords": ["bluetooth searching", "pairing"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["pairing", "search devices"]
+}

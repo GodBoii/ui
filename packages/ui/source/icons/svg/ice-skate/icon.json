@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ice-skate",
+  "description": "An ice skate.",
+  "keywords": ["ice skate", "skating"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["skating", "winter"]
+}

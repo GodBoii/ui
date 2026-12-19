@@ -4,6 +4,6 @@
   "description": "Represents source code.",
   "keywords": ["code", "developer"],
   "categories": ["development"],
-  "aliases": [],
+  "aliases": ["code-xml"],
   "useCases": ["code block"]
 }

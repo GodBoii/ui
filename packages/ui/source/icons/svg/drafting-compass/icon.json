@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "drafting-compass",
+  "description": "A drafting compass.",
+  "keywords": ["drafting compass", "design"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["design", "geometry"]
+}

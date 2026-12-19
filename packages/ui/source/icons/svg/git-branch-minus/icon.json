@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "git-branch-minus",
+  "description": "Deletes a branch.",
+  "keywords": ["git branch minus", "delete branch"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["delete branch", "prune"]
+}

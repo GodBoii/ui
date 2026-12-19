@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "person-swimming",
+  "description": "A person swimming.",
+  "keywords": ["person swimming", "pool", "swim"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["swimming pool", "swim"]
+}

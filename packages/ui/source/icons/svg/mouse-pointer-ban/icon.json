@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mouse-pointer-ban",
+  "description": "A click that is not allowed.",
+  "keywords": ["mouse pointer ban", "not allowed", "blocked"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["not allowed", "blocked action"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "book-open-check",
+  "description": "A finished book.",
+  "keywords": ["book open check", "read", "done"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["finished reading", "learned"]
+}

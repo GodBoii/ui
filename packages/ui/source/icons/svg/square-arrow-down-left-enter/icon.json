@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-arrow-down-left-enter",
+  "description": "Comes into the box, going down and left.",
+  "keywords": ["square arrow down-left enter", "enter", "in"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["move in", "import"]
+}

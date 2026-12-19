@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "vibrate",
+  "description": "A phone that vibrates.",
+  "keywords": ["vibrate", "buzz", "silent"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["vibrate mode", "silent alert"]
+}

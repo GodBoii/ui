@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "book-copy",
+  "description": "A copy of a book.",
+  "keywords": ["book copy", "duplicate", "edition"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["duplicate book", "editions"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "columns-2-plus-right",
+  "description": "Adds a column on the right.",
+  "keywords": ["columns 2 plus right", "add column"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["add column", "insert right"]
+}

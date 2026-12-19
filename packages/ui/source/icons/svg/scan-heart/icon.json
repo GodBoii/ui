@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "scan-heart",
+  "description": "Scans health.",
+  "keywords": ["scan heart", "health", "vitals"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["health check", "heart rate"]
+}

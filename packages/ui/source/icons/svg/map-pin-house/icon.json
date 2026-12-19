@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "map-pin-house",
+  "description": "A home address.",
+  "keywords": ["map pin house", "home", "address"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["home address", "residence"]
+}

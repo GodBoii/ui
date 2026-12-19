@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circuit-board",
+  "description": "A circuit board.",
+  "keywords": ["circuit board", "hardware"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["hardware", "electronics"]
+}

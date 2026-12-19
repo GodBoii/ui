@@ -4,6 +4,6 @@
   "description": "A rejected place.",
   "keywords": ["map pin x", "location"],
   "categories": ["navigation"],
-  "aliases": [],
+  "aliases": ["map-pin-x-inside"],
   "useCases": []
 }

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "boxing-glove",
+  "description": "A boxing glove.",
+  "keywords": ["boxing glove", "boxing"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["boxing", "fight"]
+}

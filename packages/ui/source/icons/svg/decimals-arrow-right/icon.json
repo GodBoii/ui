@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "decimals-arrow-right",
+  "description": "Shows more decimals.",
+  "keywords": ["decimals arrow right", "increase decimals"],
+  "categories": ["text"],
+  "aliases": [],
+  "useCases": ["increase decimals", "precision"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "spool",
+  "description": "A spool of thread.",
+  "keywords": ["spool", "sewing"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["sewing", "thread"]
+}

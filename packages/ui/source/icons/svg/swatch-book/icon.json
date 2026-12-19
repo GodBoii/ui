@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "swatch-book",
+  "description": "A book of swatches.",
+  "keywords": ["swatch book", "colors"],
+  "categories": ["theme"],
+  "aliases": [],
+  "useCases": ["colors", "palette"]
+}

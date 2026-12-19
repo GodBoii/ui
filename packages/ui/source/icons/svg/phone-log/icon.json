@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "phone-log",
+  "description": "A call log.",
+  "keywords": ["phone log", "call history"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["call history", "calls"]
+}

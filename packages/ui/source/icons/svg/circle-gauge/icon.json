@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "circle-gauge",
+  "description": "A dial in a circle.",
+  "keywords": ["circle gauge", "speed", "meter"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["performance", "speed"]
+}

@@ -166,3 +166,24 @@
   --m4x-color-shadow: rgb(0 0 0 / 12%);
   --m4x-color-shadow-strong: rgb(0 0 0 / 24%);
 }
+
+/*
+ * Roles worked out from others, so a theme gets them without saying anything. Declared where themes
+ * and modes are, or they would keep the values of the root.
+ */
+:root,
+[data-theme],
+[data-mode] {
+  --m4x-color-link: var(--m4x-color-text);
+  --m4x-color-selection: var(--m4x-color-surface-highlight);
+}
+
+/*
+ * Pictures laid over a color, such as a gradient or a pattern. Only the functions that draw one
+ * apply: a theme cannot load an address. None leaves the color as it is.
+ */
+:root,
+[data-theme='default'] {
+  --m4x-image-background: none;
+  --m4x-image-primary: none;
+}

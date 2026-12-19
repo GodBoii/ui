@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "user-round-shield",
+  "description": "A protected account.",
+  "keywords": ["user round shield", "admin", "secure"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["administrator", "protected account"]
+}

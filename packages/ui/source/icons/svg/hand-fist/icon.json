@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hand-fist",
+  "description": "A closed fist.",
+  "keywords": ["hand fist", "strength"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["strength", "solidarity"]
+}

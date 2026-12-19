@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "chart-column-big",
+  "description": "A column chart with wide columns.",
+  "keywords": ["chart column big", "columns", "statistics"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["report", "comparison"]
+}

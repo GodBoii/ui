@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mic-vocal",
+  "description": "A vocal microphone.",
+  "keywords": ["mic vocal", "sing"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["sing", "karaoke"]
+}

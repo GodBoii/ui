@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "iteration-ccw",
+  "description": "Repeats backward.",
+  "keywords": ["iteration ccw", "iteration"],
+  "categories": ["arrows"],
+  "aliases": [],
+  "useCases": ["iteration", "loop back"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "package-arrow-bend-up-left",
+  "description": "Returns a package.",
+  "keywords": ["package arrow bend up left", "return"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["return", "refund"]
+}

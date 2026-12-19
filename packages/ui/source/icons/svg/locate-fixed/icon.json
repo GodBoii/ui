@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "locate-fixed",
+  "description": "A fixed location.",
+  "keywords": ["locate fixed", "my location"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["my location", "gps"]
+}

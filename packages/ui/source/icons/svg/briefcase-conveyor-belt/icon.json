@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "briefcase-conveyor-belt",
+  "description": "Luggage on a belt.",
+  "keywords": ["briefcase conveyor belt", "baggage"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["baggage", "airport"]
+}

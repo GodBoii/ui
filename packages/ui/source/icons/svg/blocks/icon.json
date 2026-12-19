@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "blocks",
+  "description": "Building blocks.",
+  "keywords": ["blocks", "modules"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["modules", "components"]
+}

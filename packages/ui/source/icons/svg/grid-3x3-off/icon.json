@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "grid-3x3-off",
+  "description": "No grid.",
+  "keywords": ["grid 3x3 off", "hide grid"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["hide grid", "disabled"]
+}

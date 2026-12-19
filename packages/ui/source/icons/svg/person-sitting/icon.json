@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "person-sitting",
+  "description": "A person sitting.",
+  "keywords": ["person sitting", "seat", "rest"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["seated", "waiting room"]
+}

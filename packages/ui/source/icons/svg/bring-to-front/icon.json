@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "bring-to-front",
+  "description": "Brings to the front.",
+  "keywords": ["bring to front", "bring forward"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["bring forward", "arrange"]
+}

@@ -1,25 +1,35 @@
 import { forwardRef, type SyntheticEvent, useEffect, useRef, useState } from 'react'
-import WaveSurfer from 'wavesurfer.js'
-import RecordPlugin from 'wavesurfer.js/plugins/record'
 
 import { Check, Mic, MorphIcon, Pause, Trash } from '../../../icons/index.js'
 import { Button } from '../../actions/button/index.js'
 import { AudioPlayer } from '../../content/audio-player/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
+import { drawWaveform } from '../../internal/helpers/waveform.js'
 import { useMessages } from '../../internal/i18n/messages.js'
 import { formatTime } from '../../internal/primitives/media/format.js'
 import { Tooltip } from '../../overlays/tooltip/index.js'
 
+import { type Recording, startRecording } from './helpers/recorder.js'
 import { messages } from './messages.js'
 import type { VoiceRecorderProps } from './types.js'
 
 import './voice-recorder.css'
 
 interface Session {
-  record: ReturnType<typeof RecordPlugin.create>
-  wave: WaveSurfer
   /** A cancelled recording is thrown away when the recorder hands it over. */
   cancelled: boolean
+  /** Not there until the microphone has been granted. */
+  recording: Recording | undefined
+}
+
+const liveBars = {
+  gap: 2,
+  height: 32,
+  maxPeak: 1,
+  minHeight: 2,
+  normalize: true,
+  radius: 2,
+  width: 2,
 }
 
 /** Browsers record without writing the length, which a player needs to seek. */
@@ -52,6 +62,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
   const [elapsed, setElapsed] = useState(0)
   const [recording, setRecording] = useState<string | null>(null)
   const container = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
   const session = useRef<Session | null>(null)
   const seconds = useRef(0)
   const active = status === 'recording' || status === 'paused'
@@ -59,7 +70,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
   const end = () => {
     const current = session.current
     session.current = null
-    current?.wave.destroy()
+    current?.recording?.destroy()
   }
 
   useEffect(
@@ -68,7 +79,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
 
       if (current) {
         current.cancelled = true
-        current.wave.destroy()
+        current.recording?.destroy()
       }
     },
     [],
@@ -90,51 +101,64 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
       return
     }
 
-    const style = getComputedStyle(element)
-    const wave = WaveSurfer.create({
-      container: element,
-      height: 32,
-      barWidth: 2,
-      barGap: 2,
-      barRadius: 2,
-      barMinHeight: 2,
-      cursorWidth: 0,
-      interact: false,
-      waveColor: style.color,
-    })
-    const record = wave.registerPlugin(
-      RecordPlugin.create({ scrollingWaveform: true, renderRecordedAudio: false }),
-    )
-    const current: Session = { record, wave, cancelled: false }
+    const color = getComputedStyle(element).color
+    const current: Session = { cancelled: false, recording: undefined }
+    let latest: Float32Array | undefined
+    let frame = 0
     session.current = current
     seconds.current = 0
     setElapsed(0)
 
-    record.on('record-progress', (milliseconds) => {
-      seconds.current = milliseconds / 1000
-      setElapsed(seconds.current)
+    // The wave is drawn once for each animation frame, however often the sound is measured.
+    const paint = () => {
+      frame = 0
 
-      if (maxDuration !== undefined && seconds.current >= maxDuration) {
-        record.stopRecording()
+      if (canvas.current && latest) {
+        drawWaveform(canvas.current, [latest], liveBars, element.clientWidth, color)
       }
-    })
-    record.on('record-end', (blob) => {
-      if (current.cancelled) {
+    }
+
+    try {
+      const recording = await startRecording({
+        onEnd: (blob) => {
+          cancelAnimationFrame(frame)
+
+          if (current.cancelled) {
+            return
+          }
+
+          // The recorder is still working when it reports, so it is released afterwards.
+          queueMicrotask(end)
+          setStatus('idle')
+          setRecording(URL.createObjectURL(blob))
+          onRecordingComplete?.(blob, { duration: seconds.current })
+        },
+        onFrame: (loudness) => {
+          latest = loudness
+          frame ||= requestAnimationFrame(paint)
+        },
+        onProgress: (milliseconds) => {
+          seconds.current = milliseconds / 1000
+          setElapsed(seconds.current)
+
+          if (maxDuration !== undefined && seconds.current >= maxDuration) {
+            current.recording?.stop()
+          }
+        },
+      })
+
+      // The component went away while the microphone was being asked for.
+      if (session.current !== current) {
+        recording.destroy()
+
         return
       }
 
-      // The recorder is still working when it reports, so it is destroyed afterwards.
-      queueMicrotask(end)
-      setStatus('idle')
-      setRecording(URL.createObjectURL(blob))
-      onRecordingComplete?.(blob, { duration: seconds.current })
-    })
-
-    try {
-      await record.startRecording()
+      current.recording = recording
       setStatus('recording')
     } catch {
       // Refused permission and a missing microphone end the same way for people.
+      cancelAnimationFrame(frame)
       end()
       setStatus('error')
     }
@@ -218,7 +242,9 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
               </span>
             </>
           )}
-          <div ref={container} className="m4x-voice-recorder__wave" aria-hidden />
+          <div ref={container} className="m4x-voice-recorder__wave" aria-hidden>
+            {active && <canvas ref={canvas} />}
+          </div>
           {active && (
             <>
               <Tooltip content={status === 'paused' ? text.resume : text.pause}>
@@ -228,10 +254,10 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
                   aria-label={status === 'paused' ? text.resume : text.pause}
                   onClick={() => {
                     if (status === 'paused') {
-                      session.current?.record.resumeRecording()
+                      session.current?.recording?.resume()
                       setStatus('recording')
                     } else {
-                      session.current?.record.pauseRecording()
+                      session.current?.recording?.pause()
                       setStatus('paused')
                     }
                   }}
@@ -245,7 +271,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
                   size="icon-small"
                   aria-label={text.finish}
                   onClick={() => {
-                    session.current?.record.stopRecording()
+                    session.current?.recording?.stop()
                   }}
                 >
                   <Check />

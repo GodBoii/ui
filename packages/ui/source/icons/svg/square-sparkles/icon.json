@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "square-sparkles",
+  "description": "Something new or generated, in a square.",
+  "keywords": ["square sparkles", "magic", "ai"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["generate", "new"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "calendar-chevrons-left",
+  "description": "Jumps earlier in the calendar.",
+  "keywords": ["calendar chevrons left", "navigate", "month"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["previous year", "jump dates"]
+}

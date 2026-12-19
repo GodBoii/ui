@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "rectangle-circle",
+  "description": "A rectangle with a circle.",
+  "keywords": ["rectangle circle", "shape"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["shape", "toggle"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "boom-box",
+  "description": "A boom box.",
+  "keywords": ["boom box", "music"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["music", "stereo"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "diagram-flow-vertical",
+  "description": "A flow from top to bottom.",
+  "keywords": ["diagram flow vertical", "workflow"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["workflow", "process"]
+}

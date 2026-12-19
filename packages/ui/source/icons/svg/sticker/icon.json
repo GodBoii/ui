@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "sticker",
+  "description": "A sticker.",
+  "keywords": ["sticker", "sticker"],
+  "categories": ["content"],
+  "aliases": [],
+  "useCases": ["sticker", "emoji"]
+}

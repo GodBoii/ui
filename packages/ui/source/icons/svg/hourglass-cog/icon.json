@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hourglass-cog",
+  "description": "Waits for settings.",
+  "keywords": ["hourglass cog", "processing"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["processing", "setup"]
+}

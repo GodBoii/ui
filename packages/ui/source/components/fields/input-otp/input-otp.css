@@ -2,6 +2,7 @@
   .m4x-input-otp {
     --_slot-size: var(--m4x-control-size-large);
 
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--m4x-spacing-2);
@@ -9,6 +10,31 @@
     max-width: 100%;
     color: var(--m4x-color-text);
     font-family: var(--m4x-font-family-mono);
+    cursor: text;
+    user-select: none;
+  }
+
+  /* The one real input lies over the slots, so typing, pasting, and autofill keep working. */
+  .m4x-input-otp__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+    caret-color: transparent;
+    color: transparent;
+    cursor: inherit;
+    font: inherit;
+  }
+
+  .m4x-input-otp__input::selection {
+    background: transparent;
+    color: transparent;
   }
 
   .m4x-input-otp__slot {

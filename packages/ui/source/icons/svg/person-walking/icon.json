@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "person-walking",
+  "description": "A person walking.",
+  "keywords": ["person walking", "pedestrian", "walk"],
+  "categories": ["people"],
+  "aliases": [],
+  "useCases": ["walking route", "pedestrian"]
+}

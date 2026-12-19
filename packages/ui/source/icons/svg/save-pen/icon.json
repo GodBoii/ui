@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "save-pen",
+  "description": "Saves with a new name.",
+  "keywords": ["save pen", "rename", "save as"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["save as", "rename"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "columns-2-plus-left",
+  "description": "Adds a column on the left.",
+  "keywords": ["columns 2 plus left", "add column"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["add column", "insert left"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "ad",
+  "description": "An advertisement.",
+  "keywords": ["ad", "advertisement"],
+  "categories": ["commerce"],
+  "aliases": [],
+  "useCases": ["advertisement", "sponsored"]
+}

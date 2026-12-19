@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "headphone-off",
+  "description": "Headphones turned off.",
+  "keywords": ["headphone off", "audio off"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["audio off", "mute"]
+}

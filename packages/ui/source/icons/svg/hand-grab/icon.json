@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hand-grab",
+  "description": "A hand that grabs.",
+  "keywords": ["hand grab", "drag"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["drag", "grab"]
+}

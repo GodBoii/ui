@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "vector-polygon",
+  "description": "A vector polygon.",
+  "keywords": ["vector polygon", "path"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["path", "vector"]
+}

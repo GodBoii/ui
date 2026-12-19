@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "flag-triangle-right",
+  "description": "A pennant pointing right.",
+  "keywords": ["flag triangle right", "pennant"],
+  "categories": ["navigation"],
+  "aliases": [],
+  "useCases": ["pennant", "marker"]
+}

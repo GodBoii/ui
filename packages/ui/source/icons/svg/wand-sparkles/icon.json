@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "wand-sparkles",
+  "description": "A magic wand with sparkles.",
+  "keywords": ["wand sparkles", "magic"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["magic", "auto fix"]
+}

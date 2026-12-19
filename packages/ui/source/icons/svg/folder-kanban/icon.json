@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-kanban",
+  "description": "A folder of boards.",
+  "keywords": ["folder kanban", "project", "board"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["project folder", "boards"]
+}

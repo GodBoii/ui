@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "clock-x",
+  "description": "A missed time.",
+  "keywords": ["clock x", "expired", "cancel"],
+  "categories": ["time"],
+  "aliases": [],
+  "useCases": ["expired", "cancel schedule"]
+}

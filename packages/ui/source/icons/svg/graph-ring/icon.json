@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "graph-ring",
+  "description": "A ring of points.",
+  "keywords": ["graph ring", "cycle"],
+  "categories": ["charts"],
+  "aliases": [],
+  "useCases": ["cycle", "ring"]
+}

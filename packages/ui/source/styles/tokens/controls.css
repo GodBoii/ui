@@ -24,3 +24,11 @@
     --m4x-font-size-control: 1rem;
   }
 }
+
+/* How much of the text color a control takes on while pointed at or pressed, and how much of itself it keeps while off. */
+:root,
+[data-theme='default'] {
+  --m4x-opacity-hover: 5%;
+  --m4x-opacity-pressed: 9%;
+  --m4x-opacity-disabled: 50%;
+}

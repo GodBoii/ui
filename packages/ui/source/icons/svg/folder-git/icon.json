@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "folder-git",
+  "description": "A repository folder.",
+  "keywords": ["folder git", "repository", "version control"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["repository", "version control"]
+}

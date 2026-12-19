@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "message-square-dot",
+  "description": "An unread message.",
+  "keywords": ["message square dot", "unread", "notification"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["unread message", "new reply"]
+}

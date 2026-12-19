@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "layers-arrow-down",
+  "description": "Moves layers down.",
+  "keywords": ["layers arrow down", "send to back"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["send to back", "layers"]
+}

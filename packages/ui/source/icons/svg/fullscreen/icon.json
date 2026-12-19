@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "fullscreen",
+  "description": "Fills the screen.",
+  "keywords": ["fullscreen", "fullscreen"],
+  "categories": ["ui"],
+  "aliases": [],
+  "useCases": ["fullscreen", "expand"]
+}

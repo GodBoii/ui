@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "shield-keyhole",
+  "description": "A locked protection.",
+  "keywords": ["shield keyhole", "locked", "vault"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["locked", "secure"]
+}

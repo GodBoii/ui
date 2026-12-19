@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "display-port",
+  "description": "A DisplayPort socket.",
+  "keywords": ["display port", "port"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["port", "video"]
+}

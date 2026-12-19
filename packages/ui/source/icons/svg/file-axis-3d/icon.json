@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "file-axis-3d",
+  "description": "A 3D model file.",
+  "keywords": ["file axis 3d", "model", "three dimensional"],
+  "categories": ["files"],
+  "aliases": [],
+  "useCases": ["3D model", "scene file"]
+}

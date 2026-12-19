@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "heater",
+  "description": "A heater.",
+  "keywords": ["heater", "heating"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["heating", "warm"]
+}

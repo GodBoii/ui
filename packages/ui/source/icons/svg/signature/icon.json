@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "signature",
+  "description": "A signature.",
+  "keywords": ["signature", "sign"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["sign", "approve"]
+}

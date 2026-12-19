@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "iv-bag",
+  "description": "An IV bag.",
+  "keywords": ["iv bag", "infusion"],
+  "categories": ["status"],
+  "aliases": [],
+  "useCases": ["infusion", "hospital"]
+}

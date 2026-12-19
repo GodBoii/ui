@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "mirror-round",
+  "description": "A round mirror.",
+  "keywords": ["mirror round", "mirror"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["mirror", "vanity"]
+}

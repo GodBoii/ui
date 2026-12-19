@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "sixteenth-notes",
+  "description": "Sixteenth notes.",
+  "keywords": ["sixteenth notes", "music"],
+  "categories": ["communication"],
+  "aliases": [],
+  "useCases": ["music", "notes"]
+}

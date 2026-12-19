@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "cctv-off",
+  "description": "No surveillance.",
+  "keywords": ["cctv off", "camera off"],
+  "categories": ["security"],
+  "aliases": [],
+  "useCases": ["camera off", "privacy"]
+}

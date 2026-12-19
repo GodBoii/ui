@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "funnel-plus",
+  "description": "Adds a filter.",
+  "keywords": ["funnel plus", "add filter"],
+  "categories": ["actions"],
+  "aliases": [],
+  "useCases": ["add filter", "refine results"]
+}

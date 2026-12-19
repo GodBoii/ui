@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "gamepad-directional",
+  "description": "A directional pad.",
+  "keywords": ["gamepad directional", "controller"],
+  "categories": ["devices"],
+  "aliases": [],
+  "useCases": ["controller", "d-pad"]
+}

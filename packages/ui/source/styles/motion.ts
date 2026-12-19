@@ -56,6 +56,17 @@ export const springLayout = {
   damping: 35,
 } as const
 
+/**
+ * Size spring of a container that follows its content (AutoSize). It is critically damped, so it
+ * reaches the size without passing it: damping is at least 2 * sqrt(stiffness).
+ * stiffness: 450, damping: 43.
+ */
+export const springResize = {
+  type: 'spring',
+  stiffness: 450,
+  damping: 43,
+} as const
+
 /** A restrained return spring for items that settle back into their reordered slot. */
 export const dragReturnSpring = {
   bounceStiffness: 450,

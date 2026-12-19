@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "align-horizontal-distribute-center",
+  "description": "Spaces items evenly by their centers, side by side.",
+  "keywords": ["align horizontal distribute center", "distribute", "spacing"],
+  "categories": ["layout"],
+  "aliases": [],
+  "useCases": ["distribute horizontally", "even spacing"]
+}

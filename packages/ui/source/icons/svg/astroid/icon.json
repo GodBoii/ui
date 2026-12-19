@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "astroid",
+  "description": "A star with curved sides.",
+  "keywords": ["astroid", "star"],
+  "categories": ["shapes"],
+  "aliases": [],
+  "useCases": ["star", "shape"]
+}

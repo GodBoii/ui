@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "hand-truck",
+  "description": "A hand truck with a box.",
+  "keywords": ["hand truck", "delivery"],
+  "categories": ["objects"],
+  "aliases": [],
+  "useCases": ["delivery", "moving"]
+}

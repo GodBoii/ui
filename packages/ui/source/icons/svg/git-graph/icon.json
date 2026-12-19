@@ -1,0 +1,9 @@
+{
+  "$schema": "../../metadata.schema.json",
+  "name": "git-graph",
+  "description": "A history of branches.",
+  "keywords": ["git graph", "history", "branches"],
+  "categories": ["development"],
+  "aliases": [],
+  "useCases": ["commit history", "branches"]
+}
