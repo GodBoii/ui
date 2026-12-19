@@ -17,8 +17,8 @@ import {
 } from 'lexical'
 import { type ReactElement, useEffect, useId, useMemo, useRef, useState } from 'react'
 
+import { Highlight } from '../../../effects/highlight/highlight.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
 import { useRichTextContext } from '../context.js'
 import { insertRule, insertTable, setBlock } from '../helpers/commands.js'
@@ -263,7 +263,7 @@ export function SlashMenu({ className }: RichTextPartProps): ReactElement {
           role: 'presentation',
           children: (
             <>
-              <AnimatedHighlight />
+              <Highlight />
               <ul
                 aria-label={labels.slashMenu}
                 className="m4x-option-list"

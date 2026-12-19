@@ -19,8 +19,8 @@ import {
   useState,
 } from 'react'
 
+import { Highlight } from '../../effects/highlight/highlight.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 
 import type { ChoiceGridItemProps, ChoiceGridPartProps, ChoiceGridProps } from './types.js'
 
@@ -120,9 +120,9 @@ const ChoiceGridRoot = forwardRef<HTMLDivElement, ChoiceGridProps>(function Choi
         }}
       >
         {/* Own cards only: a card may hold another grid in its picture. */}
-        <AnimatedHighlight followTargetShape selector=":scope > [data-highlighted]" />
+        <Highlight followTargetShape selector=":scope > [data-highlighted]" />
         {/* The border of the chosen card travels to the next one chosen. */}
-        <AnimatedHighlight
+        <Highlight
           followTargetShape
           attributes={['aria-pressed']}
           className="m4x-choice-grid__ring"

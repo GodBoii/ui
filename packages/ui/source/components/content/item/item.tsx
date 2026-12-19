@@ -15,9 +15,9 @@ import {
 } from 'react'
 
 import { ChevronRight, ExternalLink } from '../../../icons/index.js'
+import { Highlight } from '../../effects/highlight/highlight.js'
+import { useHighlightTarget } from '../../effects/highlight/use-highlight-target.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
-import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
 
 import './item.css'
 import '../../internal/styles/mirrored.css'
@@ -229,7 +229,7 @@ const ItemSet = forwardRef<HTMLDivElement, ItemSetProps>(function ItemSet(
           highlight.handlePointerOver(event)
         }}
       >
-        <AnimatedHighlight followTargetShape />
+        <Highlight followTargetShape />
         {children}
       </div>
     </sharedHighlight.Provider>
@@ -272,7 +272,7 @@ const Group = forwardRef<HTMLDivElement, ItemGroupProps>(function ItemGroup(
         highlight.handlePointerOver(event)
       }}
     >
-      {own && <AnimatedHighlight followTargetShape />}
+      {own && <Highlight followTargetShape />}
       {children}
     </div>
   )

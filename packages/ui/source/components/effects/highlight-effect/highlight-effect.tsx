@@ -1,7 +1,7 @@
 import { forwardRef } from 'react'
 
+import { Highlight } from '../../effects/highlight/highlight.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 
 import type { HighlightEffectProps } from './types.js'
 
@@ -46,7 +46,7 @@ export const HighlightEffect = forwardRef<HTMLDivElement, HighlightEffectProps>(
           mark(event.currentTarget, event.relatedTarget)
         }}
       >
-        <AnimatedHighlight followTargetShape />
+        <Highlight followTargetShape />
         {children}
       </div>
     )

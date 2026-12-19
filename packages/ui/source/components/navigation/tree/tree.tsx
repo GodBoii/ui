@@ -12,10 +12,10 @@ import {
   useState,
 } from 'react'
 
+import { Highlight } from '../../effects/highlight/highlight.js'
+import { useHighlightTarget } from '../../effects/highlight/use-highlight-target.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
-import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
-import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { CurrentRail } from '../../internal/primitives/current-rail/current-rail.js'
 
 import { treeContext, type TreeContextValue, treeHighlightContext } from './context.js'
@@ -378,9 +378,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
         onBlurCapture={handleBlurCapture}
       >
         <CurrentRail className="m4x-tree__rail" selector="[data-current]:not([data-disabled])" />
-        {highlightEnabled ? (
-          <AnimatedHighlight className="m4x-tree__highlight" followTargetShape />
-        ) : null}
+        {highlightEnabled ? <Highlight className="m4x-tree__highlight" followTargetShape /> : null}
         <ul
           {...props}
           ref={setListRef}

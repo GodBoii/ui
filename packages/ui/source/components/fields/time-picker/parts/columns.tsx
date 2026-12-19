@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react'
 
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
+import { Highlight } from '../../../effects/highlight/highlight.js'
 import { CurrentRail } from '../../../internal/primitives/current-rail/current-rail.js'
 import { useRevealSelection } from '../helpers/reveal-selection.js'
 
@@ -18,7 +18,7 @@ export function TimeColumn({ legend, children }: TimeColumnProps): ReactElement 
     <fieldset className="m4x-time-picker__column">
       <legend className="m4x-time-picker__legend">{legend}</legend>
       <div className="m4x-time-picker__list" ref={list}>
-        <AnimatedHighlight followTargetShape />
+        <Highlight followTargetShape />
         {children}
         <CurrentRail selector="[data-selected]" />
       </div>

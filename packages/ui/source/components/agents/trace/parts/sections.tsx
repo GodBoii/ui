@@ -2,12 +2,12 @@ import { Children, forwardRef, type ReactElement, useContext, useRef } from 'rea
 
 import { Ban, Check, ChevronDown, Circle, CircleAlert, Clock } from '../../../../icons/index.js'
 import { Collapsible } from '../../../content/collapsible/collapsible.js'
+import { Highlight } from '../../../effects/highlight/highlight.js'
+import { useHighlightTarget } from '../../../effects/highlight/use-highlight-target.js'
 import { Spinner } from '../../../feedback/spinner/spinner.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
-import { useHighlightTarget } from '../../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { traceContext } from '../context.js'
 import { messages } from '../messages.js'
 import type {
@@ -139,7 +139,7 @@ export const TraceList = forwardRef<HTMLOListElement, TraceListProps>(function T
       onPointerLeave={highlight.handlePointerLeave}
       onPointerOver={highlight.handlePointerOver}
     >
-      <AnimatedHighlight followTargetShape />
+      <Highlight followTargetShape />
       <ol {...props} ref={ref} className={classNames('m4x-trace__list', className)}>
         {Children.toArray(children).map((child, index) => (
           <li key={index} className="m4x-trace__item">

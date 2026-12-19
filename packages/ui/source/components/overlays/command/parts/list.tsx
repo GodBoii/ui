@@ -2,9 +2,9 @@ import { Autocomplete as BaseAutocomplete } from '@base-ui/react/autocomplete'
 import { forwardRef, Fragment } from 'react'
 
 import { Shortcut } from '../../../content/shortcut/shortcut.js'
+import { Highlight } from '../../../effects/highlight/highlight.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useCommandContext } from '../context.js'
 import { isCommandGroup } from '../helpers/filter.js'
 import { messages } from '../messages.js'
@@ -58,7 +58,7 @@ export const CommandList = forwardRef<HTMLDivElement, CommandListProps>(function
 
   return (
     <div className="m4x-command__list-frame">
-      <AnimatedHighlight />
+      <Highlight />
       <BaseAutocomplete.List
         ref={ref}
         aria-label={text.commands}

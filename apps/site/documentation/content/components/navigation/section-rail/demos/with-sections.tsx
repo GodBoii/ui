@@ -1,4 +1,12 @@
-import { Inline, SectionRail, type SectionRailItem, Stack } from '@dotm4x/ui'
+import {
+  Heading,
+  Inline,
+  Paragraph,
+  SectionRail,
+  type SectionRailItem,
+  Stack,
+  Text,
+} from '@dotm4x/ui'
 import { type ReactElement, useState } from 'react'
 
 const sections: readonly (SectionRailItem & { readonly body: string })[] = [
@@ -44,9 +52,11 @@ export default function WithSections(): ReactElement {
       style={{ minBlockSize: '12rem', padding: '1rem' }}
     >
       <Stack gap={1} style={{ maxInlineSize: '28rem' }}>
-        <p style={{ margin: 0, fontSize: '0.75rem', opacity: 0.7 }}>{current?.meta}</p>
-        <h4 style={{ margin: '0.25rem 0 0.5rem' }}>{current?.label}</h4>
-        <p style={{ margin: 0, fontSize: '0.875rem', opacity: 0.8 }}>{current?.body}</p>
+        <Text size="small" tone="muted">
+          {current?.meta}
+        </Text>
+        <Heading level={4}>{current?.label}</Heading>
+        <Paragraph size="small">{current?.body}</Paragraph>
       </Stack>
       <SectionRail
         activeId={activeId}

@@ -1,9 +1,9 @@
 import { NavigationMenu as BaseNavigationMenu } from '@base-ui/react/navigation-menu'
 import { forwardRef, useId } from 'react'
 
+import { Highlight } from '../../../effects/highlight/highlight.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { mark } from '../../../internal/helpers/mark.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useNavigationMenuContext } from '../context.js'
 import type { NavigationMenuItemProps, NavigationMenuListProps } from '../types.js'
 
@@ -37,7 +37,7 @@ export const NavigationMenuList = forwardRef<HTMLUListElement, NavigationMenuLis
         }}
       >
         {/* With nothing under the pointer, it rests on the item whose panel is open. */}
-        <AnimatedHighlight
+        <Highlight
           attributes={['data-highlighted', 'aria-expanded']}
           className="m4x-navigation-menu__pill"
           selector="[data-highlighted], div:not(:has([data-highlighted])) [aria-expanded='true']"

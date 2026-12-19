@@ -8,14 +8,14 @@ import {
 } from 'motion/react'
 import { type ReactElement, useCallback, useRef } from 'react'
 
-import { durationFast, springHighlight } from '../../../../styles/motion.js'
+import { durationFast, springHighlight } from '../../../styles/motion.js'
 
-import { type HighlightUpdate, useAnimatedHighlight } from './use-animated-highlight.js'
+import { type HighlightUpdate, useHighlight } from './use-animated-highlight.js'
 
-import './animated-highlight.css'
+import './highlight.css'
 
-/** Props for {@link AnimatedHighlight}. */
-export interface AnimatedHighlightProps {
+/** Props for {@link Highlight}. */
+export interface HighlightProps {
   /** Extra class for component-specific shape, such as corner radii. */
   className?: string | undefined
   /**
@@ -34,12 +34,12 @@ export interface AnimatedHighlightProps {
  * as the first child of a positioned container that holds the items, and mark
  * the highlighted item with `data-highlighted`.
  */
-export function AnimatedHighlight({
+export function Highlight({
   attributes,
   className,
   followTargetShape = false,
   selector,
-}: AnimatedHighlightProps): ReactElement {
+}: HighlightProps): ReactElement {
   const ref = useRef<HTMLDivElement>(null)
   const prefersReducedMotion = useReducedMotion() ?? false
   const x = useMotionValue(0)
@@ -92,7 +92,7 @@ export function AnimatedHighlight({
     [prefersReducedMotion, x, y, width, height, radius, topRight, bottomRight, bottomLeft, opacity],
   )
 
-  useAnimatedHighlight(ref, handleUpdate, { attributes, selector })
+  useHighlight(ref, handleUpdate, { attributes, selector })
 
   return (
     <motion.div

@@ -1,8 +1,8 @@
-import { Citation } from '@dotm4x/ui'
+import { Citation, Paragraph } from '@dotm4x/ui'
 
 export default function Default() {
   return (
-    <p style={{ maxWidth: '28rem', lineHeight: 1.6, margin: 0 }}>
+    <Paragraph style={{ maxWidth: '28rem' }}>
       The company grew twelve percent last year{' '}
       <Citation
         description="Revenue grew 12% over the year, driven by the new plans."
@@ -18,6 +18,6 @@ export default function Default() {
         title="Press release"
       />
       .
-    </p>
+    </Paragraph>
   )
 }

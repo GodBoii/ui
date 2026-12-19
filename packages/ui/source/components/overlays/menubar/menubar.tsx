@@ -11,11 +11,11 @@ import {
   useState,
 } from 'react'
 
+import { Highlight } from '../../effects/highlight/highlight.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { isPinned } from '../../internal/helpers/is-pinned.js'
 import { mark } from '../../internal/helpers/mark.js'
 import { usePortalContainer } from '../../internal/helpers/portal-container.js'
-import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 import { MorphPopup } from '../../internal/primitives/morph-popup/morph-popup.js'
 import { StaggerOptions } from '../../internal/primitives/stagger-options/stagger-options.js'
 import { DropdownMenu } from '../dropdown-menu/dropdown-menu.js'
@@ -67,7 +67,7 @@ function MenubarPopup({
           <BaseMenu.Viewport className="m4x-morph-viewport">
             <div className="m4x-menubar__content">
               <StaggerOptions />
-              <AnimatedHighlight />
+              <Highlight />
               {shown?.items}
             </div>
           </BaseMenu.Viewport>
@@ -106,7 +106,7 @@ const MenubarRoot = forwardRef<HTMLDivElement, MenubarProps>(function MenubarRoo
           mark(event.currentTarget, null, trigger)
         }}
       >
-        <AnimatedHighlight
+        <Highlight
           attributes={['data-highlighted', 'data-popup-open']}
           selector={`${trigger}:is([data-highlighted], [data-popup-open])`}
         />

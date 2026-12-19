@@ -9,12 +9,12 @@ import {
 } from 'react'
 
 import { Globe } from '../../../icons/index.js'
+import { Highlight } from '../../effects/highlight/highlight.js'
+import { useHighlightTarget } from '../../effects/highlight/use-highlight-target.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { hostname } from '../../internal/helpers/hostname.js'
 import { safeUrl } from '../../internal/helpers/safe-url.js'
 import { useMessages } from '../../internal/i18n/messages.js'
-import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
-import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { Trace, type TraceProps } from '../trace/trace.js'
 
 import { messages } from './messages.js'
@@ -101,7 +101,7 @@ const SourcesRoot = forwardRef<HTMLDivElement, SourcesProps>(function SourcesRoo
           onPointerLeave={highlight.handlePointerLeave}
           onPointerOver={highlight.handlePointerOver}
         >
-          <AnimatedHighlight followTargetShape />
+          <Highlight followTargetShape />
           <ul className="m4x-sources__list">
             {items.map((item, index) => (
               <li key={index}>{item}</li>

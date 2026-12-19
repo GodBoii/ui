@@ -2,8 +2,8 @@ import { LayoutGroup, useReducedMotion } from 'motion/react'
 import { forwardRef, useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { MouseEvent as ReactMouseEvent } from 'react'
 
+import { Highlight } from '../../../effects/highlight/highlight.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { tableOfContentsContext, type TableOfContentsContextValue } from '../context.js'
 import { getFragmentId } from '../helpers/fragment.js'
 import { useReach } from '../helpers/use-reach.js'
@@ -151,7 +151,7 @@ export const TableOfContentsRoot = forwardRef<HTMLElement, TableOfContentsRootPr
               .filter(Boolean)
               .join(' ')}
           >
-            <AnimatedHighlight className="m4x-table-of-contents__highlight" followTargetShape />
+            <Highlight className="m4x-table-of-contents__highlight" followTargetShape />
             {children}
           </nav>
         </LayoutGroup>

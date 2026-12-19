@@ -1,7 +1,7 @@
 import type { RefObject } from 'react'
 import { useEffect } from 'react'
 
-import { durationFast } from '../../../../styles/motion.js'
+import { durationFast } from '../../../styles/motion.js'
 
 /** Position, size, and corner radius of a highlight, relative to its container's padding box. */
 export interface HighlightBounds {
@@ -152,7 +152,7 @@ function isSameBounds(first: HighlightBounds | null, second: HighlightBounds | n
  * highlighted item changes, the container resizes, or any scrollable
  * descendant scrolls.
  */
-export function useAnimatedHighlight(
+export function useHighlight(
   highlightRef: RefObject<HTMLElement | null>,
   onUpdate: (update: HighlightUpdate) => void,
   { selector = defaultSelector, attributes = defaultAttributes }: HighlightOptions = {},

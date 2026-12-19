@@ -2,9 +2,9 @@ import { NavigationMenu as BaseNavigationMenu } from '@base-ui/react/navigation-
 import { Children, forwardRef, isValidElement, useContext, useId } from 'react'
 
 import { ChevronDown } from '../../../../icons/index.js'
+import { Highlight } from '../../../effects/highlight/highlight.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { mark } from '../../../internal/helpers/mark.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { navigationMenuGroupContext, useNavigationMenuContext } from '../context.js'
 import { withIcon } from '../helpers/with-icon.js'
 import type {
@@ -90,7 +90,7 @@ export const NavigationMenuContent = forwardRef<HTMLDivElement, NavigationMenuCo
           mark(event.currentTarget, event.relatedTarget, links)
         }}
       >
-        <AnimatedHighlight className="m4x-navigation-menu__highlight" />
+        <Highlight className="m4x-navigation-menu__highlight" />
         {children}
       </BaseNavigationMenu.Content>
     )

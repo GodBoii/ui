@@ -10,8 +10,8 @@ import {
 } from 'react'
 
 import { Check, ChevronRight, Circle } from '../../../../icons/index.js'
+import { Highlight } from '../../../effects/highlight/highlight.js'
 import { omitUndefined } from '../../helpers/omit-undefined.js'
-import { AnimatedHighlight } from '../animated-highlight/animated-highlight.js'
 import {
   type FloatingAlign,
   type FloatingPlacement,
@@ -162,7 +162,7 @@ const MenuPopupSurface = forwardRef<HTMLDivElement, MenuPopupSurfaceProps>(
         {...props}
       >
         <StaggerOptions />
-        <AnimatedHighlight />
+        <Highlight />
         {children}
       </BaseMenu.Popup>
     )

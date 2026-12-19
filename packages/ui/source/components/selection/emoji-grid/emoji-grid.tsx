@@ -2,14 +2,14 @@ import { EmojiPicker as Frimousse } from 'frimousse'
 import { forwardRef, useMemo, useRef, useState } from 'react'
 
 import { Search } from '../../../icons/index.js'
+import { Highlight } from '../../effects/highlight/highlight.js'
+import { useHighlightTarget } from '../../effects/highlight/use-highlight-target.js'
 import { Skeleton } from '../../feedback/skeleton/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
 import { useLocale } from '../../internal/i18n/context.js'
 import { languageOf, useMessages } from '../../internal/i18n/messages.js'
-import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
-import { useHighlightTarget } from '../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { Inline } from '../../layout/inline/index.js'
 
 import { Categories } from './categories.js'
@@ -120,7 +120,7 @@ export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function Emo
             onPointerLeave={recentHighlight.handlePointerLeave}
             onPointerOver={recentHighlight.handlePointerOver}
           >
-            <AnimatedHighlight followTargetShape />
+            <Highlight followTargetShape />
             {recent.map((emoji) => (
               <button
                 key={emoji}
@@ -136,7 +136,7 @@ export const EmojiGrid = forwardRef<HTMLDivElement, EmojiGridProps>(function Emo
         </div>
       )}
       <Frimousse.Viewport ref={viewportRef} className="m4x-emoji-grid__viewport">
-        <AnimatedHighlight followTargetShape />
+        <Highlight followTargetShape />
         <Frimousse.Loading className="m4x-emoji-grid__loading">
           <span className="m4x-visually-hidden">{texts.loading}</span>
           <span aria-hidden="true" className="m4x-emoji-grid__placeholder-heading">

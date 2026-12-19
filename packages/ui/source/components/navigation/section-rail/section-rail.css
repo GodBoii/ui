@@ -21,7 +21,7 @@
     list-style: none;
   }
 
-  /* Traveling highlight modeled on Menubar's AnimatedHighlight. */
+  /* Traveling highlight modeled on Menubar's Highlight. */
   .m4x-section-rail__highlight {
     position: absolute;
     inset-block-start: 0;

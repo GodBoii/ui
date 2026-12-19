@@ -2,8 +2,8 @@ import { animate, motion, useMotionValue, useReducedMotion } from 'motion/react'
 import { type ReactElement, useEffect, useRef } from 'react'
 
 import { durationFast, springHighlight } from '../../../../styles/motion.js'
+import { measureTarget } from '../../../effects/highlight/use-animated-highlight.js'
 import { classNames } from '../../helpers/class-names.js'
-import { measureTarget } from '../animated-highlight/use-animated-highlight.js'
 
 import './current-rail.css'
 
