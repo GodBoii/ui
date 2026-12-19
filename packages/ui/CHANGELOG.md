@@ -1,5 +1,12 @@
 # @dotm4x/ui
 
+## 1.0.1
+
+### Patch Changes
+
+- `Rating` now uses `--m4x-color-warning` for its filled state so it follows the active theme.
+- Updated dependencies (`@lexical/*`, `lexical`, `@videojs/react`, `@fontsource-variable/geist`, `@fontsource-variable/geist-mono`, `libphonenumber-js`, and `shiki`) and raised the optional `three` peer range to `^0.187.0`.
+
 ## 1.0.0
 
 ### Major Changes
