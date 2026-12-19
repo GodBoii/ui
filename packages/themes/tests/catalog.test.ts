@@ -44,4 +44,14 @@ describe('every theme of the catalog', () => {
       expect(Object.values(theme.shared).join(' ')).not.toMatch(/url\s*\(/i)
     }
   })
+
+  it('gives every radius token a unit when it is zero so calc() stays valid', () => {
+    for (const { theme } of catalog) {
+      for (const [token, value] of Object.entries(theme.shared)) {
+        if (token.startsWith('--m4x-radius-')) {
+          expect(value, `${theme.name}: ${token}`).not.toBe('0')
+        }
+      }
+    }
+  })
 })
