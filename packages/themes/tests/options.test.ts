@@ -61,7 +61,7 @@ describe('theme editor choices', () => {
 
   it('builds presets and random themes from the same choices', () => {
     expect(presets[0]).toMatchObject({ light: {}, dark: {}, shared: {} })
-    expect(shuffled('x', () => 0).shared['--m4x-radius-lg']).toBe('0')
+    expect(shuffled('x', () => 0).shared['--m4x-radius-lg']).toBe('0px')
   })
 
   it('offers themes that have their own name and survive their stylesheet', () => {

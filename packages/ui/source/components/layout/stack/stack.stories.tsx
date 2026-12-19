@@ -6,7 +6,7 @@ const meta = {
   title: 'Layout/Stack',
   component: Stack,
   tags: ['autodocs'],
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'centered' },
   args: { children: [<div key="a">One</div>, <div key="b">Two</div>, <div key="c">Three</div>] },
 } satisfies Meta<typeof Stack>
 

@@ -10,7 +10,12 @@ export function scale(prefix: string, names: readonly string[], values: readonly
 }
 
 export const radii = (values: readonly string[]): Tokens => ({
-  ...scale('radius', ['xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full'], values),
+  ...scale(
+    'radius',
+    ['xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full'],
+    // Keep a length unit so calc() and max() over radius tokens stay valid CSS.
+    values.map((value) => (value === '0' ? '0px' : value)),
+  ),
   '--m4x-radius-field': 'var(--m4x-radius-lg)',
   '--m4x-radius-action': 'var(--m4x-radius-field)',
   '--m4x-radius-surface': 'var(--m4x-radius-xl)',

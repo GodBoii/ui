@@ -6,7 +6,7 @@ const meta = {
   title: 'Layout/Center',
   component: Center,
   tags: ['autodocs'],
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'centered' },
   args: { style: { blockSize: 160, border: '1px dashed gray' }, children: 'In the middle' },
 } satisfies Meta<typeof Center>
 

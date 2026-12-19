@@ -518,9 +518,10 @@ and needs `gh` signed in with write access.
 The merge also deploys the site and the MCP server. A change outside `packages/ui` needs no
 changeset: it is deployed, and nothing is published.
 
-The repository is in prerelease mode (`.changeset/pre.json`): versions are `x.y.z-alpha.n`. Leave
-it with `pnpm changeset pre exit`. Until there is a stable version, each alpha goes out under the
-`latest` dist-tag. After that, prereleases go out under their own tag, such as `alpha`.
+Stable releases (`1.0.0` and later) publish under the `latest` dist-tag. To enter prerelease mode
+(`x.y.z-alpha.n`), run `pnpm changeset pre enter alpha`, and leave it with
+`pnpm changeset pre exit`; while `latest` is stable, prereleases go out under their own tag, such
+as `alpha`.
 
 ## Writing changesets
 

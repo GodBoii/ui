@@ -6,6 +6,7 @@ const meta = {
   title: 'Components/Skip Link',
   component: SkipLink,
   tags: ['autodocs'],
+  parameters: { layout: 'centered' },
 } satisfies Meta<typeof SkipLink>
 
 export default meta

@@ -1,7 +1,7 @@
 @layer m4x {
   .m4x-rating {
     /* The filled part. It is at least 3:1 on a surface in both modes. */
-    --_rating-color: light-dark(#b45309, #fbbf24);
+    --_rating-color: var(--m4x-color-warning);
   }
 
   .m4x-rating {

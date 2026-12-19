@@ -6,7 +6,7 @@ const meta = {
   title: 'Layout/Sticky',
   component: Sticky,
   tags: ['autodocs'],
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'centered' },
   args: { offset: 2, style: { background: 'white' }, children: 'Holds at the top' },
 } satisfies Meta<typeof Sticky>
 

@@ -17,6 +17,7 @@ const meta = {
   component: Toolbar,
   tags: ['autodocs'],
   parameters: {
+    layout: 'centered',
     docs: {
       description: {
         component:
