@@ -395,6 +395,12 @@
     --_stagger: 7;
   }
 
+  @supports (top: calc(sibling-index() * 1px)) {
+    .m4x-navigation-menu--stacked .m4x-navigation-menu__item {
+      --_stagger: sibling-index();
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .m4x-navigation-menu__content--stacked,
     .m4x-navigation-menu__content--stacked[data-open],

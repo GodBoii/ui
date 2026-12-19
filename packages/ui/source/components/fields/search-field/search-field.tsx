@@ -78,6 +78,10 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
       event.preventDefault()
       change('')
     } else if (event.key === 'Enter') {
+      if (event.nativeEvent.isComposing) {
+        return
+      }
+
       onSubmit?.(value)
     }
   }

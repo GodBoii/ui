@@ -62,7 +62,7 @@ export function rankCommands(items: CommandProps['items'], query: string): Comma
   }
 
   const byName = (list: readonly CommandItem[]): CommandItem[] =>
-    [...list].sort((a, b) => nameRank(a.label, wanted) - nameRank(b.label, wanted))
+    list.toSorted((a, b) => nameRank(a.label, wanted) - nameRank(b.label, wanted))
 
   if (!isGroupedCommandList(items)) {
     return byName(items)
