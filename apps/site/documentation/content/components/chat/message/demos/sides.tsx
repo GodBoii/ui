@@ -1,4 +1,4 @@
-import { Button, Message } from '@dotm4x/ui'
+import { Button, Message, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Sides() {
@@ -6,7 +6,7 @@ export default function Sides() {
   const [presence, setPresence] = useState<'present' | 'exiting'>('present')
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, width: 'min(32rem, 100%)' }}>
+    <Stack gap={4} style={{ width: 'min(32rem, 100%)' }}>
       <Message from="other">
         <Message.Body>
           <Message.Content>Did the deploy finish?</Message.Content>
@@ -45,6 +45,6 @@ export default function Sides() {
           </Message.Body>
         </Message>
       )}
-    </div>
+    </Stack>
   )
 }

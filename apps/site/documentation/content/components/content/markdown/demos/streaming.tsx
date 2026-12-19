@@ -1,4 +1,4 @@
-import { Button, Markdown } from '@dotm4x/ui'
+import { Button, Markdown, Stack } from '@dotm4x/ui'
 import { useEffect, useState } from 'react'
 
 const answer =
@@ -31,7 +31,7 @@ export default function Streaming() {
   }, [running])
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, width: 'min(36rem, 100%)' }}>
+    <Stack gap={4} style={{ width: 'min(36rem, 100%)' }}>
       <div>
         <Button
           size="small"
@@ -45,6 +45,6 @@ export default function Streaming() {
         </Button>
       </div>
       <Markdown streaming={running}>{answer.slice(0, length)}</Markdown>
-    </div>
+    </Stack>
   )
 }

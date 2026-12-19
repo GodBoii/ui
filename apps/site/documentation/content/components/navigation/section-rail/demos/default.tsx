@@ -1,4 +1,4 @@
-import { SectionRail, type SectionRailItem } from '@dotm4x/ui'
+import { Inline, SectionRail, type SectionRailItem } from '@dotm4x/ui'
 import type { ReactElement } from 'react'
 
 const items: readonly SectionRailItem[] = [
@@ -30,8 +30,8 @@ const items: readonly SectionRailItem[] = [
 
 export default function Default(): ReactElement {
   return (
-    <div style={{ display: 'flex', minBlockSize: '12rem', alignItems: 'center', padding: '1rem' }}>
+    <Inline align="center" style={{ minBlockSize: '12rem', padding: '1rem' }}>
       <SectionRail aria-label="Conversation turns" defaultActiveId="es2023" items={items} />
-    </div>
+    </Inline>
   )
 }

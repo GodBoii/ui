@@ -1,4 +1,4 @@
-import { SectionRail, type SectionRailItem } from '@dotm4x/ui'
+import { Inline, SectionRail, type SectionRailItem, Stack } from '@dotm4x/ui'
 import { type ReactElement, useState } from 'react'
 
 const sections: readonly (SectionRailItem & { readonly body: string })[] = [
@@ -37,21 +37,17 @@ export default function WithSections(): ReactElement {
   const current = sections.find((section) => section.id === activeId) ?? sections[0]
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '2rem',
-        minBlockSize: '12rem',
-        padding: '1rem',
-      }}
+    <Inline
+      align="center"
+      gap={8}
+      justify="between"
+      style={{ minBlockSize: '12rem', padding: '1rem' }}
     >
-      <div style={{ maxInlineSize: '28rem' }}>
+      <Stack gap={1} style={{ maxInlineSize: '28rem' }}>
         <p style={{ margin: 0, fontSize: '0.75rem', opacity: 0.7 }}>{current?.meta}</p>
         <h4 style={{ margin: '0.25rem 0 0.5rem' }}>{current?.label}</h4>
         <p style={{ margin: 0, fontSize: '0.875rem', opacity: 0.8 }}>{current?.body}</p>
-      </div>
+      </Stack>
       <SectionRail
         activeId={activeId}
         aria-label="Guide steps"
@@ -62,6 +58,6 @@ export default function WithSections(): ReactElement {
           setActiveId(item.id)
         }}
       />
-    </div>
+    </Inline>
   )
 }

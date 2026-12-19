@@ -1,4 +1,4 @@
-import { Button, Message, type MessagePart } from '@dotm4x/ui'
+import { Button, Inline, Message, type MessagePart, Stack } from '@dotm4x/ui'
 
 interface PollPart {
   readonly type: 'poll'
@@ -21,16 +21,16 @@ export default function Extending() {
               parts={parts}
               renderers={{
                 poll: (part) => (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <Stack gap={2}>
                     <strong>{part.question}</strong>
-                    <div style={{ display: 'flex', gap: 8 }}>
+                    <Inline gap={2}>
                       {part.options.map((option) => (
                         <Button key={option} size="small" variant="outline">
                           {option}
                         </Button>
                       ))}
-                    </div>
-                  </div>
+                    </Inline>
+                  </Stack>
                 ),
               }}
             />

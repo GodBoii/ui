@@ -1,11 +1,11 @@
-import { Questionnaire, type QuestionnaireAnswer } from '@dotm4x/ui'
+import { Questionnaire, type QuestionnaireAnswer, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function Default() {
   const [sent, setSent] = useState<{ [name: string]: QuestionnaireAnswer } | null>(null)
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: 'min(32rem, 100%)' }}>
+    <Stack gap={3} style={{ width: 'min(32rem, 100%)' }}>
       <Questionnaire
         description="It changes how I write the code."
         disabled={sent !== null}
@@ -31,6 +31,6 @@ export default function Default() {
         />
       </Questionnaire>
       {sent !== null && <pre style={{ margin: 0 }}>{JSON.stringify(sent, null, 2)}</pre>}
-    </div>
+    </Stack>
   )
 }
