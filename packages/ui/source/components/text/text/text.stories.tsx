@@ -6,7 +6,7 @@ const meta = {
   title: 'Text/Text',
   component: Text,
   tags: ['autodocs'],
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'centered' },
   args: { children: 'A run of text', tone: 'muted' },
 } satisfies Meta<typeof Text>
 

@@ -7,6 +7,7 @@ const meta = {
   component: PasswordInput,
   tags: ['autodocs'],
   parameters: {
+    layout: 'centered',
     docs: {
       description: {
         component: 'An input for a password, with a button that shows and hides it.',

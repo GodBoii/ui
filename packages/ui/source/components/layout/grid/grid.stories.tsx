@@ -6,7 +6,7 @@ const meta = {
   title: 'Layout/Grid',
   component: Grid,
   tags: ['autodocs'],
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'centered' },
   args: {
     columns: 3,
     children: [<div key="a">One</div>, <div key="b">Two</div>, <div key="c">Three</div>],

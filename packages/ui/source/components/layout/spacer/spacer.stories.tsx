@@ -6,7 +6,7 @@ const meta = {
   title: 'Layout/Spacer',
   component: Spacer,
   tags: ['autodocs'],
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'centered' },
   args: {},
 } satisfies Meta<typeof Spacer>
 

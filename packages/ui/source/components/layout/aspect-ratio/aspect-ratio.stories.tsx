@@ -6,7 +6,7 @@ const meta = {
   title: 'Layout/AspectRatio',
   component: AspectRatio,
   tags: ['autodocs'],
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'centered' },
   args: { ratio: 16 / 9, style: { inlineSize: 320, background: 'gray' } },
 } satisfies Meta<typeof AspectRatio>
 

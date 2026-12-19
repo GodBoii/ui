@@ -5,7 +5,12 @@ import { Button } from '../../actions/button/button.js'
 
 import { Swap } from './swap.js'
 
-const meta = { title: 'Components/Swap', component: Swap } satisfies Meta<typeof Swap>
+const meta = {
+  title: 'Components/Swap',
+  component: Swap,
+  tags: ['autodocs'],
+  parameters: { layout: 'centered' },
+} satisfies Meta<typeof Swap>
 
 export default meta
 

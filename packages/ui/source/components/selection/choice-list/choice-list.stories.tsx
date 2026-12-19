@@ -6,7 +6,10 @@ const meta = {
   title: 'Components/ChoiceList',
   component: ChoiceList,
   tags: ['autodocs'],
-  parameters: { docs: { description: { component: 'Rows to choose one of.' } } },
+  parameters: {
+    layout: 'centered',
+    docs: { description: { component: 'Rows to choose one of.' } },
+  },
 } satisfies Meta<typeof ChoiceList>
 
 export default meta

@@ -59,6 +59,7 @@ const meta = {
   component: ImageCropper,
   tags: ['autodocs'],
   parameters: {
+    layout: 'centered',
     docs: {
       description: {
         component:

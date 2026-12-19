@@ -6,7 +6,7 @@ const meta = {
   title: 'Text/Paragraph',
   component: Paragraph,
   tags: ['autodocs'],
-  parameters: { layout: 'padded' },
+  parameters: { layout: 'centered' },
   args: { children: 'Running text reads better with more room between its lines.' },
 } satisfies Meta<typeof Paragraph>
 

@@ -6,6 +6,7 @@ const meta = {
   title: 'Components/About Dialog',
   component: AboutDialog,
   tags: ['autodocs'],
+  parameters: { layout: 'centered' },
 } satisfies Meta<typeof AboutDialog>
 
 export default meta

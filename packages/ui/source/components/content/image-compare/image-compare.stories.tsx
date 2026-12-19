@@ -29,6 +29,7 @@ const meta = {
   component: ImageCompare,
   tags: ['autodocs'],
   parameters: {
+    layout: 'centered',
     docs: {
       description: {
         component:

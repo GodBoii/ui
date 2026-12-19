@@ -6,6 +6,7 @@ const meta = {
   title: 'Components/Shortcuts Dialog',
   component: ShortcutsDialog,
   tags: ['autodocs'],
+  parameters: { layout: 'centered' },
 } satisfies Meta<typeof ShortcutsDialog>
 
 export default meta

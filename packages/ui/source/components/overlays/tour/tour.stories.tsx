@@ -52,6 +52,7 @@ const meta = {
   component: Tour,
   tags: ['autodocs'],
   parameters: {
+    layout: 'centered',
     docs: {
       description: {
         component:
