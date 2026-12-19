@@ -66,8 +66,3 @@ GitHub.
 | Deploy command | `npx wrangler deploy --env production`                                        |
 | Watch paths    | `apps/site/*`, `packages/*`, `.changeset/*`, `package.json`, `pnpm-lock.yaml` |
 | Variables      | `NODE_VERSION=22`, `PNPM_VERSION=12.18.0`                                     |
-
-## Development status
-
-> [!WARNING]
-> The library it documents is in alpha, so pages change with it.
