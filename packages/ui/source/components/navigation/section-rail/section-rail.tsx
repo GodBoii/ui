@@ -1,8 +1,8 @@
 import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
+  forwardRef,
   type KeyboardEvent,
-  type ReactElement,
   useRef,
   useState,
 } from 'react'
@@ -32,17 +32,20 @@ const defaultFormatCount = (index: number, total: number): string =>
  * Vertical dot navigator for jumping between sections (chat turns, markdown headings, docs).
  * Hovering or focusing a dot reveals a preview card styled like `NavigationMenu` dropdowns.
  */
-export function SectionRail({
-  items,
-  activeId,
-  defaultActiveId,
-  onSelect,
-  side = 'end',
-  formatCount = defaultFormatCount,
-  className,
-  'aria-label': ariaLabel = 'Sections',
-  ...props
-}: SectionRailProps): ReactElement {
+export const SectionRail = forwardRef<HTMLElement, SectionRailProps>(function SectionRail(
+  {
+    items,
+    activeId,
+    defaultActiveId,
+    onSelect,
+    side = 'end',
+    formatCount = defaultFormatCount,
+    className,
+    'aria-label': ariaLabel = 'Sections',
+    ...props
+  },
+  ref,
+) {
   const [uncontrolledActiveId, setUncontrolledActiveId] = useState(defaultActiveId ?? items[0]?.id)
   const [previewIndex, setPreviewIndex] = useState<number | null>(null)
   const [previewOffset, setPreviewOffset] = useState({ highlightY: 0, previewY: 0 })
@@ -116,6 +119,7 @@ export function SectionRail({
   return (
     <nav
       {...props}
+      ref={ref}
       aria-label={ariaLabel}
       className={classes}
       data-side={side}
@@ -183,4 +187,4 @@ export function SectionRail({
       ) : null}
     </nav>
   )
-}
+})
