@@ -24,6 +24,62 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./actions": {
+      "types": "./dist/components/actions/index.d.ts",
+      "import": "./dist/components/actions/index.js"
+    },
+    "./agents": {
+      "types": "./dist/components/agents/index.d.ts",
+      "import": "./dist/components/agents/index.js"
+    },
+    "./backgrounds": {
+      "types": "./dist/components/backgrounds/index.d.ts",
+      "import": "./dist/components/backgrounds/index.js"
+    },
+    "./chat": {
+      "types": "./dist/components/chat/index.d.ts",
+      "import": "./dist/components/chat/index.js"
+    },
+    "./content": {
+      "types": "./dist/components/content/index.d.ts",
+      "import": "./dist/components/content/index.js"
+    },
+    "./effects": {
+      "types": "./dist/components/effects/index.d.ts",
+      "import": "./dist/components/effects/index.js"
+    },
+    "./feedback": {
+      "types": "./dist/components/feedback/index.d.ts",
+      "import": "./dist/components/feedback/index.js"
+    },
+    "./fields": {
+      "types": "./dist/components/fields/index.d.ts",
+      "import": "./dist/components/fields/index.js"
+    },
+    "./illustrations": {
+      "types": "./dist/components/illustrations/index.d.ts",
+      "import": "./dist/components/illustrations/index.js"
+    },
+    "./layout": {
+      "types": "./dist/components/layout/index.d.ts",
+      "import": "./dist/components/layout/index.js"
+    },
+    "./navigation": {
+      "types": "./dist/components/navigation/index.d.ts",
+      "import": "./dist/components/navigation/index.js"
+    },
+    "./overlays": {
+      "types": "./dist/components/overlays/index.d.ts",
+      "import": "./dist/components/overlays/index.js"
+    },
+    "./selection": {
+      "types": "./dist/components/selection/index.d.ts",
+      "import": "./dist/components/selection/index.js"
+    },
+    "./text": {
+      "types": "./dist/components/text/index.d.ts",
+      "import": "./dist/components/text/index.js"
+    },
     "./styles.css": "./dist/styles/index.css",
     "./icons": {
       "types": "./dist/icons/index.d.ts",
@@ -47,7 +103,6 @@
   },
   "scripts": {
     "generate:icons": "node --experimental-strip-types scripts/generate-icons.ts && pnpm exec prettier --write \"source/icons/components/**/*.{ts,tsx}\" \"source/icons/generated.ts\" \"source/icons/metadata.generated.ts\"",
-    "prebuild": "node -e \"for (const path of ['source/icons/components', 'source/icons/generated.ts', 'source/icons/metadata.generated.ts']) require('node:fs').rmSync(path, { force: true, recursive: true })\" && pnpm generate:icons",
     "build": "node -e \"require('node:fs').rmSync('dist', { force: true, recursive: true })\" && tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
