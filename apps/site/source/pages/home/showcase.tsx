@@ -105,14 +105,14 @@ export function Showcase(): ReactElement {
           <h2 id="cell-icons">
             <strong>{iconCatalog.length}</strong> icons, and each one moves.
           </h2>
-          <a href={sitePath('/icons')}>Browse the set</a>
+          <a href={sitePath('/documentation/icons')}>Browse the set</a>
         </header>
         <ul className="cell__icons">
           {sample.map((entry) => {
             const Current = entry.iconComponent
 
             return (
-              <li key={entry.name} data-icon-hover="" title={entry.name}>
+              <li key={entry.name} data-icon-hover="" data-icon-trigger="" title={entry.name}>
                 <Current aria-hidden="true" size={22} />
               </li>
             )
