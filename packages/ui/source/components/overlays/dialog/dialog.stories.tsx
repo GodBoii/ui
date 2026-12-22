@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { Button } from '../../actions/button/button.js'
 import { Input } from '../../fields/input/input.js'
 import { Select } from '../../selection/select/index.js'
+import { AlertDialog } from '../alert-dialog/index.js'
 import { DropdownMenu } from '../dropdown-menu/index.js'
 import { Popover } from '../popover/index.js'
 import { Tooltip } from '../tooltip/index.js'
@@ -298,6 +299,47 @@ export const Controlled: StoryCase = {
   render: () => <ControlledDialog />,
 }
 
+function NestedDialog() {
+  return (
+    <Dialog>
+      <Dialog.Trigger>
+        <Button variant="secondary">Workspace settings</Button>
+      </Dialog.Trigger>
+      <Dialog.Content>
+        <Dialog.Header>
+          <Dialog.Title>Workspace settings</Dialog.Title>
+          <Dialog.Description>
+            Manage the workspace before changing who can access it.
+          </Dialog.Description>
+        </Dialog.Header>
+        <p style={{ margin: 0 }}>
+          This workspace is private. Removing it also deletes its settings and members.
+        </p>
+        <AlertDialog>
+          <AlertDialog.Trigger>
+            <Button variant="danger">Remove workspace</Button>
+          </AlertDialog.Trigger>
+          <AlertDialog.Content>
+            <AlertDialog.Header>
+              <AlertDialog.Title>Remove this workspace?</AlertDialog.Title>
+              <AlertDialog.Description>
+                The workspace, its settings, and its permissions are deleted. This cannot be undone.
+              </AlertDialog.Description>
+            </AlertDialog.Header>
+            <AlertDialog.Footer>
+              <AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
+              <AlertDialog.Action variant="danger">Remove workspace</AlertDialog.Action>
+            </AlertDialog.Footer>
+          </AlertDialog.Content>
+        </AlertDialog>
+        <Dialog.Footer>
+          <Dialog.Close variant="outline">Close</Dialog.Close>
+        </Dialog.Footer>
+      </Dialog.Content>
+    </Dialog>
+  )
+}
+
 function PopupsDialog() {
   return (
     <Dialog>
@@ -362,6 +404,17 @@ export const WithPopups: StoryCase = {
     },
   },
   render: () => <PopupsDialog />,
+}
+
+export const Nested: StoryCase = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'A nested dialog opens over the first one, which recedes and blurs behind it.',
+      },
+    },
+  },
+  render: () => <NestedDialog />,
 }
 
 export const Pages: StoryCase = {

@@ -22,7 +22,9 @@
     font-family: var(--m4x-font-family);
     transition:
       opacity var(--m4x-duration-base) var(--m4x-easing-standard),
-      transform var(--m4x-duration-base) var(--m4x-easing-standard);
+      transform var(--m4x-duration-base) var(--m4x-easing-standard),
+      scale var(--m4x-duration-base) var(--m4x-easing-standard),
+      filter var(--m4x-duration-base) var(--m4x-easing-standard);
   }
 
   .m4x-dialog[data-starting-style],
@@ -30,6 +32,12 @@
     opacity: 0;
     /* It grows from its own middle, which is the middle of the screen. */
     transform: scale(0.95);
+  }
+
+  /* A dialog behind another one recedes and blurs, as a sheet does. */
+  .m4x-dialog[data-nested-dialog-open] {
+    scale: calc(1 - 0.04 * min(var(--nested-dialogs, 1), 3));
+    filter: blur(var(--m4x-blur-subtle));
   }
 
   .m4x-dialog__backdrop {
@@ -168,6 +176,10 @@
   @media (prefers-reduced-transparency: reduce) {
     .m4x-dialog__backdrop {
       backdrop-filter: none;
+    }
+
+    .m4x-dialog[data-nested-dialog-open] {
+      filter: none;
     }
   }
 }
