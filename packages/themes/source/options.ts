@@ -12,7 +12,6 @@ import { civic, glass, graphite, market, mica, swiss } from './designs/languages
 import { blueprint, newsprint, notebook, phosphor } from './designs/materials.ts'
 import { coffee, fjord, moss, nightshade, pastel, sunlit } from './designs/palettes.ts'
 import { frontier } from './frontier.ts'
-import { kite } from './kite.ts'
 import { material } from './material.ts'
 import { calmMotion, heights, radii, scale, snappyMotion } from './scales.ts'
 import type { Theme } from './theme.ts'
@@ -251,11 +250,6 @@ export const catalog: readonly CatalogTheme[] = [
     'Neutral surfaces, subtle blue accents, and generous rounded controls.',
     ['Minimal', 'Soft', 'Calm'],
     material,
-  ),
-  entry(
-    'Ocean aqua, cool lilac, generous rounded shapes, and a light geometric face.',
-    ['Soft', 'Playful', 'Colorful'],
-    kite,
   ),
   entry(
     'Pure black and white accents on deep charcoal surfaces.',
