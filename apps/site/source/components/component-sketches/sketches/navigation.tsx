@@ -108,6 +108,24 @@ export const navigation: Sketches = {
       <Mark d="right" />
     </Row>
   ),
+  'section-rail': () => (
+    <Row gap={10} w="auto" style={{ alignItems: 'center' }}>
+      <Col gap={5} w="auto" style={{ alignItems: 'center' }}>
+        {times(4).map((dot) => (
+          <C
+            key={dot}
+            s={dot === 1 ? 9 : 6}
+            ink={dot === 1}
+            className={dot === 1 ? 'sketch-pop' : undefined}
+          />
+        ))}
+      </Col>
+      <Panel w={86} className="sketch-appear">
+        <B w={44} ink />
+        <Lines of={[64, 46]} />
+      </Panel>
+    </Row>
+  ),
   sidebar: () => (
     <span className="sketch__screen sketch__screen--row">
       <Col gap={8} className="sketch__aside sketch-aside">

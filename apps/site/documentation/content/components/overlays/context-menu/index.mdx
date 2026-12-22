@@ -27,29 +27,27 @@ Use a context menu for shortcuts to actions on an area, such as a file or a canv
 ## Anatomy
 
 ```tsx
-<ContextMenu.Areas>
-  <ContextMenu>
-    <ContextMenu.Trigger />
-    <ContextMenu.Content>
+<ContextMenu>
+  <ContextMenu.Trigger />
+  <ContextMenu.Content>
+    <ContextMenu.Item />
+    <ContextMenu.CheckboxItem />
+    <ContextMenu.Separator />
+    <ContextMenu.RadioGroup>
+      <ContextMenu.RadioItem />
+    </ContextMenu.RadioGroup>
+    <ContextMenu.Group>
+      <ContextMenu.GroupLabel />
       <ContextMenu.Item />
-      <ContextMenu.CheckboxItem />
-      <ContextMenu.Separator />
-      <ContextMenu.RadioGroup>
-        <ContextMenu.RadioItem />
-      </ContextMenu.RadioGroup>
-      <ContextMenu.Group>
-        <ContextMenu.GroupLabel />
+    </ContextMenu.Group>
+    <ContextMenu.Submenu>
+      <ContextMenu.SubmenuTrigger />
+      <ContextMenu.Content>
         <ContextMenu.Item />
-      </ContextMenu.Group>
-      <ContextMenu.Submenu>
-        <ContextMenu.SubmenuTrigger />
-        <ContextMenu.Content>
-          <ContextMenu.Item />
-        </ContextMenu.Content>
-      </ContextMenu.Submenu>
-    </ContextMenu.Content>
-  </ContextMenu>
-</ContextMenu.Areas>
+      </ContextMenu.Content>
+    </ContextMenu.Submenu>
+  </ContextMenu.Content>
+</ContextMenu>
 ```
 
 ## Examples

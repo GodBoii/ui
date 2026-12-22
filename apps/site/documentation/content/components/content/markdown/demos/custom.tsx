@@ -9,7 +9,7 @@ export default function Custom() {
       <Markdown
         components={{
           heading: ({ children, level }) => (
-            <Paragraph weight="semibold">
+            <Paragraph style={{ fontWeight: 'var(--m4x-font-weight-semibold)' }}>
               {'#'.repeat(level)} {children}
             </Paragraph>
           ),
