@@ -421,7 +421,7 @@ describe('Accordion', () => {
           Content
         </Accordion.Item>,
       ),
-    ).toThrow('AccordionRootContext is missing')
+    ).toThrow('Accordion.Item must be used within Accordion.')
 
     consoleError.mockRestore()
   })

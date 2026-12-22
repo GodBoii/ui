@@ -62,9 +62,8 @@ export const CreditCard = forwardRef<HTMLDivElement, CreditCardProps>(function C
   const text = useMessages(messages)
   const resolvedBrand = brand === 'auto' ? detectCreditCardBrand(number) : brand
   const lastDigits = getLastDigits(number)
-  const label = lastDigits
-    ? `${brandNames[resolvedBrand]} card ending in ${lastDigits}`
-    : `${brandNames[resolvedBrand]} card`
+  const brandName = resolvedBrand === 'generic' ? text.credit : brandNames[resolvedBrand]
+  const label = text.card(brandName, lastDigits || undefined)
   const accentStyle: (CSSProperties & CssCustomProperties) | undefined =
     accent === undefined ? undefined : { '--_credit-card-accent': accent }
   const classes = classNames(

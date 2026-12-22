@@ -344,7 +344,7 @@ export function drawArea(
     joined.lineEnd()
     joined.lineStart()
 
-    for (const { x } of [...run].reverse()) {
+    for (const { x } of run.toReversed()) {
       joined.point(x, baseline)
     }
 

@@ -1,10 +1,12 @@
-import { ContextMenu } from '@dotm4x/ui'
+import { Card, ContextMenu } from '@dotm4x/ui'
 
 export default function Groups() {
   return (
     <ContextMenu>
-      <ContextMenu.Trigger style={{ padding: 'var(--m4x-spacing-8)', textAlign: 'center' }}>
-        Right-click the file
+      <ContextMenu.Trigger>
+        <Card style={{ width: '18rem', cursor: 'context-menu', textAlign: 'center' }}>
+          <Card.Content>Right-click the file</Card.Content>
+        </Card>
       </ContextMenu.Trigger>
       <ContextMenu.Content>
         <ContextMenu.Group>

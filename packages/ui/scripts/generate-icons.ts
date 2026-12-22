@@ -213,8 +213,8 @@ function generateBarrel(prepared: readonly PreparedIcon[]): string {
 }
 
 function generateMetadata(prepared: readonly PreparedIcon[]): string {
-  const entries = [...prepared]
-    .sort((first, second) => first.name.localeCompare(second.name))
+  const entries = prepared
+    .toSorted((first, second) => first.name.localeCompare(second.name))
     .map(({ component, description, metadata, name }) => ({
       aliases: toStringArray(metadata.aliases),
       categories: toStringArray(metadata.categories),

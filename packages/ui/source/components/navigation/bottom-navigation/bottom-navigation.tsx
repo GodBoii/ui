@@ -3,6 +3,7 @@
 import {
   forwardRef,
   type ForwardRefExoticComponent,
+  type MouseEvent,
   type RefAttributes,
   useContext,
   useEffect,
@@ -183,7 +184,10 @@ const Item = forwardRef<HTMLElement, BottomNavigationItemProps>(function BottomN
         className={classNames('m4x-bottom-navigation__item', className)}
         onClick={(event: never) => {
           onClick?.(event)
-          bar.choose(value)
+
+          if (!(event as MouseEvent<HTMLElement>).defaultPrevented) {
+            bar.choose(value)
+          }
         }}
       >
         <span aria-hidden="true" className="m4x-bottom-navigation__icon">

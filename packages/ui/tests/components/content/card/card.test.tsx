@@ -128,13 +128,12 @@ describe('Card', () => {
   })
 })
 
-describe('Card autoSize', () => {
-  it('wraps the content only when asked to', () => {
-    const { container, rerender } = render(<Card>Body</Card>)
-    expect(container.querySelector('.m4x-card__size')).toBeNull()
+describe('Card', () => {
+  it('animates its height to fit its content', () => {
+    const { container } = render(<Card>Body</Card>)
+    const card = container.firstElementChild
 
-    rerender(<Card autoSize>Body</Card>)
     expect(container.querySelector('.m4x-card__size')).toHaveTextContent('Body')
-    expect(container.firstElementChild).not.toHaveAttribute('autosize')
+    expect(card).not.toHaveAttribute('autosize')
   })
 })

@@ -59,6 +59,10 @@ function TextValue({
       }}
       onKeyDown={(event) => {
         if (event.key === 'Enter') {
+          if (event.nativeEvent.isComposing) {
+            return
+          }
+
           commit()
         }
       }}

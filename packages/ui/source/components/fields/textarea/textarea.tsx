@@ -2,17 +2,13 @@ import { forwardRef, type ReactNode, type TextareaHTMLAttributes, useId } from '
 
 import { classNames } from '../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
+import { useAutoSizeTextarea } from '../../internal/helpers/use-auto-size-textarea.js'
 import { Field } from '../field/field.js'
 
 import './textarea.css'
 
 /** Props for a multi-line text input with an optional label, description, and error. */
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
-  /**
-   * Grows and shrinks the field with its content instead of scrolling. Needs `field-sizing` support.
-   * @default `false`
-   */
-  autoSize?: boolean | undefined
   /** Helper text associated with the textarea for assistive technologies. */
   description?: ReactNode | undefined
   /** Error message associated with the textarea; also marks it as invalid. */
@@ -43,7 +39,6 @@ export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
  */
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
   {
-    autoSize = false,
     className,
     description,
     error,
@@ -63,6 +58,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   const textareaId = id ?? generatedId
   const descriptionId = description ? `${textareaId}-description` : undefined
   const errorId = error ? `${textareaId}-error` : undefined
+  const textareaRef = useAutoSizeTextarea(ref, { value: props.value })
   const ariaInvalidSet =
     ariaInvalid !== undefined && ariaInvalid !== false && ariaInvalid !== 'false'
   const invalidState = invalid || Boolean(error) || ariaInvalidSet
@@ -82,14 +78,14 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       <Field.Box className="m4x-textarea__box">
         <textarea
           {...omitUndefined(props)}
-          ref={ref}
+          ref={textareaRef}
           id={textareaId}
           rows={rows}
           className={classNames(
             'm4x-field__control',
             'm4x-textarea',
+            'm4x-textarea--auto-size',
             resize === 'none' && 'm4x-textarea--fixed',
-            autoSize && 'm4x-textarea--auto-size',
             className,
           )}
           aria-describedby={describedBy}

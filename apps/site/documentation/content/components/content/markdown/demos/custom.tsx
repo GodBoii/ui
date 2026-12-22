@@ -1,4 +1,4 @@
-import { Markdown } from '@dotm4x/ui'
+import { Markdown, Paragraph } from '@dotm4x/ui'
 
 const text =
   '## A custom heading\n\nLinks show an arrow, [like this one](https://example.com), and code is not highlighted.\n\n```sh\nls -la\n```'
@@ -9,9 +9,9 @@ export default function Custom() {
       <Markdown
         components={{
           heading: ({ children, level }) => (
-            <p style={{ margin: 0, fontWeight: 600 }}>
+            <Paragraph style={{ fontWeight: 'var(--m4x-font-weight-semibold)' }}>
               {'#'.repeat(level)} {children}
-            </p>
+            </Paragraph>
           ),
           link: ({ children, href }) => (
             <a href={href} style={{ textDecoration: 'underline dotted' }}>

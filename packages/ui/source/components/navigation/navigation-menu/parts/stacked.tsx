@@ -1,9 +1,9 @@
 import { forwardRef, useId } from 'react'
 
 import { ChevronDown } from '../../../../icons/index.js'
+import { Highlight } from '../../../effects/highlight/highlight.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { mark } from '../../../internal/helpers/mark.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import {
   navigationMenuItemContext,
   useNavigationMenuContext,
@@ -66,7 +66,7 @@ export const StackedList = forwardRef<HTMLUListElement, NavigationMenuListProps>
           mark(event.currentTarget, event.relatedTarget, options)
         }}
       >
-        <AnimatedHighlight className="m4x-navigation-menu__highlight" />
+        <Highlight className="m4x-navigation-menu__highlight" />
         <ul {...props} ref={ref} className={classNames('m4x-navigation-menu__list', className)} />
       </div>
     )

@@ -46,6 +46,7 @@ interface ControlButtonProps extends MediaControlProps {
   children: ReactNode
   label: string
   onClick: () => void
+  disabled?: boolean | undefined
   pressed?: boolean | undefined
   variant?: ButtonVariant | undefined
 }
@@ -53,6 +54,7 @@ interface ControlButtonProps extends MediaControlProps {
 export function ControlButton({
   children,
   className,
+  disabled,
   label,
   onClick,
   pressed,
@@ -62,6 +64,7 @@ export function ControlButton({
     <Tooltip content={label}>
       <Button
         className={classNames('m4x-media__button', className)}
+        disabled={disabled}
         variant={variant}
         size="icon-small"
         aria-label={label}

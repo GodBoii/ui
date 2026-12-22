@@ -1,8 +1,8 @@
 import { forwardRef, useRef } from 'react'
 
+import { Highlight } from '../../../effects/highlight/highlight.js'
+import { useHighlightTarget } from '../../../effects/highlight/use-highlight-target.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
-import { useHighlightTarget } from '../../../internal/primitives/animated-highlight/use-highlight-target.js'
 import type {
   TableAlign,
   TableBodyProps,
@@ -39,7 +39,7 @@ export const TableRoot = forwardRef<HTMLTableElement, TableProps>(function Table
       onPointerLeave={highlight.handlePointerLeave}
       onPointerOver={highlight.handlePointerOver}
     >
-      <AnimatedHighlight followTargetShape />
+      <Highlight followTargetShape />
       <table ref={ref} className={classNames('m4x-table', className)} {...props}>
         {children}
       </table>

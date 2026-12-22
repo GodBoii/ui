@@ -1,0 +1,35 @@
+---
+title: Highlight
+description: A single background surface that glides and morphs between highlighted items.
+tags: [highlight, indicator, motion, hover, focus, pill]
+---
+
+## Usage
+
+```tsx
+import { Highlight } from '@dotm4x/ui'
+
+export function Example() {
+  return (
+    <div style={{ position: 'relative', isolation: 'isolate' }}>
+      <Highlight followTargetShape />
+      {/* Mark the active or hovered item with data-highlighted */}
+    </div>
+  )
+}
+```
+
+Place `Highlight` as the first child of a positioned container. It tracks the element matching `selector` (by default `[data-highlighted]`) and animates its position, size, and corner radii with a spring.
+
+## Examples
+
+### Default
+
+Hover or focus an item to move the highlight to it.
+
+<Demo name="default" />
+
+## Accessibility
+
+- Renders with `aria-hidden="true"` and `pointer-events: none`.
+- Respects `prefers-reduced-motion: reduce` by jumping immediately without spring animation.

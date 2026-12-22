@@ -23,7 +23,6 @@ export function Content({ className }: RichTextPartProps): ReactElement {
         <Textarea
           aria-label={labels.source}
           autoFocus
-          autoSize
           className="m4x-rich-text-editor__source"
           readOnly={!editable}
           spellCheck={false}

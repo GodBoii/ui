@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 
+import { Card } from '../../content/card/card.js'
 import { Shortcut } from '../../content/shortcut/shortcut.js'
 
 import { ContextMenu } from './context-menu.js'
@@ -18,18 +19,27 @@ export default meta
 
 type StoryCase = StoryObj<typeof meta>
 
+function TriggerCard({ children }: { children: ReactNode }) {
+  return (
+    <Card style={{ width: '18rem', cursor: 'context-menu', textAlign: 'center' }}>
+      <Card.Content>{children}</Card.Content>
+    </Card>
+  )
+}
+
 export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
-        story: 'The default context menu triggered by right-clicking.',
+        story:
+          'The default context menu, which moves to the new pointer when right-clicked elsewhere.',
       },
     },
   },
   render: () => (
     <ContextMenu>
       <ContextMenu.Trigger>
-        <p>Right click here</p>
+        <TriggerCard>Right click here</TriggerCard>
       </ContextMenu.Trigger>
       <ContextMenu.Content>
         <ContextMenu.Item>Rename</ContextMenu.Item>
@@ -38,6 +48,67 @@ export const Default: StoryCase = {
         <ContextMenu.Item>Archive</ContextMenu.Item>
       </ContextMenu.Content>
     </ContextMenu>
+  ),
+}
+
+export const BetweenAreas: StoryCase = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Menus grouped in ContextMenu.Areas share one popup that travels between areas and swaps their options.',
+      },
+    },
+  },
+  render: () => (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+        gap: 'var(--m4x-spacing-4)',
+      }}
+    >
+      <ContextMenu.Areas>
+        <ContextMenu>
+          <ContextMenu.Trigger>
+            <TriggerCard>Right-click the note</TriggerCard>
+          </ContextMenu.Trigger>
+          <ContextMenu.Content>
+            <ContextMenu.Item>Rename</ContextMenu.Item>
+            <ContextMenu.Item>Duplicate</ContextMenu.Item>
+            <ContextMenu.Submenu>
+              <ContextMenu.SubmenuTrigger>Move to</ContextMenu.SubmenuTrigger>
+              <ContextMenu.Content>
+                <ContextMenu.Item>Archive</ContextMenu.Item>
+                <ContextMenu.Item>Trash</ContextMenu.Item>
+              </ContextMenu.Content>
+            </ContextMenu.Submenu>
+            <ContextMenu.Separator />
+            <ContextMenu.Item>Delete</ContextMenu.Item>
+          </ContextMenu.Content>
+        </ContextMenu>
+        <ContextMenu>
+          <ContextMenu.Trigger>
+            <TriggerCard>Right-click the task</TriggerCard>
+          </ContextMenu.Trigger>
+          <ContextMenu.Content>
+            <ContextMenu.Item>Mark complete</ContextMenu.Item>
+            <ContextMenu.Item>Set priority</ContextMenu.Item>
+            <ContextMenu.Item>Assign</ContextMenu.Item>
+            <ContextMenu.Submenu>
+              <ContextMenu.SubmenuTrigger>Add to</ContextMenu.SubmenuTrigger>
+              <ContextMenu.Content>
+                <ContextMenu.Item>Today</ContextMenu.Item>
+                <ContextMenu.Item>This week</ContextMenu.Item>
+                <ContextMenu.Item>Someday</ContextMenu.Item>
+              </ContextMenu.Content>
+            </ContextMenu.Submenu>
+            <ContextMenu.Separator />
+            <ContextMenu.Item>Delete</ContextMenu.Item>
+          </ContextMenu.Content>
+        </ContextMenu>
+      </ContextMenu.Areas>
+    </div>
   ),
 }
 
@@ -52,7 +123,7 @@ export const Groups: StoryCase = {
   render: () => (
     <ContextMenu>
       <ContextMenu.Trigger>
-        <p>Right click a note</p>
+        <TriggerCard>Right click a note</TriggerCard>
       </ContextMenu.Trigger>
       <ContextMenu.Content>
         <ContextMenu.Group>
@@ -100,7 +171,7 @@ export const Submenu: StoryCase = {
   render: () => (
     <ContextMenu>
       <ContextMenu.Trigger>
-        <p>Right click to export</p>
+        <TriggerCard>Right click to export</TriggerCard>
       </ContextMenu.Trigger>
       <ContextMenu.Content>
         <ContextMenu.Item>Copy link</ContextMenu.Item>
@@ -124,7 +195,7 @@ function CheckboxAndRadioExample() {
   return (
     <ContextMenu>
       <ContextMenu.Trigger>
-        <p>Right click the list</p>
+        <TriggerCard>Right click the list</TriggerCard>
       </ContextMenu.Trigger>
       <ContextMenu.Content>
         <ContextMenu.Group>

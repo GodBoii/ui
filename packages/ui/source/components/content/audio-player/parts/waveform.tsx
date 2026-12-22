@@ -54,6 +54,7 @@ export function Waveform({
   const data = useRef({ peaks, duration: track?.duration })
 
   data.current = { peaks: peaks ?? track?.peaks, duration: track?.duration }
+  const peaksOfTrack = peaks ?? track?.peaks
   const live = duration === Number.POSITIVE_INFINITY
   const failed = failedSource !== null && failedSource === source
 
@@ -61,8 +62,6 @@ export function Waveform({
     if (!source || live) {
       return undefined
     }
-
-    const peaksOfTrack = data.current.peaks
 
     if (peaksOfTrack) {
       setChannels(readPeaks(peaksOfTrack))
@@ -82,7 +81,7 @@ export function Waveform({
     return () => {
       controller.abort()
     }
-  }, [live, source])
+  }, [live, peaksOfTrack, source])
 
   useLayoutEffect(() => {
     const element = container.current
@@ -93,8 +92,12 @@ export function Waveform({
 
     const read = () => {
       const style = getComputedStyle(element)
+      const played = style.textDecorationColor
+      const wave = style.color
 
-      setColors({ played: style.textDecorationColor, wave: style.color })
+      setColors((previous) =>
+        previous.played === played && previous.wave === wave ? previous : { played, wave },
+      )
     }
 
     const resize = new ResizeObserver((entries) => {
@@ -107,7 +110,9 @@ export function Waveform({
     resize.observe(element)
     theme.observe(document.documentElement, {
       attributeFilter: ['data-mode', 'data-theme', 'class'],
-      subtree: true,
+    })
+    theme.observe(document.body, {
+      attributeFilter: ['data-mode', 'data-theme', 'class'],
     })
 
     return () => {
@@ -233,7 +238,10 @@ export function Waveform({
       }}
       onPointerUp={(event) => {
         dragging.current = false
-        if ('releasePointerCapture' in event.currentTarget) {
+        if (
+          'hasPointerCapture' in event.currentTarget &&
+          event.currentTarget.hasPointerCapture(event.pointerId)
+        ) {
           event.currentTarget.releasePointerCapture(event.pointerId)
         }
       }}

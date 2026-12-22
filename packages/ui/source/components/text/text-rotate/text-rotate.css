@@ -21,4 +21,10 @@
   .m4x-text-rotate > [data-past] {
     translate: 0 -0.6em;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-text-rotate > span {
+      transition: none;
+    }
+  }
 }

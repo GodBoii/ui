@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react'
 
+import { Highlight } from '../../../effects/highlight/highlight.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { usePaginationContext } from '../context.js'
 import { getPaginationRange } from '../helpers/range.js'
 import { messages } from '../messages.js'
@@ -17,7 +17,7 @@ export function PaginationItems({ className, ...props }: PaginationItemsProps): 
 
   return (
     <div {...props} className={classNames('m4x-pagination__items', className)}>
-      <AnimatedHighlight className="m4x-pagination__indicator" followTargetShape />
+      <Highlight className="m4x-pagination__indicator" followTargetShape />
       {range.map((item) => {
         if (item.type === 'ellipsis') {
           return (

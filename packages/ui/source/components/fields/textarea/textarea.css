@@ -18,6 +18,5 @@
 
   .m4x-textarea--auto-size {
     field-sizing: content;
-    resize: none;
   }
 }

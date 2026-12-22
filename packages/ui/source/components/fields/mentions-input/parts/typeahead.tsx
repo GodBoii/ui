@@ -25,9 +25,9 @@ import {
   useState,
 } from 'react'
 
+import { Highlight } from '../../../effects/highlight/highlight.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
 import { filterItems, findMention, getNextIndex, type MentionMatch } from '../helpers/match.js'
 import { createMentionNode, MentionNode } from '../helpers/mention-node.js'
@@ -320,7 +320,7 @@ export function MentionTypeahead({
             role: 'presentation',
             children: (
               <>
-                <AnimatedHighlight />
+                <Highlight />
                 <ul
                   aria-label={shown.label ?? text.suggestions}
                   className="m4x-mentions-input__list m4x-option-list"

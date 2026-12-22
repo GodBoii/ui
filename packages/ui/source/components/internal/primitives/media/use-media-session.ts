@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 
 import { useMediaStore } from './player.js'
 
@@ -25,6 +25,8 @@ export function useMediaSession({
 }: MediaSessionOptions): void {
   const started = useMediaStore((state) => state.started)
   const currentTime = useMediaStore((state) => state.currentTime)
+  const currentTimeRef = useRef(currentTime)
+  currentTimeRef.current = currentTime
   const play = useMediaStore((state) => state.play)
   const pause = useMediaStore((state) => state.pause)
   const seek = useMediaStore((state) => state.seek)
@@ -51,9 +53,9 @@ export function useMediaSession({
       ['pause', pause],
       [
         'seekbackward',
-        () => void seek(Math.max(currentTime - seekSeconds, 0)).catch(() => undefined),
+        () => void seek(Math.max(currentTimeRef.current - seekSeconds, 0)).catch(() => undefined),
       ],
-      ['seekforward', () => void seek(currentTime + seekSeconds).catch(() => undefined)],
+      ['seekforward', () => void seek(currentTimeRef.current + seekSeconds).catch(() => undefined)],
       ['previoustrack', onPrevious ?? null],
       ['nexttrack', onNext ?? null],
     ]
@@ -67,5 +69,5 @@ export function useMediaSession({
         navigator.mediaSession.setActionHandler(action, null)
       })
     }
-  }, [currentTime, onNext, onPrevious, pause, play, seek, seekSeconds, started])
+  }, [onNext, onPrevious, pause, play, seek, seekSeconds, started])
 }

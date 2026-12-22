@@ -1,7 +1,23 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { type ReactNode, useState } from 'react'
 
-import { Box, Code, FileText, Folder, Home, Settings } from '../../../icons/index.js'
+import {
+  Box,
+  Camera,
+  Circle,
+  Code,
+  Eye,
+  EyeOff,
+  FileText,
+  Folder,
+  Home,
+  Lightbulb,
+  Plane,
+  Settings,
+} from '../../../icons/index.js'
+import { Button } from '../../actions/button/button.js'
 
+import { moveTreeNode } from './helpers/tree.js'
 import { Tree } from './tree.js'
 import type { TreeNode } from './types.js'
 
@@ -157,4 +173,111 @@ export const Deep: StoryCase = {
       ]}
     />
   ),
+}
+
+export const Lines: StoryCase = {
+  parameters: {
+    docs: { description: { story: 'Shows connector lines between branches and children.' } },
+  },
+  render: () => (
+    <Tree
+      aria-label="Scene"
+      defaultExpandedIds={['root']}
+      items={[
+        {
+          id: 'root',
+          label: 'Root',
+          children: [
+            { id: 'camera', label: 'Camera' },
+            { id: 'light', label: 'Light' },
+            { id: 'box', label: 'Box' },
+            { id: 'plane', label: 'Plane' },
+          ],
+        },
+      ]}
+      showLines
+    />
+  ),
+}
+
+const outlinerIcons: { [key: string]: ReactNode } = {
+  camera: <Camera aria-hidden="true" />,
+  light: <Lightbulb aria-hidden="true" />,
+  box: <Box aria-hidden="true" />,
+  plane: <Plane aria-hidden="true" />,
+}
+
+const outlinerInitialItems: TreeNode[] = [
+  {
+    id: 'root',
+    label: 'Root',
+    icon: <Circle aria-hidden="true" />,
+    children: [
+      { id: 'camera', label: 'Camera', icon: outlinerIcons.camera },
+      { id: 'light', label: 'Light', icon: outlinerIcons.light },
+      { id: 'box', label: 'Box', icon: outlinerIcons.box },
+      { id: 'plane', label: 'Plane', icon: outlinerIcons.plane },
+    ],
+  },
+]
+
+function OutlinerExample() {
+  const [items, setItems] = useState(outlinerInitialItems)
+  const [selected, setSelected] = useState<string[]>(['camera'])
+  const [hidden, setHidden] = useState<{ [key: string]: boolean }>({})
+
+  function withActions(nodes: TreeNode[]): TreeNode[] {
+    return nodes.map((node) => {
+      if (node.children) {
+        return { ...node, children: withActions(node.children) }
+      }
+
+      const isHidden = hidden[node.id] ?? false
+      const label = typeof node.label === 'string' ? node.label : node.id
+
+      return {
+        ...node,
+        actions: (
+          <Button
+            aria-label={isHidden ? `Show ${label}` : `Hide ${label}`}
+            aria-pressed={isHidden}
+            data-icon-hover=""
+            size="icon-small"
+            variant="ghost"
+            onClick={() => {
+              setHidden((current) => ({ ...current, [node.id]: !isHidden }))
+            }}
+          >
+            {isHidden ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+          </Button>
+        ),
+      }
+    })
+  }
+
+  return (
+    <Tree
+      aria-label="Scene objects"
+      defaultExpandedIds={['root']}
+      items={withActions(items)}
+      selectedIds={selected}
+      selectionMode="multiple"
+      showLines
+      onMove={(move) => {
+        setItems((current) => moveTreeNode(current, move))
+      }}
+      onSelectionChange={setSelected}
+    />
+  )
+}
+
+export const Outliner: StoryCase = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Combines row actions, multiple selection, connector lines, and moving nodes.',
+      },
+    },
+  },
+  render: () => <OutlinerExample />,
 }

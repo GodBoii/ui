@@ -342,5 +342,5 @@ export function getStrokeOutline(
     endCap.push(rotateAround(around, end, halfTurn * 3 * t))
   }
 
-  return [...left, ...endCap, ...[...right].reverse(), ...startCap]
+  return [...left, ...endCap, ...right.toReversed(), ...startCap]
 }

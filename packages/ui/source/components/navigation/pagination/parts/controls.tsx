@@ -51,7 +51,10 @@ function PaginationEdgeControl({
       disabled={boundaryDisabled || disabled}
       onClick={(event) => {
         onClick?.(event)
-        onNavigate()
+
+        if (!event.defaultPrevented) {
+          onNavigate()
+        }
       }}
       className={classNames('m4x-pagination__edge', className)}
     >

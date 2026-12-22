@@ -14,10 +14,11 @@ import {
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import { readMotion } from '../../../internal/helpers/read-motion.js'
 import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
 import { useImageZoomContext } from '../context.js'
-import { measureFlight, readMotion } from '../helpers/flight.js'
+import { measureFlight } from '../helpers/flight.js'
 import type { Size } from '../helpers/zoom.js'
 import { messages } from '../messages.js'
 import type { ImageZoomContentProps } from '../types.js'
@@ -292,7 +293,7 @@ export const ImageZoomContent = forwardRef<HTMLDivElement, ImageZoomContentProps
       drag.y = event.clientY
     }
 
-    function handlePointerUp(event: PointerEvent<HTMLImageElement>): void {
+    function handlePointerUp(event: PointerEvent<HTMLImageElement>, cancelled = false): void {
       const drag = dragRef.current
       dragRef.current = null
       setDragging(false)
@@ -302,7 +303,7 @@ export const ImageZoomContent = forwardRef<HTMLDivElement, ImageZoomContentProps
       }
 
       // A press that did not move zooms in where it was, or zooms back out.
-      if (drag && !drag.moved) {
+      if (drag && !drag.moved && !cancelled) {
         if (zoom.scale > 1) {
           zoomAt(1, { x: 0, y: 0 }, getSize())
         } else {
@@ -371,6 +372,14 @@ export const ImageZoomContent = forwardRef<HTMLDivElement, ImageZoomContentProps
       latest.current = { direction, getDirection, reduceMotion, value }
     })
     const leavingRef = useRef<Animation | null>(null)
+
+    useEffect(() => {
+      return () => {
+        if (wheelTimer.current) {
+          clearTimeout(wheelTimer.current)
+        }
+      }
+    }, [])
 
     useEffect(() => {
       if (!resolvedSrc || resolvedSrc === shown.src) {
@@ -515,7 +524,9 @@ export const ImageZoomContent = forwardRef<HTMLDivElement, ImageZoomContentProps
                     : previous,
                 )
               }}
-              onPointerCancel={handlePointerUp}
+              onPointerCancel={(event) => {
+                handlePointerUp(event, true)
+              }}
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}

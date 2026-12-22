@@ -173,22 +173,35 @@ export function formatFileSize(bytes: number): string {
   return `${String(rounded)} ${String(units[unitIndex])}`
 }
 
+export interface FileConstraintLabels {
+  accepted: (accept: string) => string
+  perFile: (size: string) => string
+  files: (count: number) => string
+}
+
+const defaultConstraintLabels: FileConstraintLabels = {
+  accepted: (accept) => `Accepted: ${accept}`,
+  perFile: (size) => `up to ${size} per file`,
+  files: (count) => `up to ${String(count)} files`,
+}
+
 /** Summarizes the selection constraints for display in the dropzone. */
 export function describeFileConstraints(
   constraints: Pick<FileUploadConstraints, 'accept' | 'maxFileSize' | 'maxFiles' | 'multiple'>,
+  labels: FileConstraintLabels = defaultConstraintLabels,
 ): string {
   const parts: string[] = []
 
   if (constraints.accept) {
-    parts.push(`Accepted: ${constraints.accept}`)
+    parts.push(labels.accepted(constraints.accept))
   }
 
   if (constraints.maxFileSize !== undefined) {
-    parts.push(`up to ${formatFileSize(constraints.maxFileSize)} per file`)
+    parts.push(labels.perFile(formatFileSize(constraints.maxFileSize)))
   }
 
   if (constraints.multiple && constraints.maxFiles !== undefined) {
-    parts.push(`up to ${String(constraints.maxFiles)} files`)
+    parts.push(labels.files(constraints.maxFiles))
   }
 
   return parts.join(', ')

@@ -6,4 +6,10 @@
   .m4x-text-weight-hover__letters > span {
     transition: font-weight var(--m4x-duration-fast) var(--m4x-easing-standard);
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-text-weight-hover__letters > span {
+      transition: none;
+    }
+  }
 }

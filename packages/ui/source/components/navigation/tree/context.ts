@@ -1,6 +1,19 @@
-import { createContext, useContext } from 'react'
+import { createContext, type PointerEvent, useContext } from 'react'
 
-import type { TreeNode } from './types.js'
+import type { TreeDropPosition, TreeNode } from './types.js'
+
+export interface TreeSelectionModifiers {
+  ctrlKey?: boolean | undefined
+  metaKey?: boolean | undefined
+  shiftKey?: boolean | undefined
+}
+
+export interface TreeDragState {
+  activeId: string
+  overId?: string | undefined
+  position?: TreeDropPosition | undefined
+  mode?: 'pointer' | 'keyboard' | undefined
+}
 
 export interface TreeContextValue {
   compact: boolean
@@ -8,6 +21,12 @@ export interface TreeContextValue {
   focusId: string | null
   setFocusId: (id: string) => void
   setExpanded: (id: string, open: boolean) => void
+  selectionEnabled: boolean
+  selected: Set<string>
+  selectNode: (node: TreeNode, modifiers?: TreeSelectionModifiers) => void
+  dragEnabled: boolean
+  drag: TreeDragState | null
+  startPointerDrag: (node: TreeNode, event: PointerEvent<HTMLElement>) => void
   activeId?: string | undefined
   /** The active node while it can be seen, so the current indicator has a row to follow. */
   currentId?: string | undefined

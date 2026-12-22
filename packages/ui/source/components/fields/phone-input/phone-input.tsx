@@ -102,7 +102,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
     },
   })
 
-  const offered = [...(countries ?? getCountries())].sort((first, second) =>
+  const offered = (countries ?? getCountries()).toSorted((first, second) =>
     (names.get(first) ?? first).localeCompare(names.get(second) ?? second, locale),
   )
   const preferred = (preferredCountries ?? []).filter((code) => offered.includes(code))

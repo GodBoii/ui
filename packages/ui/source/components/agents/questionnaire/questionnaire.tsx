@@ -195,7 +195,6 @@ const QuestionnaireQuestion = forwardRef<HTMLFieldSetElement, QuestionnaireQuest
         >
           {kind === 'text' ? (
             <Textarea
-              autoSize
               label={label}
               resize="none"
               rows={2}

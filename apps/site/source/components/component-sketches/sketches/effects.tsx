@@ -48,7 +48,7 @@ export const effects: Sketches = {
       <B w={60} h={4} className="sketch-shadow" />
     </Col>
   ),
-  'highlight-effect': () => (
+  highlight: () => (
     <span className="sketch__segments sketch__segments--wide">
       <span className="sketch__segment-ring sketch-slide-segment" />
       {times(3).map((item) => (

@@ -107,7 +107,7 @@ export function TimePickerPopup({ picker, presets }: TimePickerPopupProps): Reac
           ))}
         </TimeColumn>
         {format === '12h' && (
-          <TimeColumn legend="AM/PM">
+          <TimeColumn legend={`${dayPeriods.am}/${dayPeriods.pm}`}>
             {(['am', 'pm'] as const).map((period) => (
               <TimeOption
                 key={period}

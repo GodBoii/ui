@@ -33,6 +33,18 @@
     min-width: 0;
   }
 
+  /* Keep the item's own connector line in place while its content lifts away. */
+  .m4x-tree__item[data-dragged] {
+    pointer-events: none;
+  }
+
+  .m4x-tree__item[data-dragged] > .m4x-tree__row,
+  .m4x-tree__item[data-dragged] > .m4x-tree__row-group,
+  .m4x-tree__item[data-dragged] > .m4x-tree__branch,
+  .m4x-tree__item[data-dragged] > .m4x-tooltip {
+    visibility: hidden;
+  }
+
   .m4x-tree__row {
     position: relative;
     z-index: 1;
@@ -69,6 +81,57 @@
     color: var(--m4x-color-text);
   }
 
+  .m4x-tree__row-group {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: var(--m4x-spacing-1);
+  }
+
+  .m4x-tree__row-group > .m4x-tree__row {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .m4x-tree__actions {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+    padding-inline-start: var(--m4x-spacing-1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-tree__row-group:hover > .m4x-tree__actions,
+  .m4x-tree__row-group:has(:focus-visible) > .m4x-tree__actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .m4x-tree__row[data-selected],
+  .m4x-tree__row[aria-current='page'] {
+    color: var(--m4x-color-text);
+    font-weight: var(--m4x-font-weight-semibold);
+  }
+
+  .m4x-tree__row[data-dragging] {
+    opacity: 0.35;
+  }
+
+  .m4x-tree-root[data-tree-dragging] {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .m4x-tree__row[data-drop-position='inside'] {
+    background: var(--m4x-color-surface-hover);
+    color: var(--m4x-color-text);
+  }
+
   .m4x-tree__row:hover:not(:disabled):not([aria-disabled='true']):not([data-highlighted]) {
     background: var(--m4x-color-surface-hover);
     color: var(--m4x-color-text);
@@ -85,15 +148,10 @@
     cursor: not-allowed;
   }
 
-  .m4x-tree__row[aria-current='page'] {
-    color: var(--m4x-color-text);
-    font-weight: var(--m4x-font-weight-semibold);
-  }
-
-  /* The current row is marked by a segment of the guide line that leads to it, which glides along
-     the lines to the new row. Until it can be measured, which needs the page to be running, the row
-     draws the marker itself. */
-  .m4x-tree-root:not([data-current-indicator]) .m4x-tree__row[aria-current='page']::before {
+  /* The current / selected rows are marked by a segment of the guide line that leads to them.
+     The current row's marker glides between rows; selected rows draw the same marker themselves. */
+  .m4x-tree-root:not([data-current-indicator]) .m4x-tree__row[aria-current='page']::before,
+  .m4x-tree__overlay .m4x-tree__row[data-selected]::before {
     position: absolute;
     inset-block: var(--m4x-spacing-2);
     inset-inline-start: 0;
@@ -101,6 +159,14 @@
     border-radius: var(--m4x-radius-md);
     background: var(--m4x-color-primary);
     content: '';
+  }
+
+  .m4x-tree__overlay .m4x-tree__group .m4x-tree__row[data-selected]::before {
+    inset-inline-start: calc(-1 * (var(--m4x-border-width) + var(--m4x-spacing-2)));
+  }
+
+  .m4x-tree__overlay .m4x-tree--lines .m4x-tree__group .m4x-tree__row[data-selected]::before {
+    inset-inline-start: calc(-1 * (var(--m4x-border-width) + var(--m4x-spacing-4)));
   }
 
   .m4x-tree__row[data-highlighted] {
@@ -170,6 +236,28 @@
   }
 
   .m4x-tree__group[hidden] {
+    display: none;
+  }
+
+  .m4x-tree--lines .m4x-tree__group {
+    padding-inline-start: var(--m4x-spacing-4);
+  }
+
+  .m4x-tree--lines .m4x-tree__group > .m4x-tree__item {
+    position: relative;
+  }
+
+  .m4x-tree--lines .m4x-tree__group > .m4x-tree__item::before {
+    position: absolute;
+    inset-inline-start: calc(-1 * var(--m4x-spacing-4));
+    top: calc(var(--m4x-spacing-10) / 2 - var(--m4x-border-width) / 2);
+    width: var(--m4x-spacing-4);
+    border-top: var(--m4x-border-width) solid var(--m4x-color-border-strong);
+    content: '';
+    pointer-events: none;
+  }
+
+  .m4x-tree--compact .m4x-tree__group > .m4x-tree__item::before {
     display: none;
   }
 
@@ -317,6 +405,7 @@
     .m4x-tree__row,
     .m4x-tree__label,
     .m4x-tree__chevron,
+    .m4x-tree__actions,
     .m4x-tree__branch > .m4x-collapsible__content {
       transition: none;
     }

@@ -24,4 +24,9 @@ export type CollapsibleProps = HTMLAttributes<HTMLDivElement> & {
 export type CollapsibleTriggerProps = ComponentPropsWithoutRef<'button'>
 
 /** Props for {@link CollapsibleContent}, in addition to native `div` attributes. */
-export type CollapsibleContentProps = HTMLAttributes<HTMLDivElement>
+export type CollapsibleContentProps = HTMLAttributes<HTMLDivElement> & {
+  /** Class added to the animated panel that wraps the content. */
+  panelClassName?: string | undefined
+  /** Attributes for the animated panel, such as its role or accessible name. */
+  panelProps?: Omit<ComponentPropsWithoutRef<'div'>, 'className'> | undefined
+}

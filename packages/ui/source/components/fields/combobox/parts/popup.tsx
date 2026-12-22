@@ -3,8 +3,8 @@ import { forwardRef, Fragment, useEffect, useState } from 'react'
 
 import { durationEnter } from '../../../../styles/motion.js'
 import { AutoSize } from '../../../effects/auto-size/auto-size.js'
+import { Highlight } from '../../../effects/highlight/highlight.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { FloatingPopup } from '../../../internal/primitives/floating-popup/floating-popup.js'
 import { StaggerOptions } from '../../../internal/primitives/stagger-options/stagger-options.js'
 import { isOptionGroup } from '../helpers/items.js'
@@ -65,7 +65,7 @@ export const ComboboxContent = forwardRef<HTMLDivElement, ComboboxContentProps>(
           children: (
             <>
               <StaggerOptions />
-              <AnimatedHighlight />
+              <Highlight />
               {children}
             </>
           ),

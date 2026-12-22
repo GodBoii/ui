@@ -8,6 +8,7 @@ import { Dialog, type DialogProps } from '../../../../source/components/overlays
 
 afterEach(() => {
   cleanup()
+  vi.restoreAllMocks()
 })
 
 function renderDialog(props: Partial<DialogProps> = {}) {

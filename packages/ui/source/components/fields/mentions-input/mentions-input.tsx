@@ -166,7 +166,7 @@ export const MentionsInput = forwardRef<HTMLDivElement, MentionsInputProps>(func
           {error}
         </Field.Error>
       )}
-      {name !== undefined && <input name={name} type="hidden" value={text} />}
+      {name !== undefined && <input name={name} type="hidden" disabled={disabled} value={text} />}
     </Field>
   )
 })

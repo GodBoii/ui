@@ -1,10 +1,10 @@
 import { forwardRef, useId } from 'react'
 
 import { ColorSwatch } from '../../../content/color-swatch/color-swatch.js'
+import { Highlight } from '../../../effects/highlight/highlight.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { selectEdgeRadioOnKeyDown } from '../../../internal/helpers/radio-edge-keys.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
 import { useColorControl } from '../context.js'
 import { isSameColor, parseColor } from '../helpers/color.js'
 import { messages } from '../messages.js'
@@ -56,7 +56,7 @@ export const ColorPanelSwatches = forwardRef<HTMLDivElement, ColorSwatchesProps>
         }}
       >
         {/* One ring, which travels to the color chosen. */}
-        <AnimatedHighlight
+        <Highlight
           followTargetShape
           attributes={['data-checked']}
           className="m4x-color-swatches__ring"

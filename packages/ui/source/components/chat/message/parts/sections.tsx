@@ -11,10 +11,10 @@ import {
   useRef,
 } from 'react'
 
+import { Highlight } from '../../../effects/highlight/highlight.js'
+import { useHighlightTarget } from '../../../effects/highlight/use-highlight-target.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { useLocale } from '../../../internal/i18n/context.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
-import { useHighlightTarget } from '../../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { renderersContext } from '../context.js'
 import { builtIn, lookupOf, renderPart } from '../helpers/renderers.js'
 import type {
@@ -136,7 +136,7 @@ export const MessageActions = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivE
           highlight.handlePointerOver(event)
         }}
       >
-        <AnimatedHighlight followTargetShape />
+        <Highlight followTargetShape />
         {children}
       </div>
     )

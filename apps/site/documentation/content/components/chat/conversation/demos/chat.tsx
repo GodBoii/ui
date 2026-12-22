@@ -1,4 +1,4 @@
-import { Avatar, Composer, Conversation, Markdown, Message, Typing } from '@dotm4x/ui'
+import { Avatar, Composer, Conversation, Markdown, Message, Stack, Typing } from '@dotm4x/ui'
 import { useState } from 'react'
 
 interface Item {
@@ -15,15 +15,7 @@ export default function Chat() {
   const [busy, setBusy] = useState(false)
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 12,
-        height: 460,
-        width: 'min(32rem, 100%)',
-      }}
-    >
+    <Stack gap={3} style={{ height: 460, width: 'min(32rem, 100%)' }}>
       <div style={{ flex: 1, minHeight: 0 }}>
         <Conversation>
           {items.map((item) => (
@@ -89,6 +81,6 @@ export default function Chat() {
           <Composer.Submit />
         </Composer.Actions>
       </Composer>
-    </div>
+    </Stack>
   )
 }

@@ -14,6 +14,10 @@ export interface Texts {
   remove: (name: string) => string
   clearAll: string
   rejected: (count: number, names: string) => string
+  dropHere: string
+  accepted: (accept: string) => string
+  perFile: (size: string) => string
+  files: (count: number) => string
 }
 
 export const messages: Messages<Texts> = {
@@ -31,6 +35,10 @@ export const messages: Messages<Texts> = {
     remove: (name: string) => `إزالة ${name}`,
     clearAll: 'مسح الكل',
     rejected: (count: number, names: string) => `تم رفض ${String(count)} من الملفات: ${names}`,
+    dropHere: 'أسقط الملفات هنا',
+    accepted: (accept: string) => `المقبول: ${accept}`,
+    perFile: (size: string) => `حتى ${size} لكل ملف`,
+    files: (count: number) => `حتى ${String(count)} ملفات`,
   },
   de: {
     invalidType: 'Dieser Dateityp wird nicht unterstützt.',
@@ -46,6 +54,10 @@ export const messages: Messages<Texts> = {
     remove: (name: string) => `${name} entfernen`,
     clearAll: 'Alle entfernen',
     rejected: (count: number, names: string) => `${String(count)} Datei(en) abgelehnt: ${names}`,
+    dropHere: 'Dateien hier ablegen',
+    accepted: (accept: string) => `Akzeptiert: ${accept}`,
+    perFile: (size: string) => `bis ${size} pro Datei`,
+    files: (count: number) => `bis zu ${String(count)} Dateien`,
   },
   en: {
     invalidType: 'This file type is not supported.',
@@ -62,6 +74,10 @@ export const messages: Messages<Texts> = {
     clearAll: 'Clear all',
     rejected: (count: number, names: string) =>
       `${String(count)} ${count === 1 ? 'file was' : 'files were'} rejected: ${names}`,
+    dropHere: 'Drop files here',
+    accepted: (accept: string) => `Accepted: ${accept}`,
+    perFile: (size: string) => `up to ${size} per file`,
+    files: (count: number) => `up to ${String(count)} files`,
   },
   es: {
     invalidType: 'Este tipo de archivo no se admite.',
@@ -78,6 +94,10 @@ export const messages: Messages<Texts> = {
     clearAll: 'Quitar todo',
     rejected: (count: number, names: string) =>
       `${String(count)} archivo(s) rechazado(s): ${names}`,
+    dropHere: 'Suelta los archivos aquí',
+    accepted: (accept: string) => `Aceptado: ${accept}`,
+    perFile: (size: string) => `hasta ${size} por archivo`,
+    files: (count: number) => `hasta ${String(count)} archivos`,
   },
   fr: {
     invalidType: 'Ce type de fichier n’est pas pris en charge.',
@@ -93,6 +113,10 @@ export const messages: Messages<Texts> = {
     remove: (name: string) => `Retirer ${name}`,
     clearAll: 'Tout effacer',
     rejected: (count: number, names: string) => `${String(count)} fichier(s) refusé(s) : ${names}`,
+    dropHere: 'Déposez des fichiers ici',
+    accepted: (accept: string) => `Accepté : ${accept}`,
+    perFile: (size: string) => `jusqu’à ${size} par fichier`,
+    files: (count: number) => `jusqu’à ${String(count)} fichiers`,
   },
   it: {
     invalidType: 'Questo tipo di file non è supportato.',
@@ -108,6 +132,10 @@ export const messages: Messages<Texts> = {
     remove: (name: string) => `Rimuovi ${name}`,
     clearAll: 'Rimuovi tutto',
     rejected: (count: number, names: string) => `${String(count)} file rifiutati: ${names}`,
+    dropHere: 'Trascina i file qui',
+    accepted: (accept: string) => `Accettati: ${accept}`,
+    perFile: (size: string) => `fino a ${size} per file`,
+    files: (count: number) => `fino a ${String(count)} file`,
   },
   ja: {
     invalidType: 'この形式のファイルは使用できません。',
@@ -123,6 +151,10 @@ export const messages: Messages<Texts> = {
     remove: (name: string) => `${name}を削除`,
     clearAll: 'すべて削除',
     rejected: (count: number, names: string) => `${String(count)}件のファイルを拒否: ${names}`,
+    dropHere: 'ここにファイルをドロップ',
+    accepted: (accept: string) => `対応形式: ${accept}`,
+    perFile: (size: string) => `1ファイル最大 ${size}`,
+    files: (count: number) => `最大 ${String(count)} ファイル`,
   },
   ko: {
     invalidType: '지원하지 않는 파일 형식입니다.',
@@ -138,6 +170,10 @@ export const messages: Messages<Texts> = {
     remove: (name: string) => `${name} 삭제`,
     clearAll: '모두 지우기',
     rejected: (count: number, names: string) => `파일 ${String(count)}개 거부됨: ${names}`,
+    dropHere: '여기에 파일을 놓으세요',
+    accepted: (accept: string) => `허용: ${accept}`,
+    perFile: (size: string) => `파일당 최대 ${size}`,
+    files: (count: number) => `최대 ${String(count)}개`,
   },
   'pt-BR': {
     invalidType: 'Este tipo de arquivo não é aceito.',
@@ -153,6 +189,10 @@ export const messages: Messages<Texts> = {
     remove: (name: string) => `Remover ${name}`,
     clearAll: 'Limpar tudo',
     rejected: (count: number, names: string) => `${String(count)} arquivo(s) recusado(s): ${names}`,
+    dropHere: 'Solte arquivos aqui',
+    accepted: (accept: string) => `Aceitos: ${accept}`,
+    perFile: (size: string) => `até ${size} por arquivo`,
+    files: (count: number) => `até ${String(count)} arquivos`,
   },
   ru: {
     invalidType: 'Этот тип файла не поддерживается.',
@@ -168,6 +208,10 @@ export const messages: Messages<Texts> = {
     remove: (name: string) => `Удалить ${name}`,
     clearAll: 'Очистить всё',
     rejected: (count: number, names: string) => `Отклонено файлов: ${String(count)} (${names})`,
+    dropHere: 'Перетащите файлы сюда',
+    accepted: (accept: string) => `Допустимо: ${accept}`,
+    perFile: (size: string) => `до ${size} на файл`,
+    files: (count: number) => `до ${String(count)} файлов`,
   },
   'zh-CN': {
     invalidType: '不支持此文件类型。',
@@ -183,5 +227,9 @@ export const messages: Messages<Texts> = {
     remove: (name: string) => `移除 ${name}`,
     clearAll: '全部清除',
     rejected: (count: number, names: string) => `已拒绝 ${String(count)} 个文件：${names}`,
+    dropHere: '将文件拖到此处',
+    accepted: (accept: string) => `支持: ${accept}`,
+    perFile: (size: string) => `每个文件最大 ${size}`,
+    files: (count: number) => `最多 ${String(count)} 个文件`,
   },
 }

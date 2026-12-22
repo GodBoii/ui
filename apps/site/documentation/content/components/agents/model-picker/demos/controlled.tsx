@@ -1,4 +1,4 @@
-import { ModelPicker } from '@dotm4x/ui'
+import { ModelPicker, Stack } from '@dotm4x/ui'
 import { useState } from 'react'
 
 const models = [
@@ -11,9 +11,9 @@ export default function Controlled() {
   const [value, setValue] = useState<string | null>('sonnet')
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <Stack gap={2}>
       <ModelPicker models={models} value={value} onValueChange={setValue} />
       <span>Chosen: {value}</span>
-    </div>
+    </Stack>
   )
 }

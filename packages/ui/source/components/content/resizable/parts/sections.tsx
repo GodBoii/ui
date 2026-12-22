@@ -149,6 +149,16 @@ export const ResizablePanel = forwardRef<HTMLDivElement, ResizablePanelProps>(
 
     // Before the group has measured the panels, they start at the sizes that were asked for.
     const grow = layout?.[id] ?? firstLayout?.[id]
+    let collapseAt: number | undefined = 0
+    if (collapsedSize !== undefined) {
+      if (typeof collapsedSize === 'number') {
+        collapseAt = collapsedSize
+      } else {
+        collapseAt = collapsedSize.endsWith('%') ? Number.parseFloat(collapsedSize) : undefined
+      }
+    }
+
+    const collapsed = grow !== undefined && collapseAt !== undefined && grow <= collapseAt + 0.001
     let sizing: CSSProperties = { flexGrow: 1 }
 
     if (grow !== undefined) {
@@ -164,6 +174,8 @@ export const ResizablePanel = forwardRef<HTMLDivElement, ResizablePanelProps>(
         data-disabled={disabled ? true : undefined}
         data-panel=""
         id={id}
+        inert={collapsed || undefined}
+        aria-hidden={collapsed || undefined}
         style={{
           ...panelStyle,
           display: 'flex',
@@ -196,7 +208,7 @@ export const ResizableHandle = forwardRef<HTMLDivElement, ResizableHandleProps>(
     {
       children,
       className,
-      disabled,
+      disabled: ownDisabled = false,
       grip = false,
       id: idProp,
       onBlur,
@@ -217,7 +229,15 @@ export const ResizableHandle = forwardRef<HTMLDivElement, ResizableHandleProps>(
   ) {
     const generated = useId()
     const id = idProp ?? generated
-    const { aria, axis, dragging, handlers, registerHandle } = useGroupContext()
+    const {
+      aria,
+      axis,
+      disabled: groupDisabled,
+      dragging,
+      handlers,
+      registerHandle,
+    } = useGroupContext()
+    const disabled = ownDisabled || groupDisabled
     const element = useRef<HTMLDivElement | null>(null)
     const [focused, setFocused] = useState(false)
     const [hovered, setHovered] = useState(false)

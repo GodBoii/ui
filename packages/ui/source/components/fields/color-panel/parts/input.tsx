@@ -99,8 +99,13 @@ export const ColorPanelInput = forwardRef<HTMLInputElement, ColorInputProps>(
           onKeyDown?.(event)
 
           if (event.key === 'Enter') {
+            if (event.nativeEvent.isComposing) {
+              return
+            }
+
             commit()
           } else if (event.key === 'Escape') {
+            event.stopPropagation()
             setDraft(null)
           }
         }}

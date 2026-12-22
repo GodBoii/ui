@@ -60,6 +60,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         // The icon moves on a press, not as the pointer passes.
         {...props}
         {...elementProps}
+        {...(element.type === 'button' && elementProps.type === undefined ? { type } : {})}
         // The rendered element keeps its own ref when the button was given none.
         ref={ref ?? (elementProps.ref as typeof ref)}
         aria-disabled={disabled ? true : (elementProps['aria-disabled'] as boolean | undefined)}

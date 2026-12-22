@@ -22,6 +22,31 @@ describe('ToggleGroup', () => {
     })
   })
 
+  it('moves its highlight between items on hover', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <ToggleGroup type="single" aria-label="Text alignment">
+        <ToggleGroup.Item value="left">Left</ToggleGroup.Item>
+        <ToggleGroup.Item value="center">Center</ToggleGroup.Item>
+      </ToggleGroup>,
+    )
+
+    const left = screen.getByRole('button', { name: 'Left' })
+    const center = screen.getByRole('button', { name: 'Center' })
+    expect(document.querySelector('.m4x-animated-highlight')).toBeInTheDocument()
+
+    await user.hover(left)
+    expect(left).toHaveAttribute('data-highlighted')
+
+    await user.hover(center)
+    expect(center).toHaveAttribute('data-highlighted')
+    expect(left).not.toHaveAttribute('data-highlighted')
+
+    await user.unhover(center)
+    expect(center).not.toHaveAttribute('data-highlighted')
+  })
+
   it('rejects empty item values', () => {
     expect(() =>
       render(

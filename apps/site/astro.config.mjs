@@ -7,20 +7,11 @@ const base = process.env.PUBLIC_BASE_PATH ?? ''
 
 // The library's styles and the site's own share one cascade layer, so whatever loads later wins.
 // Injected here, the library comes before the styles of any page, whatever order its imports are in.
-// Its components bring their own styles, and their names are read so none is dropped as unused.
 const libraryStylesFirst = {
   name: 'library-styles-first',
   hooks: {
     'astro:config:setup': ({ injectScript }) => {
-      injectScript(
-        'page-ssr',
-        [
-          "import '@dotm4x/ui/styles.css'",
-          "import * as library from '@dotm4x/ui'",
-          'Object.keys(library)',
-          "import '#/site.css'",
-        ].join('\n'),
-      )
+      injectScript('page-ssr', ["import '@dotm4x/ui/styles.css'", "import '#/site.css'"].join('\n'))
     },
   },
 }

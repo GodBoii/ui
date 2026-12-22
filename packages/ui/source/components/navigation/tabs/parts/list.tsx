@@ -44,8 +44,10 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
     children,
     className,
     onClickCapture,
+    onKeyDownCapture,
     onPointerCancel,
     onPointerDown,
+    onPointerDownCapture,
     onPointerMove,
     onPointerUp,
     ...props
@@ -174,10 +176,16 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
 
     const listRect = list.getBoundingClientRect()
     const tabRect = tab.getBoundingClientRect()
-    const past =
+    const left =
       Math.min(0, tabRect.left - listRect.left) || Math.max(0, tabRect.right - listRect.right)
-    if (past !== 0) {
-      list.scrollLeft += past
+    const top =
+      Math.min(0, tabRect.top - listRect.top) || Math.max(0, tabRect.bottom - listRect.bottom)
+    if (left !== 0) {
+      list.scrollLeft += left
+    }
+
+    if (top !== 0) {
+      list.scrollTop += top
     }
   }, [selectedValue])
 
@@ -218,10 +226,12 @@ export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(function TabsL
       activateOnFocus
       className={['m4x-tabs__list', className].filter(Boolean).join(' ')}
       data-dragging={drag.dragging || undefined}
-      onPointerDownCapture={() => {
+      onPointerDownCapture={(event) => {
+        onPointerDownCapture?.(event)
         setEngaged(true)
       }}
-      onKeyDownCapture={() => {
+      onKeyDownCapture={(event) => {
+        onKeyDownCapture?.(event)
         setEngaged(true)
       }}
       onPointerDown={(event: ReactPointerEvent<HTMLDivElement>) => {

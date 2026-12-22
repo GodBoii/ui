@@ -14,10 +14,10 @@ import {
 import { ChevronLeft, ChevronRight } from '../../../icons/index.js'
 import { Button } from '../../actions/button/index.js'
 import { AutoSize } from '../../effects/auto-size/auto-size.js'
+import { Highlight } from '../../effects/highlight/highlight.js'
 import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
 import { useLocale } from '../../internal/i18n/context.js'
 import { useMessages } from '../../internal/i18n/messages.js'
-import { AnimatedHighlight } from '../../internal/primitives/animated-highlight/animated-highlight.js'
 
 import {
   addDays,
@@ -290,7 +290,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
           setHoveredDay(null)
         }}
       >
-        <AnimatedHighlight followTargetShape />
+        <Highlight followTargetShape />
         <AnimatePresence initial={false} mode="popLayout" custom={direction}>
           <CalendarMonth
             key={getDateKey(startOfMonth(visibleMonth))}

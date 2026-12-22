@@ -1,7 +1,7 @@
 import { Popover as BasePopover } from '@base-ui/react/popover'
 import { $toggleLink } from '@lexical/link'
 import { FORMAT_TEXT_COMMAND } from 'lexical'
-import { type ReactElement, useEffect, useState } from 'react'
+import { type ReactElement, useEffect, useRef, useState } from 'react'
 
 import {
   Bold,
@@ -52,6 +52,7 @@ export function BubbleMenu({ className }: RichTextPartProps): ReactElement | nul
   const { editable, editor, labels, selection, source } = useRichTextContext()
   const [area, setArea] = useState<DOMRect | undefined>(undefined)
   const [linking, setLinking] = useState(false)
+  const lastArea = useRef<DOMRect | undefined>(undefined)
 
   useEffect(() => {
     // While the address is typed the selection leaves the text, and the menu stays.
@@ -60,7 +61,13 @@ export function BubbleMenu({ className }: RichTextPartProps): ReactElement | nul
     }
 
     const follow = () => {
-      setArea(getSelectedArea(editor.getRootElement()))
+      const next = getSelectedArea(editor.getRootElement())
+
+      if (next) {
+        lastArea.current = next
+      }
+
+      setArea(next)
     }
 
     document.addEventListener('selectionchange', follow)
@@ -73,7 +80,10 @@ export function BubbleMenu({ className }: RichTextPartProps): ReactElement | nul
     }
   }, [editor, linking])
 
-  if (!area || !editable || source) {
+  const open = Boolean(area) && editable && !source
+  const anchor = area ?? lastArea.current
+
+  if (!anchor) {
     return null
   }
 
@@ -84,9 +94,9 @@ export function BubbleMenu({ className }: RichTextPartProps): ReactElement | nul
 
   return (
     <BasePopover.Root
-      open
-      onOpenChange={(open) => {
-        if (!open) {
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) {
           close()
         }
       }}
@@ -97,12 +107,13 @@ export function BubbleMenu({ className }: RichTextPartProps): ReactElement | nul
         Popup={BasePopover.Popup}
         placement={{ side: 'top', align: 'center', sideOffset: 8 }}
         positionerClassName="m4x-rich-text-editor__positioner"
-        positionerProps={{ anchor: { getBoundingClientRect: () => area } }}
+        positionerProps={{ anchor: { getBoundingClientRect: () => anchor } }}
         popupProps={{
           'aria-label': labels.selection,
           className: classNames(
             'm4x-rich-text-editor__bubble',
-            linking && 'm4x-floating-surface',
+            'm4x-floating-surface',
+            linking && 'm4x-rich-text-editor__bubble--linking',
             className,
           ),
           finalFocus: false,

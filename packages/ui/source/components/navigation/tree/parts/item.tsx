@@ -1,9 +1,16 @@
 'use client'
 
-import { type ReactElement, type ReactNode, useId, useState } from 'react'
+import {
+  type ReactElement,
+  type ReactNode,
+  type PointerEvent as ReactPointerEvent,
+  useId,
+  useState,
+} from 'react'
 
 import { ChevronDown } from '../../../../icons/index.js'
 import { Collapsible } from '../../../content/collapsible/collapsible.js'
+import { DragLayoutItem } from '../../../internal/primitives/drag/index.js'
 import { Tooltip } from '../../../overlays/tooltip/tooltip.js'
 import { useTreeContext } from '../context.js'
 import { getNodeText } from '../helpers/tree.js'
@@ -30,7 +37,7 @@ function MaybeTooltip({
 }: {
   compact: boolean
   text: string
-  children: ReactElement<{ 'aria-describedby'?: string }>
+  children: ReactElement<{ 'aria-describedby'?: string | undefined }>
 }): ReactElement {
   if (!compact) {
     return children
@@ -38,7 +45,7 @@ function MaybeTooltip({
 
   return (
     <Tooltip content={text} side="right">
-      {children}
+      {children as ReactElement<{ 'aria-describedby'?: string }>}
     </Tooltip>
   )
 }
@@ -48,17 +55,23 @@ export interface TreeItemProps {
   level: number
 }
 
-/** Renders one navigation tree node and, recursively, its children. */
+/** Renders one tree node and, recursively, its children. */
 export function TreeItem({ node, level }: TreeItemProps): ReactElement {
   const {
     activeId,
     compact,
     currentId,
+    drag,
+    dragEnabled,
     expanded,
     onAction,
     onNavigate,
     onCompactBranchClick,
+    selectNode,
+    selected,
+    selectionEnabled,
     setExpanded,
+    startPointerDrag,
     tabbableId,
   } = useTreeContext('TreeItem')
   const [beenOpened, setHasBeenOpened] = useState(false)
@@ -67,13 +80,46 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
   const branch = Boolean(node.children && node.children.length > 0)
   const expandedState = expanded.has(node.id)
   const active = activeId === node.id
+  const isSelected = selected.has(node.id)
+  const dragging = drag?.activeId === node.id
+  const pointerDragged = dragging && drag.mode === 'pointer'
+  const dropPosition = drag?.overId === node.id ? drag.position : undefined
   const text = getNodeText(node) || node.id
   const rowProps = {
     'data-tree-level': level,
     'data-tree-id': node.id,
     'data-tree-row': '',
     'data-tree-text': text,
+    'data-dragged': pointerDragged ? '' : undefined,
+    'data-dragging': dragging ? '' : undefined,
+    'data-drop-position': dropPosition,
+    'data-selected': isSelected ? '' : undefined,
     tabIndex: !node.disabled && node.id === tabbableId ? 0 : -1,
+    onPointerDown: dragEnabled
+      ? (event: ReactPointerEvent<HTMLElement>) => {
+          startPointerDrag(node, event)
+        }
+      : undefined,
+  }
+
+  const itemProps = {
+    'data-dragged': pointerDragged ? '' : undefined,
+    'data-drop-position': dropPosition,
+  }
+
+  function withActions(
+    row: ReactElement<{ 'aria-describedby'?: string | undefined }>,
+  ): ReactElement<{ 'aria-describedby'?: string | undefined }> {
+    if (!node.actions) {
+      return row
+    }
+
+    return (
+      <div className="m4x-tree__row-group" data-selected={isSelected ? '' : undefined}>
+        {row}
+        <span className="m4x-tree__actions">{node.actions}</span>
+      </div>
+    )
   }
 
   if (branch) {
@@ -86,7 +132,9 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
         className="m4x-tree__row m4x-tree__row--branch"
         data-current={node.id === currentId ? '' : undefined}
         disabled={node.disabled}
-        onClick={() => {
+        onClick={(event) => {
+          selectNode(node, event)
+
           if (compact) {
             onCompactBranchClick?.()
             return
@@ -104,14 +152,14 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
     )
 
     return (
-      <li className="m4x-tree__item">
+      <DragLayoutItem {...itemProps} className="m4x-tree__item">
         <Collapsible
           className="m4x-tree__branch"
           data-tree-stagger={beenOpened ? 'true' : undefined}
           open={expandedState}
         >
           <MaybeTooltip compact={compact} text={text}>
-            {trigger}
+            {withActions(trigger)}
           </MaybeTooltip>
           <Collapsible.Content className="m4x-tree__group-content" id={contentId}>
             <ul className="m4x-tree__group" hidden={compact || undefined}>
@@ -121,7 +169,7 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
             </ul>
           </Collapsible.Content>
         </Collapsible>
-      </li>
+      </DragLayoutItem>
     )
   }
 
@@ -142,6 +190,7 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
             return
           }
 
+          selectNode(node, event)
           onNavigate?.(node)
         }}
       >
@@ -150,11 +199,11 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
     )
 
     return (
-      <li className="m4x-tree__item">
+      <DragLayoutItem {...itemProps} className="m4x-tree__item">
         <MaybeTooltip compact={compact} text={text}>
-          {row}
+          {withActions(row)}
         </MaybeTooltip>
-      </li>
+      </DragLayoutItem>
     )
   }
 
@@ -165,7 +214,8 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
         aria-disabled={node.disabled ? true : undefined}
         className="m4x-tree__row"
         disabled={node.disabled}
-        onClick={() => {
+        onClick={(event) => {
+          selectNode(node, event)
           onAction(node)
         }}
         type="button"
@@ -175,19 +225,55 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
     )
 
     return (
-      <li className="m4x-tree__item">
+      <DragLayoutItem {...itemProps} className="m4x-tree__item">
         <MaybeTooltip compact={compact} text={text}>
-          {row}
+          {withActions(row)}
         </MaybeTooltip>
-      </li>
+      </DragLayoutItem>
     )
   }
 
-  return (
-    <li className="m4x-tree__item">
-      <div {...rowProps} aria-disabled="true" className="m4x-tree__row" tabIndex={-1}>
+  if (selectionEnabled) {
+    const row = (
+      <button
+        {...rowProps}
+        aria-disabled={node.disabled ? true : undefined}
+        className="m4x-tree__row"
+        disabled={node.disabled}
+        onClick={(event) => {
+          selectNode(node, event)
+        }}
+        type="button"
+      >
         {content}
-      </div>
-    </li>
+      </button>
+    )
+
+    return (
+      <DragLayoutItem {...itemProps} className="m4x-tree__item">
+        <MaybeTooltip compact={compact} text={text}>
+          {withActions(row)}
+        </MaybeTooltip>
+      </DragLayoutItem>
+    )
+  }
+
+  const row = (
+    <div
+      {...rowProps}
+      aria-disabled={node.disabled ? true : undefined}
+      className="m4x-tree__row"
+      tabIndex={dragEnabled ? rowProps.tabIndex : -1}
+    >
+      {content}
+    </div>
+  )
+
+  return (
+    <DragLayoutItem {...itemProps} className="m4x-tree__item">
+      <MaybeTooltip compact={compact} text={text}>
+        {withActions(row)}
+      </MaybeTooltip>
+    </DragLayoutItem>
   )
 }

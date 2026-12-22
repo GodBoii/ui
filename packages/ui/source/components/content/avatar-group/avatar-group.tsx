@@ -1,6 +1,9 @@
 import { Children, type CSSProperties, forwardRef } from 'react'
 
+import { useMessages } from '../../internal/i18n/messages.js'
+
 import { itemKey } from './helpers/item-key.js'
+import { messages } from './messages.js'
 import type { AvatarGroupProps } from './types.js'
 
 import './avatar-group.css'
@@ -19,6 +22,7 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function
   { children, className, max, size = 'medium', orientation = 'horizontal', overflow, ...props },
   ref,
 ) {
+  const text = useMessages(messages)
   const items = Children.toArray(children)
   const limit =
     max === undefined || !Number.isFinite(max) ? items.length : Math.max(0, Math.floor(max))
@@ -49,7 +53,7 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(function
           <span
             className="m4x-avatar-group__overflow"
             role="img"
-            aria-label={`${String(hiddenCount)} more ${hiddenCount === 1 ? 'avatar' : 'avatars'}`}
+            aria-label={text.more(hiddenCount)}
           >
             <span aria-hidden="true">
               {overflow === undefined ? `+${String(hiddenCount)}` : overflow}

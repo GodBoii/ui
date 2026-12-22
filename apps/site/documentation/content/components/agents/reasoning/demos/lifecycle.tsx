@@ -1,4 +1,4 @@
-import { Button, Reasoning } from '@dotm4x/ui'
+import { Button, Inline, Reasoning, Stack } from '@dotm4x/ui'
 import { useEffect, useState } from 'react'
 
 export default function Lifecycle() {
@@ -20,8 +20,8 @@ export default function Lifecycle() {
   }, [thinking])
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, width: 'min(28rem, 100%)' }}>
-      <div style={{ display: 'flex', gap: 8 }}>
+    <Stack gap={4} style={{ width: 'min(28rem, 100%)' }}>
+      <Inline gap={2}>
         <Button
           size="small"
           variant="outline"
@@ -42,12 +42,12 @@ export default function Lifecycle() {
         >
           Done
         </Button>
-      </div>
+      </Inline>
       {seconds !== null && (
         <Reasoning duration={seconds} streaming={thinking}>
           I should check the component first, then the styles that it uses.
         </Reasoning>
       )}
-    </div>
+    </Stack>
   )
 }

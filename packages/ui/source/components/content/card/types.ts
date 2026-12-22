@@ -18,11 +18,6 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
    * @default `'default'`
    */
   padding?: CardPadding | undefined
-  /**
-   * Animates the height when the content changes size. Defaults to `false`.
-   * @default `false`
-   */
-  autoSize?: boolean | undefined
 }
 
 /** Props for {@link CardHeader}, in addition to native `div` attributes. */

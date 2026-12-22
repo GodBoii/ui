@@ -117,7 +117,6 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
     .filter(Boolean)
     .join(' ')
 
-  // shortcut: the announcements are English only, add a prop for them when someone translates.
   function change(next: readonly string[], message: string): void {
     if (value === undefined) {
       setInternal(next)
@@ -207,6 +206,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
           readOnly={readOnly}
           required={required === true && tags.length === 0}
           type="text"
+          form={form}
           value={draft}
           onBlur={(event) => {
             onBlur?.(event)
@@ -308,6 +308,23 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(function T
         tags.map((tag) => (
           <input key={tag} disabled={disabled} form={form} name={name} type="hidden" value={tag} />
         ))}
+      {name !== undefined &&
+        draft.trim() !== '' &&
+        draft
+          .split(separator)
+          .map((tag) => tag.trim())
+          .filter((tag) => tag !== '' && !tags.includes(tag))
+          .slice(0, max === undefined ? undefined : Math.max(0, max - tags.length))
+          .map((tag, index) => (
+            <input
+              key={`pending-${String(index)}-${tag}`}
+              disabled={disabled}
+              form={form}
+              name={name}
+              type="hidden"
+              value={tag}
+            />
+          ))}
       <span aria-live="polite" className="m4x-visually-hidden" role="status">
         {announcement}
       </span>

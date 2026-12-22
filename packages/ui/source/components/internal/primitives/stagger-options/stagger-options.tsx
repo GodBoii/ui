@@ -1,4 +1,4 @@
-import { type ReactElement, useEffect, useRef } from 'react'
+import { type ReactElement, useEffect, useLayoutEffect, useRef } from 'react'
 
 import { durationEnter, easingSpring } from '../../../../styles/motion.js'
 
@@ -72,9 +72,29 @@ function stagger(popup: HTMLElement): () => void {
   }
 }
 
+/** Props for {@link StaggerOptions}. */
+export interface StaggerOptionsProps {
+  /** Whether the rows enter with the stagger. Defaults to `true`. */
+  enabled?: boolean | undefined
+}
+
 /** Brings the rows of the popup it sits in one after another, each time that popup opens. The popup is the closest `.m4x-floating-surface` above it. */
-export function StaggerOptions(): ReactElement {
+export function StaggerOptions({ enabled = true }: StaggerOptionsProps = {}): ReactElement {
   const marker = useRef<HTMLSpanElement>(null)
+  const enabledRef = useRef(enabled)
+  const stopRef = useRef<(() => void) | null>(null)
+  enabledRef.current = enabled
+
+  useLayoutEffect(() => {
+    if (enabled) {
+      return undefined
+    }
+
+    stopRef.current?.()
+    stopRef.current = null
+
+    return undefined
+  }, [enabled])
 
   useEffect(() => {
     // The marker may sit in a wrapper inside the popup, as in the menubar, so look up to the surface.
@@ -85,14 +105,13 @@ export function StaggerOptions(): ReactElement {
     }
 
     let open = false
-    let stop: (() => void) | undefined
 
     const check = (): void => {
       const now = popup.hasAttribute('data-open')
 
-      if (now && !open) {
-        stop?.()
-        stop = stagger(popup)
+      if (now && !open && enabledRef.current) {
+        stopRef.current?.()
+        stopRef.current = stagger(popup)
       }
 
       open = now
@@ -105,7 +124,8 @@ export function StaggerOptions(): ReactElement {
 
     return () => {
       observer.disconnect()
-      stop?.()
+      stopRef.current?.()
+      stopRef.current = null
     }
   }, [])
 

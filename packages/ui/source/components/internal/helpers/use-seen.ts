@@ -1,17 +1,34 @@
 import { type RefObject, useEffect, useState } from 'react'
 
-import { useOnScreen } from '../primitives/backdrop/use-frames.js'
-
 /** Whether the element has been on screen. An effect further down a page waits to be seen. */
 export function useSeen(ref: RefObject<Element | null>): boolean {
-  const onScreen = useOnScreen(ref)
   const [seen, setSeen] = useState(false)
 
   useEffect(() => {
-    if (onScreen) {
-      setSeen(true)
+    if (seen) {
+      return undefined
     }
-  }, [onScreen])
+
+    const node = ref.current
+
+    if (!node || typeof IntersectionObserver !== 'function') {
+      setSeen(true)
+      return undefined
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect()
+        setSeen(true)
+      }
+    })
+
+    observer.observe(node)
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [ref, seen])
 
   return seen
 }

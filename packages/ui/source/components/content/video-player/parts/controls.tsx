@@ -101,8 +101,8 @@ export function SettingsMenu({ className }: MediaControlProps): ReactElement {
           value={renditions.find((rendition) => rendition.selected)?.id ?? 'auto'}
           options={[
             { value: 'auto', label: labels.auto },
-            ...[...renditions]
-              .sort((first, second) => (second.height ?? 0) - (first.height ?? 0))
+            ...renditions
+              .toSorted((first, second) => (second.height ?? 0) - (first.height ?? 0))
               .map((rendition) => ({
                 value: rendition.id,
                 label: rendition.height

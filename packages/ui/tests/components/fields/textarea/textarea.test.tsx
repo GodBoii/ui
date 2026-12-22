@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createRef, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -118,21 +118,60 @@ describe('Textarea', () => {
     expect(textarea.closest('.m4x-field')).toHaveAttribute('data-invalid')
   })
 
-  it('applies the resize and auto size modifiers', () => {
+  it('applies the resize modifier and always grows with its content', () => {
     render(
       <>
         <Textarea aria-label="Default" />
         <Textarea aria-label="Fixed" resize="none" />
-        <Textarea aria-label="Auto" autoSize />
       </>,
     )
 
-    expect(screen.getByRole('textbox', { name: 'Default' })).not.toHaveClass(
-      'm4x-textarea--fixed',
-      'm4x-textarea--auto-size',
-    )
+    expect(screen.getByRole('textbox', { name: 'Default' })).toHaveClass('m4x-textarea--auto-size')
+    expect(screen.getByRole('textbox', { name: 'Default' })).not.toHaveClass('m4x-textarea--fixed')
     expect(screen.getByRole('textbox', { name: 'Fixed' })).toHaveClass('m4x-textarea--fixed')
-    expect(screen.getByRole('textbox', { name: 'Auto' })).toHaveClass('m4x-textarea--auto-size')
+  })
+
+  it('measures and smoothly resizes an auto sized field as its lines change', async () => {
+    const width = vi
+      .spyOn(HTMLElement.prototype, 'offsetWidth', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.tagName === 'TEXTAREA' ? 200 : 0
+      })
+    const height = vi
+      .spyOn(HTMLElement.prototype, 'offsetHeight', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.tagName === 'TEXTAREA' ? Number.parseFloat(this.style.height) || 0 : 0
+      })
+    const client = vi
+      .spyOn(HTMLElement.prototype, 'clientHeight', 'get')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.tagName === 'TEXTAREA' ? Number.parseFloat(this.style.height) || 0 : 0
+      })
+
+    try {
+      render(<Textarea aria-label="Auto" />)
+      const textarea = screen.getByRole('textbox', { name: 'Auto' })
+      let scrollHeight = 72
+      Object.defineProperty(textarea, 'scrollHeight', {
+        configurable: true,
+        get: () => scrollHeight,
+      })
+
+      fireEvent.input(textarea)
+      await waitFor(() => {
+        expect(textarea.style.height).toBe('72px')
+      })
+
+      scrollHeight = 120
+      fireEvent.input(textarea)
+      await waitFor(() => {
+        expect(textarea.style.height).toBe('120px')
+      })
+    } finally {
+      width.mockRestore()
+      height.mockRestore()
+      client.mockRestore()
+    }
   })
 
   it('keeps a consumer class on the textarea', () => {

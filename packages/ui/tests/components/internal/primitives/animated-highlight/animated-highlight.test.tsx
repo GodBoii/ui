@@ -1,7 +1,7 @@
 import { render, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { AnimatedHighlight } from '../../../../../source/components/internal/primitives/animated-highlight/animated-highlight.js'
+import { Highlight } from '../../../../../source/components/effects/highlight/highlight.js'
 import { durationFast } from '../../../../../source/styles/motion.js'
 
 interface Layout {
@@ -32,7 +32,7 @@ function renderHighlightList(): {
 } {
   const { container } = render(
     <div data-testid="container">
-      <AnimatedHighlight />
+      <Highlight />
       <div data-testid="first" />
       <div data-testid="second" />
       <div data-testid="disabled" data-disabled="" />
@@ -92,7 +92,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('AnimatedHighlight', () => {
+describe('Highlight', () => {
   it('is hidden from assistive technology', () => {
     const { highlight } = renderHighlightList()
     const hidden = highlight.getAttribute('aria-hidden')
@@ -184,7 +184,7 @@ describe('AnimatedHighlight', () => {
     const disconnectResize = vi.spyOn(ResizeObserver.prototype, 'disconnect')
     const { unmount } = render(
       <div>
-        <AnimatedHighlight />
+        <Highlight />
       </div>,
     )
     unmount()

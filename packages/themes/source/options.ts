@@ -251,7 +251,11 @@ export const catalog: readonly CatalogTheme[] = [
     ['Minimal', 'Soft', 'Calm'],
     material,
   ),
-  entry('Pure black and white accents with neutral surfaces.', ['Minimal', 'Editorial'], frontier),
+  entry(
+    'Pure black and white accents on deep charcoal surfaces.',
+    ['Minimal', 'Editorial'],
+    frontier,
+  ),
   entry(
     'Translucent panels over a soft gradient, with menus and dialogs that blur what is behind them.',
     ['Soft', 'Colorful', 'Translucent'],

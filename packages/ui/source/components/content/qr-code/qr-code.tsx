@@ -1,8 +1,10 @@
 import { forwardRef, useMemo } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
+import { useMessages } from '../../internal/i18n/messages.js'
 
 import { getQRCodeShapes } from './helpers/shapes.js'
+import { messages } from './messages.js'
 import type { QRCodeProps } from './types.js'
 
 import './qr-code.css'
@@ -35,6 +37,7 @@ export const QRCode = forwardRef<SVGSVGElement, QRCodeProps>(function QRCode(
     () => getQRCodeShapes(value, { errorCorrection, eyeVariant, logo, logoSize, margin, variant }),
     [errorCorrection, eyeVariant, logo, logoSize, margin, value, variant],
   )
+  const text = useMessages(messages)
   const markerColor = eyeColor ?? color
 
   return (
@@ -43,7 +46,7 @@ export const QRCode = forwardRef<SVGSVGElement, QRCodeProps>(function QRCode(
       ref={ref}
       className={classNames('m4x-qr-code', className)}
       role="img"
-      aria-label={label ?? `QR code: ${value}`}
+      aria-label={label ?? text.label(value)}
       width={size}
       height={size}
       viewBox={`0 0 ${String(shapes.side)} ${String(shapes.side)}`}

@@ -566,6 +566,7 @@ export function useGroup({
     () => ({
       aria: view.aria,
       axis,
+      disabled: latest.current.disabled ?? false,
       dragging: view.dragging,
       firstLayout: defaultLayout,
       handlers,
@@ -573,7 +574,7 @@ export function useGroup({
       registerHandle,
       registerPanel,
     }),
-    [axis, defaultLayout, handlers, registerHandle, registerPanel, view],
+    [axis, defaultLayout, disabled, handlers, registerHandle, registerPanel, view],
   )
 
   const ref = useCallback((node: HTMLDivElement | null) => {

@@ -1,4 +1,11 @@
-import { type ChangeEvent, forwardRef, type KeyboardEvent, type ReactNode, useState } from 'react'
+import {
+  type ChangeEvent,
+  forwardRef,
+  type KeyboardEvent,
+  type ReactNode,
+  useRef,
+  useState,
+} from 'react'
 
 import { Search, X } from '../../../icons/index.js'
 import { Button } from '../../actions/button/button.js'
@@ -51,6 +58,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
 ) {
   const text = useMessages(messages)
   const [uncontrolled, setUncontrolled] = useState(defaultValue)
+  const inputRef = useRef<HTMLInputElement>(null)
   const value = valueProp ?? uncontrolled
 
   function change(next: string): void {
@@ -66,6 +74,19 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
     change(event.target.value)
   }
 
+  function clear(): void {
+    const element = inputRef.current
+
+    if (element) {
+      const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')
+      descriptor?.set?.call(element, '')
+      element.dispatchEvent(new Event('input', { bubbles: true }))
+      element.focus()
+    } else {
+      change('')
+    }
+  }
+
   function handleKeyDown(event: KeyboardEvent<HTMLInputElement>): void {
     onKeyDown?.(event)
 
@@ -76,8 +97,12 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
     // Escape with no text is left alone, so it still closes a dialog around the field.
     if (event.key === 'Escape' && value !== '') {
       event.preventDefault()
-      change('')
+      clear()
     } else if (event.key === 'Enter') {
+      if (event.nativeEvent.isComposing) {
+        return
+      }
+
       onSubmit?.(value)
     }
   }
@@ -88,14 +113,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
     trailing = <Spinner aria-hidden="true" size="small" />
   } else if (value !== '') {
     trailing = (
-      <Button
-        aria-label={text.clear}
-        size="icon-small"
-        variant="ghost"
-        onClick={() => {
-          change('')
-        }}
-      >
+      <Button aria-label={text.clear} size="icon-small" variant="ghost" onClick={clear}>
         <X aria-hidden="true" />
       </Button>
     )
@@ -111,7 +129,15 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
     <Input
       aria-label={text.search}
       {...props}
-      ref={ref}
+      ref={(element: HTMLInputElement | null) => {
+        inputRef.current = element
+
+        if (typeof ref === 'function') {
+          ref(element)
+        } else if (ref) {
+          ref.current = element
+        }
+      }}
       aria-busy={loading || undefined}
       className={classNames('m4x-search-field', className)}
       leadingIcon={<Search aria-hidden="true" />}

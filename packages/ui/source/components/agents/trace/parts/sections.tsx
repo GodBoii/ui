@@ -1,13 +1,21 @@
-import { Children, forwardRef, type ReactElement, useContext, useRef } from 'react'
+import {
+  Children,
+  forwardRef,
+  type HTMLAttributes,
+  type ReactElement,
+  type Ref,
+  useContext,
+  useRef,
+} from 'react'
 
 import { Ban, Check, ChevronDown, Circle, CircleAlert, Clock } from '../../../../icons/index.js'
 import { Collapsible } from '../../../content/collapsible/collapsible.js'
+import { Highlight } from '../../../effects/highlight/highlight.js'
+import { useHighlightTarget } from '../../../effects/highlight/use-highlight-target.js'
 import { Spinner } from '../../../feedback/spinner/spinner.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
-import { useHighlightTarget } from '../../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { traceContext } from '../context.js'
 import { messages } from '../messages.js'
 import type {
@@ -75,6 +83,13 @@ export const TraceTrigger = forwardRef<HTMLButtonElement, TraceTriggerProps>(fun
 ) {
   const { expandable, status } = useContext(traceContext)
   const text = useMessages(messages)
+  const divAttributes = { ...props }
+  delete divAttributes.type
+  delete divAttributes.disabled
+  delete divAttributes.form
+  delete divAttributes.name
+  delete divAttributes.value
+  const attributes = divAttributes as unknown as HTMLAttributes<HTMLDivElement>
   const marker = (
     <span
       className="m4x-trace__icon"
@@ -101,7 +116,13 @@ export const TraceTrigger = forwardRef<HTMLButtonElement, TraceTriggerProps>(fun
       {content}
     </Collapsible.Trigger>
   ) : (
-    <div className={classNames('m4x-trace__trigger', className)}>{content}</div>
+    <div
+      {...attributes}
+      ref={ref as unknown as Ref<HTMLDivElement>}
+      className={classNames('m4x-trace__trigger', className)}
+    >
+      {content}
+    </div>
   )
 })
 
@@ -139,7 +160,7 @@ export const TraceList = forwardRef<HTMLOListElement, TraceListProps>(function T
       onPointerLeave={highlight.handlePointerLeave}
       onPointerOver={highlight.handlePointerOver}
     >
-      <AnimatedHighlight followTargetShape />
+      <Highlight followTargetShape />
       <ol {...props} ref={ref} className={classNames('m4x-trace__list', className)}>
         {Children.toArray(children).map((child, index) => (
           <li key={index} className="m4x-trace__item">

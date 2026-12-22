@@ -9,6 +9,7 @@ import {
   Conversation,
   Diff,
   DropdownMenu,
+  Inline,
   Markdown,
   Message,
   ModelPicker,
@@ -17,6 +18,7 @@ import {
   Reasoning,
   RunStatus,
   Sources,
+  Stack,
   Steps,
   TerminalOutput,
   ToolCall,
@@ -26,9 +28,6 @@ import { useEffect, useState } from 'react'
 
 // The same frame as the other blocks. Full screen, it has no edges.
 const frame = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 'var(--m4x-spacing-3)',
   boxSizing: 'border-box',
   inlineSize: '100%',
   blockSize: 'var(--block-height, 44rem)',
@@ -190,30 +189,22 @@ export default function Agent() {
   }
 
   return (
-    <div style={frame}>
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 12,
-        }}
-      >
+    <Stack gap={3} style={frame}>
+      <Inline align="center" gap={3} justify="between">
         {phase === 0 ? (
           <span />
         ) : (
           <RunStatus status={status}>{doing === '' ? undefined : doing}</RunStatus>
         )}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+        <Inline align="center" gap={4}>
           <ContextMeter
             max={200000}
             style={{ minInlineSize: '9rem' }}
             used={prompt === null ? 1800 : 24000 + phase * 7000 + typed * 12}
           />
           <ModelPicker models={models} value={model} onValueChange={setModel} />
-        </div>
-      </div>
+        </Inline>
+      </Inline>
 
       <div style={{ flex: 1, minBlockSize: 0 }}>
         <Conversation label="Agent">
@@ -406,6 +397,6 @@ export default function Agent() {
           <Composer.Submit />
         </Composer.Actions>
       </Composer>
-    </div>
+    </Stack>
   )
 }

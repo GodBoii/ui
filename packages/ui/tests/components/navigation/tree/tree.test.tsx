@@ -1,9 +1,13 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
 import { Sidebar } from '../../../../source/components/navigation/sidebar/sidebar.js'
-import { Tree as PublicTree, Tree } from '../../../../source/components/navigation/tree/index.js'
+import {
+  moveTreeNode,
+  Tree as PublicTree,
+  Tree,
+} from '../../../../source/components/navigation/tree/index.js'
 import type { TreeNode } from '../../../../source/components/navigation/tree/types.js'
 import { Box, FileText, Home } from '../../../../source/icons/index.js'
 
@@ -49,6 +53,16 @@ const items: TreeNode[] = [
     href: '/docs/installation',
   },
 ]
+
+function treeRow(name: string): HTMLElement {
+  const row = screen.getByText(name).closest<HTMLElement>('[data-tree-row]')
+
+  if (!row) {
+    throw new Error(`Missing tree row ${name}`)
+  }
+
+  return row
+}
 
 describe('Tree', () => {
   it('renders items as a labelled navigation list', () => {
@@ -443,5 +457,540 @@ describe('Tree', () => {
 
   it('is exported from the package entry point', () => {
     expect(PublicTree).toBe(Tree)
+  })
+
+  it('shows connector lines when asked', () => {
+    render(<Tree aria-label="Contents" items={items} showLines />)
+
+    expect(screen.getByRole('list', { name: 'Contents' })).toHaveClass('m4x-tree--lines')
+  })
+
+  describe('row actions', () => {
+    it('renders actions beside the row and does not activate the row when they are used', async () => {
+      const user = userEvent.setup()
+      const onAction = vi.fn()
+      const onToggle = vi.fn()
+
+      render(
+        <Tree
+          aria-label="Contents"
+          items={[
+            {
+              id: 'camera',
+              label: 'Camera',
+              actions: (
+                <button aria-label="Toggle Camera" onClick={onToggle} type="button">
+                  Eye
+                </button>
+              ),
+            },
+          ]}
+          onAction={onAction}
+        />,
+      )
+
+      const row = screen.getByRole('button', { name: 'Camera' })
+      const toggle = screen.getByRole('button', { name: 'Toggle Camera' })
+
+      expect(row.contains(toggle)).toBe(false)
+      expect(toggle.parentElement).toHaveClass('m4x-tree__actions')
+
+      await user.click(toggle)
+      expect(onToggle).toHaveBeenCalledTimes(1)
+      expect(onAction).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('selection', () => {
+    const selectableItems: TreeNode[] = [
+      { id: 'a', label: 'Alpha' },
+      { id: 'b', label: 'Beta' },
+      { id: 'c', label: 'Gamma' },
+    ]
+
+    it('selects one node at a time by default', async () => {
+      const user = userEvent.setup()
+      const onSelectionChange = vi.fn()
+      render(
+        <Tree aria-label="Objects" items={selectableItems} onSelectionChange={onSelectionChange} />,
+      )
+
+      const alpha = screen.getByRole('button', { name: 'Alpha' })
+      const beta = screen.getByRole('button', { name: 'Beta' })
+
+      await user.click(beta)
+      expect(beta).toHaveAttribute('data-selected')
+      expect(alpha).not.toHaveAttribute('data-selected')
+      expect(onSelectionChange).toHaveBeenLastCalledWith(['b'])
+
+      await user.click(alpha)
+      expect(alpha).toHaveAttribute('data-selected')
+      expect(beta).not.toHaveAttribute('data-selected')
+      expect(onSelectionChange).toHaveBeenLastCalledWith(['a'])
+    })
+
+    it('supports controlled selection', () => {
+      render(<Tree aria-label="Objects" items={selectableItems} selectedIds={['b']} />)
+
+      expect(screen.getByRole('button', { name: 'Beta' })).toHaveAttribute('data-selected')
+      expect(screen.getByRole('button', { name: 'Alpha' })).not.toHaveAttribute('data-selected')
+    })
+
+    it('toggles and range-selects in multiple mode', async () => {
+      const user = userEvent.setup()
+      const onSelectionChange = vi.fn()
+      render(
+        <Tree
+          aria-label="Objects"
+          items={selectableItems}
+          selectionMode="multiple"
+          onSelectionChange={onSelectionChange}
+        />,
+      )
+
+      const alpha = screen.getByRole('button', { name: 'Alpha' })
+      const beta = screen.getByRole('button', { name: 'Beta' })
+      const gamma = screen.getByRole('button', { name: 'Gamma' })
+
+      await user.click(alpha)
+      await user.keyboard('{Control>}')
+      await user.click(gamma)
+      await user.keyboard('{/Control}')
+      expect(onSelectionChange).toHaveBeenLastCalledWith(['a', 'c'])
+
+      await user.click(alpha)
+      await user.keyboard('{Shift>}')
+      await user.click(gamma)
+      await user.keyboard('{/Shift}')
+      expect(onSelectionChange).toHaveBeenLastCalledWith(['a', 'b', 'c'])
+      expect(beta).toHaveAttribute('data-selected')
+    })
+
+    it('selects the focused node with Space', async () => {
+      const user = userEvent.setup()
+      const onSelectionChange = vi.fn()
+      render(
+        <Tree aria-label="Objects" items={selectableItems} onSelectionChange={onSelectionChange} />,
+      )
+
+      const beta = screen.getByRole('button', { name: 'Beta' })
+      beta.focus()
+      await user.keyboard(' ')
+
+      expect(beta).toHaveAttribute('data-selected')
+      expect(onSelectionChange).toHaveBeenLastCalledWith(['b'])
+    })
+
+    it('does not select a disabled node', async () => {
+      const user = userEvent.setup()
+      const onSelectionChange = vi.fn()
+      render(
+        <Tree
+          aria-label="Objects"
+          items={[{ id: 'a', label: 'Alpha', disabled: true }]}
+          onSelectionChange={onSelectionChange}
+        />,
+      )
+
+      const alpha = screen.getByRole('button', { name: 'Alpha' })
+      expect(alpha).toBeDisabled()
+      await user.click(alpha)
+      expect(onSelectionChange).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('moving nodes', () => {
+    const tree: TreeNode[] = [
+      {
+        id: 'root',
+        label: 'Root',
+        children: [
+          { id: 'camera', label: 'Camera' },
+          {
+            id: 'group',
+            label: 'Group',
+            children: [{ id: 'child', label: 'Child' }],
+          },
+          { id: 'light', label: 'Light' },
+        ],
+      },
+    ]
+
+    describe('moveTreeNode', () => {
+      it('moves a node before or after a sibling', () => {
+        const moved = moveTreeNode(tree, {
+          activeId: 'camera',
+          overId: 'light',
+          position: 'after',
+        })
+
+        expect(moved[0]?.children?.map((node) => node.id)).toEqual(['group', 'light', 'camera'])
+        expect(tree[0]?.children?.map((node) => node.id)).toEqual(['camera', 'group', 'light'])
+      })
+
+      it('moves a node inside a branch', () => {
+        const moved = moveTreeNode(tree, {
+          activeId: 'light',
+          overId: 'group',
+          position: 'inside',
+        })
+
+        expect(moved[0]?.children?.map((node) => node.id)).toEqual(['camera', 'group'])
+        expect(moved[0]?.children?.[1]?.children?.map((node) => node.id)).toEqual([
+          'child',
+          'light',
+        ])
+      })
+
+      it('ignores invalid and no-op moves', () => {
+        expect(moveTreeNode(tree, { activeId: 'group', overId: 'child', position: 'before' })).toBe(
+          tree,
+        )
+        expect(moveTreeNode(tree, { activeId: 'root', overId: 'root', position: 'before' })).toBe(
+          tree,
+        )
+        expect(
+          moveTreeNode(tree, { activeId: 'camera', overId: 'group', position: 'before' }),
+        ).toBe(tree)
+        expect(
+          moveTreeNode(tree, { activeId: 'camera', overId: 'child', position: 'inside' }),
+        ).toBe(tree)
+      })
+
+      it('does not allow dropping inside a leaf', () => {
+        expect(
+          moveTreeNode(tree, { activeId: 'camera', overId: 'light', position: 'inside' }),
+        ).toBe(tree)
+      })
+    })
+
+    it('renders drag feedback and calls onMove when a row is dragged', () => {
+      const onMove = vi.fn()
+      render(<Tree aria-label="Scene" defaultExpandedIds={['root']} items={tree} onMove={onMove} />)
+
+      const camera = treeRow('Camera')
+      const light = treeRow('Light')
+
+      light.getBoundingClientRect = () => ({
+        x: 0,
+        y: 40,
+        top: 40,
+        left: 0,
+        right: 200,
+        bottom: 60,
+        width: 200,
+        height: 20,
+        toJSON: () => ({}),
+      })
+
+      fireEvent.pointerDown(camera, { button: 0, clientX: 10, clientY: 10, pointerId: 1 })
+      fireEvent.pointerMove(light, { clientX: 10, clientY: 58, pointerId: 1 })
+
+      expect(light).toHaveAttribute('data-drop-position', 'after')
+      expect(camera).toHaveAttribute('data-dragging')
+      expect(document.querySelector('.m4x-tree__overlay')).toHaveTextContent('Camera')
+
+      fireEvent.pointerUp(light, { clientX: 10, clientY: 58, pointerId: 1 })
+      expect(document.querySelector('.m4x-tree__overlay')).not.toBeInTheDocument()
+
+      expect(onMove).toHaveBeenCalledWith({
+        activeId: 'camera',
+        overId: 'light',
+        position: 'after',
+      })
+      expect(camera).not.toHaveAttribute('data-dragging')
+    })
+
+    it('opens a collapsed branch after hovering inside it while dragging', () => {
+      vi.useFakeTimers()
+
+      try {
+        const onMove = vi.fn()
+        render(
+          <Tree aria-label="Scene" defaultExpandedIds={['root']} items={tree} onMove={onMove} />,
+        )
+
+        const camera = treeRow('Camera')
+        const group = treeRow('Group')
+        group.getBoundingClientRect = () => ({
+          x: 0,
+          y: 0,
+          top: 0,
+          left: 0,
+          right: 200,
+          bottom: 20,
+          width: 200,
+          height: 20,
+          toJSON: () => ({}),
+        })
+
+        fireEvent.pointerDown(camera, { button: 0, clientX: 10, clientY: 100, pointerId: 1 })
+        fireEvent.pointerMove(group, { clientX: 10, clientY: 10, pointerId: 1 })
+
+        expect(group).toHaveAttribute('aria-expanded', 'false')
+        expect(group).toHaveAttribute('data-drop-position', 'inside')
+
+        act(() => {
+          vi.advanceTimersByTime(600)
+        })
+
+        expect(group).toHaveAttribute('aria-expanded', 'true')
+
+        fireEvent.pointerUp(group, { clientX: 10, clientY: 10, pointerId: 1 })
+        expect(onMove).toHaveBeenCalledWith({
+          activeId: 'camera',
+          overId: 'group',
+          position: 'inside',
+        })
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it('renders the drag preview with the tree classes, style, and direction', () => {
+      const onMove = vi.fn()
+      render(
+        <Tree
+          aria-label="Scene"
+          className="custom-tree"
+          defaultExpandedIds={['root']}
+          dir="rtl"
+          items={tree}
+          showLines
+          style={{ width: 240 }}
+          onMove={onMove}
+        />,
+      )
+
+      const camera = treeRow('Camera')
+      const light = treeRow('Light')
+      light.getBoundingClientRect = () => ({
+        x: 0,
+        y: 40,
+        top: 40,
+        left: 0,
+        right: 200,
+        bottom: 60,
+        width: 200,
+        height: 20,
+        toJSON: () => ({}),
+      })
+
+      fireEvent.pointerDown(camera, { button: 0, clientX: 10, clientY: 10, pointerId: 1 })
+      fireEvent.pointerMove(light, { clientX: 10, clientY: 58, pointerId: 1 })
+
+      const preview = document.querySelector('.m4x-drag-overlay ul.m4x-tree')
+      expect(preview).toHaveClass('m4x-tree', 'm4x-tree--lines', 'custom-tree')
+      expect(preview).toHaveAttribute('dir', 'rtl')
+      expect(preview).toHaveStyle({ width: '240px' })
+
+      fireEvent.pointerUp(light, { clientX: 10, clientY: 58, pointerId: 1 })
+    })
+
+    it('does not add connector classes to the preview when lines are off', () => {
+      render(
+        <Tree
+          aria-label="Scene"
+          defaultExpandedIds={['root']}
+          items={tree}
+          onMove={() => undefined}
+        />,
+      )
+
+      const camera = treeRow('Camera')
+      const light = treeRow('Light')
+      light.getBoundingClientRect = () => ({
+        x: 0,
+        y: 40,
+        top: 40,
+        left: 0,
+        right: 200,
+        bottom: 60,
+        width: 200,
+        height: 20,
+        toJSON: () => ({}),
+      })
+
+      fireEvent.pointerDown(camera, { button: 0, clientX: 10, clientY: 10, pointerId: 1 })
+      fireEvent.pointerMove(light, { clientX: 10, clientY: 58, pointerId: 1 })
+
+      const preview = document.querySelector('.m4x-drag-overlay ul.m4x-tree')
+      expect(preview).not.toHaveClass('m4x-tree--lines')
+
+      fireEvent.pointerUp(light, { clientX: 10, clientY: 58, pointerId: 1 })
+    })
+
+    it('does not start a drag from a row action', () => {
+      const onMove = vi.fn()
+      render(
+        <Tree
+          aria-label="Scene"
+          defaultExpandedIds={['root']}
+          items={[
+            {
+              id: 'camera',
+              label: 'Camera',
+              actions: (
+                <button aria-label="Toggle Camera" type="button">
+                  Eye
+                </button>
+              ),
+            },
+            { id: 'light', label: 'Light' },
+          ]}
+          onMove={onMove}
+        />,
+      )
+
+      const toggle = screen.getByRole('button', { name: 'Toggle Camera' })
+      fireEvent.pointerDown(toggle, { button: 0, clientX: 10, clientY: 10, pointerId: 1 })
+      fireEvent.pointerMove(toggle, { clientX: 10, clientY: 30, pointerId: 1 })
+      fireEvent.pointerUp(toggle, { clientX: 10, clientY: 30, pointerId: 1 })
+
+      expect(onMove).not.toHaveBeenCalled()
+    })
+
+    it('respects canMove', () => {
+      const onMove = vi.fn()
+      render(
+        <Tree
+          aria-label="Scene"
+          canMove={() => false}
+          defaultExpandedIds={['root']}
+          items={tree}
+          onMove={onMove}
+        />,
+      )
+
+      const camera = treeRow('Camera')
+      const light = treeRow('Light')
+      light.getBoundingClientRect = () => ({
+        x: 0,
+        y: 40,
+        top: 40,
+        left: 0,
+        right: 200,
+        bottom: 60,
+        width: 200,
+        height: 20,
+        toJSON: () => ({}),
+      })
+
+      fireEvent.pointerDown(camera, { button: 0, clientX: 10, clientY: 10, pointerId: 1 })
+      fireEvent.pointerMove(light, { clientX: 10, clientY: 65, pointerId: 1 })
+      fireEvent.pointerUp(light, { clientX: 10, clientY: 58, pointerId: 1 })
+
+      expect(light).not.toHaveAttribute('data-drop-position')
+      expect(onMove).not.toHaveBeenCalled()
+    })
+
+    it('moves nodes with Space, arrows, and Enter, and cancels with Escape', async () => {
+      const user = userEvent.setup()
+      const onMove = vi.fn()
+      render(<Tree aria-label="Scene" defaultExpandedIds={['root']} items={tree} onMove={onMove} />)
+
+      const camera = treeRow('Camera')
+      camera.focus()
+      await user.keyboard(' ')
+      expect(screen.getByRole('status')).toHaveTextContent('Picked up Camera')
+
+      await user.keyboard('{ArrowDown}')
+      expect(screen.getByRole('status')).toHaveTextContent('after Group')
+
+      await user.keyboard('{ArrowRight}')
+      expect(screen.getByRole('status')).toHaveTextContent('inside Group')
+
+      await user.keyboard('{Enter}')
+      expect(onMove).toHaveBeenCalledWith({
+        activeId: 'camera',
+        overId: 'group',
+        position: 'inside',
+      })
+      expect(camera).not.toHaveAttribute('data-dragging')
+
+      await user.keyboard(' ')
+      await user.keyboard('{Escape}')
+      expect(screen.getByRole('status')).toHaveTextContent('Cancelled moving Camera')
+      expect(onMove).toHaveBeenCalledTimes(1)
+    })
+
+    it('ignores moves into a descendant', async () => {
+      const user = userEvent.setup()
+      const onMove = vi.fn()
+      render(
+        <Tree
+          aria-label="Scene"
+          defaultExpandedIds={['group']}
+          items={[{ id: 'group', label: 'Group', children: [{ id: 'child', label: 'Child' }] }]}
+          onMove={onMove}
+        />,
+      )
+
+      const group = treeRow('Group')
+      group.focus()
+      await user.keyboard(' ')
+      await user.keyboard('{ArrowDown}')
+      await user.keyboard('{Enter}')
+
+      expect(onMove).not.toHaveBeenCalled()
+    })
+
+    it('still allows selection with Space when moving is also enabled', async () => {
+      const user = userEvent.setup()
+      const onMove = vi.fn()
+      const onSelectionChange = vi.fn()
+      render(
+        <Tree
+          aria-label="Scene"
+          defaultExpandedIds={['root']}
+          items={tree}
+          onMove={onMove}
+          onSelectionChange={onSelectionChange}
+        />,
+      )
+
+      const camera = treeRow('Camera')
+      camera.focus()
+      await user.keyboard(' ')
+      expect(onSelectionChange).toHaveBeenLastCalledWith(['camera'])
+      expect(onMove).not.toHaveBeenCalled()
+
+      await user.keyboard('{Alt>} {/Alt}')
+      await user.keyboard('{ArrowDown}')
+      expect(screen.getByRole('status')).toHaveTextContent('after Group')
+    })
+  })
+
+  describe('pointer drag cancellation', () => {
+    it('cancels with Escape without calling onMove', () => {
+      const onMove = vi.fn()
+      const scene: TreeNode[] = [
+        { id: 'a', label: 'A' },
+        { id: 'b', label: 'B' },
+      ]
+      render(<Tree aria-label="Scene" items={scene} onMove={onMove} />)
+
+      const a = treeRow('A')
+      const b = treeRow('B')
+      b.getBoundingClientRect = () => ({
+        x: 0,
+        y: 40,
+        top: 40,
+        left: 0,
+        right: 200,
+        bottom: 60,
+        width: 200,
+        height: 20,
+        toJSON: () => ({}),
+      })
+
+      fireEvent.pointerDown(a, { button: 0, clientX: 10, clientY: 10, pointerId: 1 })
+      fireEvent.pointerMove(b, { clientX: 10, clientY: 65, pointerId: 1 })
+      fireEvent.keyDown(window, { key: 'Escape' })
+      fireEvent.pointerUp(b, { clientX: 10, clientY: 65, pointerId: 1 })
+
+      expect(onMove).not.toHaveBeenCalled()
+      expect(a).not.toHaveAttribute('data-dragging')
+    })
   })
 })

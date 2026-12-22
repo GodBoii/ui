@@ -31,7 +31,7 @@ export type {
 export interface ComposerComponent extends ForwardRefExoticComponent<
   ComposerProps & RefAttributes<HTMLFormElement>
 > {
-  /** The field where the message is written. It grows with its text up to a limit. */
+  /** The field where the message is written. It grows and shrinks smoothly with its text up to a limit. */
   Input: typeof ComposerInput
   /**
    * A row below the field for the controls you choose: the plus, your own buttons, a picker, and

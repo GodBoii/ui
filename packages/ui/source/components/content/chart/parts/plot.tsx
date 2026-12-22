@@ -122,8 +122,9 @@ export const ChartPlot = forwardRef<HTMLDivElement, ChartPlotProps>(function Cha
       <div {...props} ref={setRefs} className={classNames('m4x-chart__plot', className)}>
         {width > 0 && (
           <svg
-            role="img"
+            role={ariaLabel ? 'img' : undefined}
             aria-label={ariaLabel}
+            aria-hidden={ariaLabel ? undefined : true}
             className="m4x-chart__svg"
             width={width}
             height={height}

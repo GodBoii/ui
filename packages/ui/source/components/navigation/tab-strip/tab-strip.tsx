@@ -1,6 +1,5 @@
 import { PreviewCard } from '@base-ui/react/preview-card'
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
-import { Reorder } from 'motion/react'
 import type { ForwardRefExoticComponent, RefAttributes } from 'react'
 import { forwardRef, useId, useRef, useState } from 'react'
 
@@ -8,6 +7,8 @@ import { Plus } from '../../../icons/index.js'
 import { Button } from '../../actions/button/button.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import { useMessages } from '../../internal/i18n/messages.js'
+import { DragReorderGroup, reorderValues } from '../../internal/primitives/drag/index.js'
+import { ContextMenu } from '../../overlays/context-menu/context-menu.js'
 
 import { tabStripContext, type TabStripPreviewPayload, type TabStripState } from './context.js'
 import { arrange } from './helpers/arrange.js'
@@ -54,7 +55,7 @@ const TabStripRoot = forwardRef<HTMLDivElement, TabStripProps>(function TabStrip
   const indicator = useId()
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? null)
   const selected = value === undefined ? uncontrolledValue : value
-  const bounds = useRef<HTMLDivElement>(null)
+  const bounds = useRef<HTMLElement | null>(null)
   const blockedHover = useRef<string | null>(null)
   const moved = useRef<string | null>(null)
   const [previewHandle] = useState(() => PreviewCard.createHandle<TabStripPreviewPayload>())
@@ -99,14 +100,7 @@ const TabStripRoot = forwardRef<HTMLDivElement, TabStripProps>(function TabStrip
       }
     },
     move(item, label, target) {
-      const next = arranged(
-        (() => {
-          const rest = order.filter((current) => current !== item)
-          rest.splice(target, 0, item)
-
-          return rest
-        })(),
-      )
+      const next = arranged(reorderValues(order, item, target))
 
       if (next.every((current, index) => current === order[index])) {
         return
@@ -157,46 +151,48 @@ const TabStripRoot = forwardRef<HTMLDivElement, TabStripProps>(function TabStrip
 
   return (
     <tabStripContext.Provider value={context}>
-      <BaseTabs.Root
-        {...props}
-        ref={ref}
-        className={classNames('m4x-tab-strip', className)}
-        defaultValue={defaultValue}
-        value={value}
-        onValueChange={(nextValue: string | null) => {
-          setUncontrolledValue(nextValue)
-          onValueChange?.(nextValue)
-        }}
-      >
-        <BaseTabs.List activateOnFocus className="m4x-tab-strip__list">
-          <Reorder.Group
-            ref={bounds}
-            as="div"
-            axis="x"
-            className="m4x-tab-strip__group-list"
-            values={[...order]}
-            onReorder={(next) => {
-              onOrderChange(arranged(next))
-            }}
-          >
-            {children}
-          </Reorder.Group>
-        </BaseTabs.List>
-        {onAdd && (
-          <Button
-            aria-label={addLabel ?? text.add}
-            className="m4x-tab-strip__add"
-            size="icon-small"
-            variant="ghost"
-            onClick={onAdd}
-          >
-            <Plus aria-hidden="true" />
-          </Button>
-        )}
-        <span className="m4x-visually-hidden" role="status">
-          {announcement}
-        </span>
-      </BaseTabs.Root>
+      <ContextMenu.Areas>
+        <BaseTabs.Root
+          {...props}
+          ref={ref}
+          className={classNames('m4x-tab-strip', className)}
+          defaultValue={defaultValue}
+          value={value}
+          onValueChange={(nextValue: string | null) => {
+            setUncontrolledValue(nextValue)
+            onValueChange?.(nextValue)
+          }}
+        >
+          <BaseTabs.List activateOnFocus className="m4x-tab-strip__list">
+            <DragReorderGroup
+              axis="x"
+              bounds={bounds}
+              className="m4x-tab-strip__group-list"
+              element="div"
+              values={order}
+              onReorder={(next) => {
+                onOrderChange(arranged(next))
+              }}
+            >
+              {children}
+            </DragReorderGroup>
+          </BaseTabs.List>
+          {onAdd && (
+            <Button
+              aria-label={addLabel ?? text.add}
+              className="m4x-tab-strip__add"
+              size="icon-small"
+              variant="ghost"
+              onClick={onAdd}
+            >
+              <Plus aria-hidden="true" />
+            </Button>
+          )}
+          <span className="m4x-visually-hidden" role="status">
+            {announcement}
+          </span>
+        </BaseTabs.Root>
+      </ContextMenu.Areas>
       <PreviewCard.Root
         handle={previewHandle}
         onOpenChange={(open, eventDetails) => {

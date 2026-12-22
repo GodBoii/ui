@@ -145,6 +145,24 @@ describe('TabStrip', () => {
     expect(screen.queryByText('Preview of Two')).toBeNull()
   })
 
+  it('moves an open menu between tabs and swaps its options', async () => {
+    const user = userEvent.setup()
+    render(<Example />)
+
+    await openMenu(user, 'One')
+    const menu = await screen.findByRole('menu')
+    expect(screen.getByRole('menuitem', { name: 'Duplicate One' })).toBeVisible()
+
+    fireEvent.contextMenu(screen.getByRole('tab', { name: 'Two', hidden: true }), {
+      clientX: 320,
+      clientY: 200,
+    })
+
+    expect(await screen.findByRole('menuitem', { name: 'Duplicate Two' })).toBeVisible()
+    expect(screen.getByRole('menu')).toBe(menu)
+    expect(menu.closest('.m4x-menu__positioner')).toHaveAttribute('data-travel')
+  })
+
   it('does not open the preview when a tab is clicked', async () => {
     const user = userEvent.setup()
     render(<Example />)

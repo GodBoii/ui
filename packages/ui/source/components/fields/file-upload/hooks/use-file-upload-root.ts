@@ -1,5 +1,6 @@
 import { type ChangeEvent, type DragEvent, useRef, useState } from 'react'
 
+import { useMessages } from '../../../internal/i18n/messages.js'
 import type { FileUploadContextValue } from '../context.js'
 import { hasFileData } from '../helpers/drop.js'
 import {
@@ -8,6 +9,7 @@ import {
   mightAcceptDraggedType,
   resolveFileSelection,
 } from '../helpers/validation.js'
+import { messages } from '../messages.js'
 import type { FileUploadMode } from '../types.js'
 
 import { useStrayFileDropGuard } from './use-stray-file-drop-guard.js'
@@ -57,6 +59,7 @@ export function useFileUploadRoot({
   const [dragRejected, setIsDragRejected] = useState(false)
   const dragDepth = useRef(0)
   const inputRef = useRef<HTMLInputElement>(null)
+  const text = useMessages(messages)
 
   useStrayFileDropGuard()
 
@@ -64,12 +67,15 @@ export function useFileUploadRoot({
   const files = value ?? internalFiles
   const select = !disabled && !readOnly
   const full = multiple && maxFiles !== undefined && files.length >= maxFiles
-  const constraintSummary = describeFileConstraints({
-    accept,
-    maxFileSize,
-    maxFiles,
-    multiple,
-  })
+  const constraintSummary = describeFileConstraints(
+    {
+      accept,
+      maxFileSize,
+      maxFiles,
+      multiple,
+    },
+    text,
+  )
 
   const commitFiles = (next: File[]) => {
     const unchanged =

@@ -5,7 +5,7 @@ import type { TabStripGroup } from './types.js'
 
 export interface TabStripState {
   blockedHover: { current: string | null }
-  bounds: RefObject<HTMLDivElement | null>
+  bounds: RefObject<HTMLElement | null>
   closable: boolean
   groupable: boolean
   groups: readonly TabStripGroup[]

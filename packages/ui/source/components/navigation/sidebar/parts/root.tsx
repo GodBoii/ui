@@ -1,9 +1,9 @@
 import { useDirection } from '@base-ui/react/direction-provider'
 import { Children, forwardRef, isValidElement, useRef } from 'react'
 
+import { Highlight } from '../../../effects/highlight/highlight.js'
+import { useHighlightTarget } from '../../../effects/highlight/use-highlight-target.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
-import { AnimatedHighlight } from '../../../internal/primitives/animated-highlight/animated-highlight.js'
-import { useHighlightTarget } from '../../../internal/primitives/animated-highlight/use-highlight-target.js'
 import { Sheet } from '../../../overlays/sheet/sheet.js'
 import { TooltipGroup } from '../../../overlays/tooltip/tooltip.js'
 import { sidebarContext } from '../context.js'
@@ -98,7 +98,7 @@ export const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function
       onFocusCapture={handleFocusCapture}
       onBlurCapture={handleBlurCapture}
     >
-      <AnimatedHighlight className="m4x-sidebar__highlight" followTargetShape />
+      <Highlight className="m4x-sidebar__highlight" followTargetShape />
       {sidebarChildren}
     </nav>
   )

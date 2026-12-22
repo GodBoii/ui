@@ -60,6 +60,33 @@ A node without `href` is an action. `onAction` runs when it is activated.
 
 <Demo name="actions" />
 
+### Connector lines
+
+Set `showLines` to draw lines from a branch to its children.
+
+<Demo name="lines" />
+
+### Selection
+
+Pass `selectedIds` and `onSelectionChange`, or `defaultSelectedIds`, to select nodes. `selectionMode="multiple"` allows selecting several nodes with Ctrl, Meta, or Shift.
+
+<Demo name="outliner" />
+
+### Row actions and moving nodes
+
+A node can show trailing `actions`, such as a visibility toggle. Use `Button` for the controls inside `actions`. The outliner above combines actions, multiple selection, connector lines, and dragging. Give `onMove` to enable moving rows: drag a row with a pointer, or focus a row and press Space, move with the arrow keys, then press Enter. Update `items` with the move, for example with `moveTreeNode`. Use `canMove` to reject moves.
+
+```tsx
+const [items, setItems] = useState(initialItems)
+
+<Tree
+  aria-label="Scene objects"
+  items={items}
+  showLines
+  onMove={(move) => setItems((current) => moveTreeNode(current, move))}
+/>
+```
+
 ## Parts
 
 ### Tree
@@ -72,13 +99,22 @@ A node has these fields.
 
 <ApiType name="TreeNode" />
 
+## Types
+
+<ApiTypes />
+
 ## Keyboard
 
-| Key      | Action                           |
-| -------- | -------------------------------- |
-| Up, Down | Move between the visible nodes   |
-| Right    | Open a branch, then move into it |
-| Left     | Close it, or move to its parent  |
+| Key       | Action                                                  |
+| --------- | ------------------------------------------------------- |
+| Up, Down  | Move between the visible nodes                          |
+| Right     | Open a branch, then move into it                        |
+| Left      | Close it, or move to its parent                         |
+| Space     | Select the focused node, or pick it up to move          |
+| Alt+Space | Pick up the focused node when selection is also enabled |
+| Arrows    | While moving, choose a target; Right enters a branch    |
+| Enter     | While moving, drop the node                             |
+| Escape    | While moving, cancel                                    |
 
 ## Accessibility
 
@@ -89,4 +125,7 @@ A node has these fields.
 - The arrow keys move between the visible nodes. Right opens a branch and moves into it, and Left closes it and moves to its parent.
 - The current destination is marked as the current page, and its marker moves to the new destination when it changes. Under the reduced motion preference, the marker jumps to it. When the current destination is inside a closed branch, the marker stays on that branch.
 - Typing the start of a label moves the focus to a matching node.
+- When selection is enabled, Space selects the focused node. With `selectionMode="multiple"`, Ctrl or Meta toggles a node and Shift selects a range.
+- When moving is enabled, Space picks up the focused node (Alt+Space when selection is enabled too). The arrow keys choose where it goes, Enter drops it, and Escape cancels. Every step is announced.
+- Row actions are rendered beside the row, so their buttons keep their own accessible names and do not trigger the row.
 - Icons are decorative, so give every node a text label.

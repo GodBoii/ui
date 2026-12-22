@@ -98,7 +98,7 @@ export const ColorPanelWheel = forwardRef<HTMLDivElement, ColorWheelProps>(funct
         <div className="m4x-color-wheel__thumb">
           <input
             aria-label={label}
-            aria-valuetext={`${String(Math.round(color.hue))} degrees`}
+            aria-valuetext={`${String(Math.round(color.hue))}°`}
             className="m4x-visually-hidden"
             disabled={disabledState}
             max={360}

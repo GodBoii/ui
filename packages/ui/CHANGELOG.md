@@ -1,5 +1,30 @@
 # @dotm4x/ui
 
+## 2.0.0
+
+### Major Changes
+
+- fbf42e0: **Breaking:** `HighlightEffect` is replaced by `Highlight`, a single surface that glides between elements marked with `data-highlighted`. Render `<Highlight />` as the first child of a positioned container and mark the active item instead of wrapping items in `HighlightEffect`. The new component accepts `selector`, `attributes`, and `followTargetShape` to choose its target and match its corners.
+- 685b0ac: **Breaking:** `Textarea`, `InputGroup.Textarea`, and `Card` no longer accept an `autoSize` prop; they always grow and shrink smoothly with their content. Remove the prop from usages. `Composer.Input` now also grows and shrinks smoothly as its lines change.
+
+### Minor Changes
+
+- fbf42e0: The package now exposes category subpaths for `actions`, `agents`, `backgrounds`, `chat`, `content`, `effects`, `feedback`, `fields`, `illustrations`, `layout`, `navigation`, `overlays`, `selection`, and `text`, so imports can stay inside one group of components without loading the full entry point. The build no longer deletes generated icon files before running.
+- fbf42e0: `Collapsible.Content` accepts `panelClassName` and `panelProps` so a consumer can style and label the animated panel that wraps the content. `Accordion` now builds on `Collapsible`, sharing its panel markup and behavior.
+- 9ced533: `ContextMenu` now moves from its previous pointer position to the new one when you right-click somewhere else while it is open, instead of jumping there. Group menus in `ContextMenu.Areas` to share one traveling popup between areas with different options, resizing and swapping the content in place; `TabStrip` uses it so its tab menus travel and swap between tabs.
+- eb16496: A `Dialog` behind a nested dialog now scales inward and blurs while the nested dialog is open, matching the stacked-surface behavior.
+- 685b0ac: `RichTextEditor`'s selection menu now appears as an animated floating surface, and its address form shares that surface instead of appearing statically.
+- fbf42e0: `SectionRail` is a vertical dot navigator for long content. Give it `items` with an `id` and `label`, plus optional `description` and `meta`; use `activeId` or `defaultActiveId` and `onSelect` to follow the current section. Hovering or focusing a dot moves a shared highlight and preview card to it, with `side` and `formatCount` controlling the preview. It forwards its ref to the nav element, and its default label and count are localized.
+- 685b0ac: `ToggleGroup` now moves a shared highlight between its options on hover and keyboard focus.
+- 516f36c: Add row actions, connector lines, single and multiple selection with the sliding rail, and pointer/keyboard moving to `Tree`, plus the `moveTreeNode` helper and shared internal drag primitives used by `Tree`, `Sortable`, and `TabStrip`.
+
+### Patch Changes
+
+- b9aeb15: Fix interaction, form, accessibility, motion and localization issues across components found in the audit: state and event handling in `SearchField`, `TagsInput`, `RichTextEditor`, `MentionsInput`, `ImageZoom`, `Resizable`, `Tabs`, `BottomNavigation`, `Tree`, `ChoiceGrid`, `Composer`, `AudioPlayer`, `Waveform`, `InfiniteCanvas`, `VoiceRecorder`, `ClickEffect`, `ModelViewer`, `Pagination`, `Stepper`, `Trace`, `Button`, `Chart`, `ColorPanel`, `DateRangePicker`, `FileUpload` and `Tour`; reduced-motion styles; and localized/default accessible text in `SectionRail`, `FileUpload`, `DataTable`, `CreditCard`, `Lightbox`, `AvatarGroup`, `QRCode`, `ImageCompare`, `TimePicker` and `ColorPanel`.
+- fbf42e0: `SearchField` no longer submits and `ColorPanel` no longer commits its value when Enter confirms composed text from an input method.
+- fbf42e0: The package now targets ES2023 and uses modern array methods (`toSorted`, `toReversed`) internally, avoiding extra array copies.
+- fbf42e0: Stacked `NavigationMenu` menus stagger every item in browsers that support `sibling-index()`, instead of stopping after the seventh item.
+
 ## 1.0.1
 
 ### Patch Changes
