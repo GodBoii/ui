@@ -38,6 +38,7 @@ import { ExportSheet } from './project/export-sheet.tsx'
 import { ImportDialog } from './project/import-dialog.tsx'
 import type { ScreenSource } from './screen-sources.ts'
 import { unpackCode } from './share.ts'
+import { themeFromHash } from './theme/address.ts'
 import { historyReducer, startHistory, type Work } from './theme/history.ts'
 import { Inspector } from './theme/inspector.tsx'
 import { useGoogleFonts } from './theme/use-google-fonts.ts'
@@ -67,8 +68,9 @@ async function restore(): Promise<{
   }
 
   const packed = address.get('code')
-  const named = address.get('theme') ?? saved.theme
   const code = packed ? await unpackCode(packed) : undefined
+  const addressed = themeFromHash(window.location.hash)
+  const named = saved.theme ? decodeTheme(saved.theme) : undefined
 
   return {
     saved:
@@ -80,7 +82,7 @@ async function restore(): Promise<{
       code === undefined
         ? undefined
         : { code, css: (await unpackCode(address.get('css') ?? '')) ?? '', scene: 'code' },
-    theme: named ? decodeTheme(named) : undefined,
+    theme: addressed ?? named,
     themed: !packed && address.has('theme'),
   }
 }
