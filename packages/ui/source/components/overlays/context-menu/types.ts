@@ -15,6 +15,21 @@ export interface ContextMenuProps {
   children?: ReactNode | undefined
 }
 
+/** Props for {@link ContextMenu.Areas}: several context menus sharing one traveling popup. */
+export interface ContextMenuAreasProps {
+  /** Controlled open state of the shared menu. */
+  open?: boolean | undefined
+  /**
+   * Initial open state when uncontrolled. Defaults to `false`.
+   * @default `false`
+   */
+  defaultOpen?: boolean | undefined
+  /** Called with the requested open state when the shared menu opens or closes. */
+  onOpenChange?: ((open: boolean) => void) | undefined
+  /** Context menus whose popups share one surface. */
+  children?: ReactNode | undefined
+}
+
 /**
  * Props for `ContextMenu.Trigger`, the region that opens the menu on right
  * click or long press. It renders a `div` around its children.

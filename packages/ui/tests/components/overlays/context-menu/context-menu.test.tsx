@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
@@ -92,8 +95,8 @@ function CheckableContextMenu() {
   )
 }
 
-function openWithRightClick(target: HTMLElement) {
-  fireEvent.contextMenu(target, { clientX: 120, clientY: 80 })
+function openWithRightClick(target: HTMLElement, x = 120, y = 80) {
+  fireEvent.contextMenu(target, { clientX: x, clientY: y })
 }
 
 afterEach(() => {
@@ -107,6 +110,84 @@ describe('ContextMenu', () => {
     expect(await screen.findByRole('menu')).toBeInTheDocument()
     expect(screen.getByRole('menuitem', { name: /Rename/ })).toBeVisible()
     expect(screen.getByRole('menuitem', { name: 'Duplicate' })).toBeVisible()
+  })
+
+  it('moves the open menu to a new pointer position instead of reopening it', async () => {
+    render(<BasicContextMenu />)
+    const surface = screen.getByText('Workspace surface')
+    openWithRightClick(surface, 120, 80)
+
+    const menu = await screen.findByRole('menu')
+    const positioner = menu.closest('.m4x-menu__positioner')
+    expect(positioner).not.toHaveAttribute('data-travel')
+
+    openWithRightClick(surface, 300, 200)
+
+    expect(await screen.findByRole('menu')).toBe(menu)
+    expect(positioner).toHaveAttribute('data-travel')
+  })
+
+  it('travels between grouped areas and swaps their different options in place', async () => {
+    render(
+      <ContextMenu.Areas>
+        <ContextMenu>
+          <ContextMenu.Trigger>
+            <p>Notes area</p>
+          </ContextMenu.Trigger>
+          <ContextMenu.Content>
+            <ContextMenu.Item>Rename note</ContextMenu.Item>
+            <ContextMenu.Submenu>
+              <ContextMenu.SubmenuTrigger>Move note</ContextMenu.SubmenuTrigger>
+              <ContextMenu.Content>
+                <ContextMenu.Item>Archive note</ContextMenu.Item>
+              </ContextMenu.Content>
+            </ContextMenu.Submenu>
+          </ContextMenu.Content>
+        </ContextMenu>
+        <ContextMenu>
+          <ContextMenu.Trigger>
+            <p>Tasks area</p>
+          </ContextMenu.Trigger>
+          <ContextMenu.Content>
+            <ContextMenu.Item>Complete task</ContextMenu.Item>
+            <ContextMenu.Item>Assign task</ContextMenu.Item>
+            <ContextMenu.Submenu>
+              <ContextMenu.SubmenuTrigger>Schedule task</ContextMenu.SubmenuTrigger>
+              <ContextMenu.Content>
+                <ContextMenu.Item>Schedule today</ContextMenu.Item>
+              </ContextMenu.Content>
+            </ContextMenu.Submenu>
+          </ContextMenu.Content>
+        </ContextMenu>
+      </ContextMenu.Areas>,
+    )
+    openWithRightClick(screen.getByText('Notes area'), 120, 80)
+
+    const menu = await screen.findByRole('menu')
+    expect(screen.getByRole('menuitem', { name: 'Rename note' })).toBeVisible()
+    expect(screen.getByRole('menuitem', { name: 'Move note' })).toBeVisible()
+
+    openWithRightClick(screen.getByText('Tasks area'), 420, 200)
+
+    expect(await screen.findByRole('menuitem', { name: 'Complete task' })).toBeVisible()
+    expect(screen.getByRole('menuitem', { name: 'Assign task' })).toBeVisible()
+    expect(screen.getByRole('menuitem', { name: 'Schedule task' })).toBeVisible()
+    expect(screen.queryByRole('menuitem', { name: 'Rename note' })).not.toBeInTheDocument()
+    expect(screen.getByRole('menu')).toBe(menu)
+    expect(menu.closest('.m4x-menu__positioner')).toHaveAttribute('data-travel')
+    expect(document.querySelector('.m4x-context-menu__content--leaving')).not.toBeNull()
+  })
+
+  it('clips the morphing content so no scrollbar shows while the size changes', () => {
+    const styles = readFileSync(
+      path.join(
+        import.meta.dirname,
+        '../../../../source/components/internal/primitives/menu/menu.css',
+      ),
+      'utf8',
+    )
+
+    expect(styles).toMatch(/\.m4x-context-menu__size\s*\{\s*overflow:\s*hidden;/)
   })
 
   it('does not open the menu on a regular click', async () => {

@@ -27,36 +27,44 @@ Use a context menu for shortcuts to actions on an area, such as a file or a canv
 ## Anatomy
 
 ```tsx
-<ContextMenu>
-  <ContextMenu.Trigger />
-  <ContextMenu.Content>
-    <ContextMenu.Item />
-    <ContextMenu.CheckboxItem />
-    <ContextMenu.Separator />
-    <ContextMenu.RadioGroup>
-      <ContextMenu.RadioItem />
-    </ContextMenu.RadioGroup>
-    <ContextMenu.Group>
-      <ContextMenu.GroupLabel />
+<ContextMenu.Areas>
+  <ContextMenu>
+    <ContextMenu.Trigger />
+    <ContextMenu.Content>
       <ContextMenu.Item />
-    </ContextMenu.Group>
-    <ContextMenu.Submenu>
-      <ContextMenu.SubmenuTrigger />
-      <ContextMenu.Content>
+      <ContextMenu.CheckboxItem />
+      <ContextMenu.Separator />
+      <ContextMenu.RadioGroup>
+        <ContextMenu.RadioItem />
+      </ContextMenu.RadioGroup>
+      <ContextMenu.Group>
+        <ContextMenu.GroupLabel />
         <ContextMenu.Item />
-      </ContextMenu.Content>
-    </ContextMenu.Submenu>
-  </ContextMenu.Content>
-</ContextMenu>
+      </ContextMenu.Group>
+      <ContextMenu.Submenu>
+        <ContextMenu.SubmenuTrigger />
+        <ContextMenu.Content>
+          <ContextMenu.Item />
+        </ContextMenu.Content>
+      </ContextMenu.Submenu>
+    </ContextMenu.Content>
+  </ContextMenu>
+</ContextMenu.Areas>
 ```
 
 ## Examples
 
 ### Default
 
-The menu opens where the pointer is, and Escape or a press outside closes it.
+The menu opens where the pointer is, and moves to the new pointer if you right-click again while it is open. Escape or a press outside closes it.
 
 <Demo name="default" />
+
+### Between areas
+
+Wrap several menus in `ContextMenu.Areas` when each area has its own actions. Right-clicking another area moves the open menu there, resizes it, and swaps its options instead of closing and reopening it.
+
+<Demo name="betweenAreas" />
 
 ### Groups and separators
 
@@ -83,6 +91,12 @@ A menu inside a menu.
 Holds the open state and shares it with its parts. `ContextMenu` is the same component. It renders no element of its own.
 
 <ApiProps of="ContextMenu" />
+
+### ContextMenu.Areas
+
+Shares one popup across the context menus inside it, so the surface travels between areas and swaps their options and size in place. It renders no element of its own.
+
+<ApiProps of="ContextMenu.Areas" />
 
 ### ContextMenu.Trigger
 

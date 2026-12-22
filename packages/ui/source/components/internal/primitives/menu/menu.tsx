@@ -7,11 +7,17 @@ import {
   type ReactElement,
   type ReactNode,
   useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
 } from 'react'
 
 import { Check, ChevronRight, Circle } from '../../../../icons/index.js'
+import { durationEnter } from '../../../../styles/motion.js'
+import { AutoSize } from '../../../effects/auto-size/auto-size.js'
 import { Highlight } from '../../../effects/highlight/highlight.js'
 import { omitUndefined } from '../../helpers/omit-undefined.js'
+import { useTravel } from '../../helpers/use-travel.js'
 import {
   type FloatingAlign,
   type FloatingPlacement,
@@ -150,18 +156,19 @@ const MenuSubmenuContext = createContext(false)
 
 type MenuPopupSurfaceProps = Omit<ComponentPropsWithoutRef<typeof BaseMenu.Popup>, 'className'> & {
   className?: string | undefined
+  stagger?: boolean | undefined
 }
 
 /** The styled popup shared by root menus and context menus. */
 const MenuPopupSurface = forwardRef<HTMLDivElement, MenuPopupSurfaceProps>(
-  function MenuPopupSurface({ className, children, ...props }, ref) {
+  function MenuPopupSurface({ className, children, stagger = true, ...props }, ref) {
     return (
       <BaseMenu.Popup
         ref={ref}
         className={classNames('m4x-menu__popup m4x-option-popup m4x-floating-surface', className)}
         {...props}
       >
-        <StaggerOptions />
+        <StaggerOptions enabled={stagger} />
         <Highlight />
         {children}
       </BaseMenu.Popup>
@@ -218,12 +225,195 @@ export const MenuContextTrigger = forwardRef<HTMLDivElement, MenuContextTriggerP
   },
 )
 
+export type MenuContextPopupProps = MenuPopupSurfaceProps & {
+  /** Identity of the pointer position, so an open menu travels when it changes. */
+  travelKey?: string | null | undefined
+}
+
+/* The menus share one popup; a switch swaps the content in place while the surface resizes. */
+type MenuGroupPopupSurfaceProps = Omit<
+  ComponentPropsWithoutRef<typeof BaseMenu.Popup>,
+  'className'
+> & {
+  className?: string | undefined
+  contentKey?: string | null | undefined
+  direction?: 'left' | 'right' | undefined
+  stagger?: boolean | undefined
+}
+
+function cloneContent(node: HTMLElement): HTMLDivElement {
+  const wrapper = node.ownerDocument.createElement('div')
+
+  for (const child of Array.from(node.childNodes)) {
+    wrapper.appendChild(child.cloneNode(true))
+  }
+
+  return wrapper
+}
+
+function ContextMenuMorphContent({
+  children,
+  contentKey,
+  direction,
+}: {
+  contentKey: string
+  children?: ReactNode | undefined
+  direction?: 'left' | 'right' | undefined
+}): ReactElement {
+  const currentRef = useRef<HTMLDivElement>(null)
+  const previousRef = useRef<HTMLDivElement>(null)
+  const capturedRef = useRef<HTMLDivElement | null>(null)
+  const keyRef = useRef(contentKey)
+  const [previousNode, setPreviousNode] = useState<HTMLDivElement | null>(null)
+
+  useLayoutEffect(() => {
+    const source = currentRef.current
+
+    if (!source) {
+      return undefined
+    }
+
+    if (keyRef.current !== contentKey) {
+      const previous = capturedRef.current
+      keyRef.current = contentKey
+      capturedRef.current = cloneContent(source)
+      const reduce =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+      setPreviousNode(previous && !reduce ? previous : null)
+
+      return undefined
+    }
+
+    if (!previousNode) {
+      capturedRef.current = cloneContent(source)
+    }
+
+    return undefined
+  }, [children, contentKey, previousNode])
+
+  useLayoutEffect(() => {
+    const target = previousRef.current
+
+    if (!target || !previousNode) {
+      return
+    }
+
+    target.replaceChildren(...Array.from(previousNode.childNodes))
+  }, [previousNode])
+
+  useLayoutEffect(() => {
+    if (!previousNode) {
+      return undefined
+    }
+
+    const timeout = window.setTimeout(
+      () => {
+        setPreviousNode(null)
+      },
+      durationEnter * 1000 + 80,
+    )
+
+    return () => {
+      window.clearTimeout(timeout)
+    }
+  }, [previousNode])
+
+  return (
+    <div className="m4x-context-menu__morph" data-direction={direction}>
+      {previousNode ? (
+        <div
+          ref={previousRef}
+          aria-hidden="true"
+          className="m4x-context-menu__content m4x-context-menu__content--leaving"
+          inert
+        />
+      ) : null}
+      <div
+        key={contentKey}
+        ref={currentRef}
+        className={classNames(
+          'm4x-context-menu__content',
+          previousNode ? 'm4x-context-menu__content--entering' : undefined,
+        )}
+      >
+        {children}
+      </div>
+    </div>
+  )
+}
+
+const MenuGroupPopupSurface = forwardRef<HTMLDivElement, MenuGroupPopupSurfaceProps>(
+  function MenuGroupPopupSurface(
+    { className, children, contentKey, direction, stagger = true, ...props },
+    ref,
+  ) {
+    return (
+      <BaseMenu.Popup
+        ref={ref}
+        className={classNames('m4x-menu__popup m4x-option-popup m4x-floating-surface', className)}
+        {...props}
+      >
+        <StaggerOptions enabled={stagger} />
+        <Highlight />
+        <AutoSize axis="both" className="m4x-context-menu__size">
+          <ContextMenuMorphContent contentKey={contentKey ?? ''} direction={direction}>
+            {children}
+          </ContextMenuMorphContent>
+        </AutoSize>
+      </BaseMenu.Popup>
+    )
+  },
+)
+
+export interface MenuContextGroupPopupProps extends Omit<
+  ComponentPropsWithoutRef<typeof BaseMenu.Popup>,
+  'className' | 'children'
+> {
+  className?: string | undefined
+  /** Identity of the current menu content, so a switch morphs to the next one. */
+  contentKey?: string | null | undefined
+  direction?: 'left' | 'right' | undefined
+  /** Identity of the pointer position, so the popup travels between areas. */
+  travelKey?: string | null | undefined
+  children?: ReactNode | undefined
+}
+
+/** A shared context menu popup that travels between areas and morphs its content. */
+export const MenuContextGroupPopup = forwardRef<HTMLDivElement, MenuContextGroupPopupProps>(
+  function MenuContextGroupPopup({ children, contentKey, direction, travelKey, ...props }, ref) {
+    const travel = useTravel(travelKey)
+
+    return (
+      <FloatingPopup
+        Portal={BaseContextMenu.Portal}
+        Positioner={BaseContextMenu.Positioner}
+        Popup={MenuGroupPopupSurface}
+        placement={{}}
+        positionerClassName="m4x-menu__positioner"
+        positionerProps={{ 'data-travel': travel }}
+        popupProps={{
+          ...props,
+          contentKey: contentKey ?? '',
+          direction,
+          stagger: travel === undefined,
+          ref,
+          children,
+        }}
+      />
+    )
+  },
+)
+
 /**
  * Renders a context menu popup at the pointer. Base UI supplies the default
  * offsets and places submenus beside their trigger.
  */
-export const MenuContextPopup = forwardRef<HTMLDivElement, MenuPopupSurfaceProps>(
-  function MenuContextPopup({ className, children, ...props }, ref) {
+export const MenuContextPopup = forwardRef<HTMLDivElement, MenuContextPopupProps>(
+  function MenuContextPopup({ className, children, travelKey, ...props }, ref) {
+    const travel = useTravel(travelKey)
+
     return (
       <FloatingPopup
         Portal={BaseContextMenu.Portal}
@@ -231,7 +421,14 @@ export const MenuContextPopup = forwardRef<HTMLDivElement, MenuPopupSurfaceProps
         Popup={MenuPopupSurface}
         placement={{}}
         positionerClassName="m4x-menu__positioner"
-        popupProps={{ ...omitUndefined({ className }), ...omitUndefined(props), ref, children }}
+        positionerProps={{ 'data-travel': travel }}
+        popupProps={{
+          ...omitUndefined({ className }),
+          ...omitUndefined(props),
+          stagger: travel === undefined,
+          ref,
+          children,
+        }}
       />
     )
   },

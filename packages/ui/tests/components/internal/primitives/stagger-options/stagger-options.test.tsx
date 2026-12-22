@@ -38,6 +38,51 @@ describe('StaggerOptions', () => {
     expect(animate).toHaveBeenCalledTimes(2)
   })
 
+  it('cancels the row entrance and skips it while disabled', async () => {
+    const cancel = vi.fn()
+    const animate = vi.fn(() => ({ cancel }))
+    Object.defineProperty(HTMLElement.prototype, 'animate', { configurable: true, value: animate })
+    const { container, rerender } = render(
+      <div className="m4x-floating-surface">
+        <StaggerOptions />
+        <div role="menuitem">One</div>
+      </div>,
+    )
+    const popup = container.firstElementChild as HTMLElement
+
+    await act(async () => {
+      popup.setAttribute('data-open', '')
+      await Promise.resolve()
+    })
+    expect(animate).toHaveBeenCalledTimes(1)
+
+    rerender(
+      <div className="m4x-floating-surface">
+        <StaggerOptions enabled={false} />
+        <div role="menuitem">One</div>
+      </div>,
+    )
+    expect(cancel).toHaveBeenCalledTimes(1)
+
+    rerender(
+      <div className="m4x-floating-surface">
+        <StaggerOptions enabled />
+        <div role="menuitem">One</div>
+      </div>,
+    )
+    expect(animate).toHaveBeenCalledTimes(1)
+
+    await act(async () => {
+      popup.removeAttribute('data-open')
+      await Promise.resolve()
+    })
+    await act(async () => {
+      popup.setAttribute('data-open', '')
+      await Promise.resolve()
+    })
+    expect(animate).toHaveBeenCalledTimes(2)
+  })
+
   it('finds the popup when it sits inside a wrapper, as in the menubar', async () => {
     const animate = installAnimate()
     const { container } = render(

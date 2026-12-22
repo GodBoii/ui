@@ -1,4 +1,4 @@
-import { ContextMenu } from '@dotm4x/ui'
+import { Card, ContextMenu } from '@dotm4x/ui'
 import { useState } from 'react'
 
 export default function CheckboxAndRadio() {
@@ -7,8 +7,10 @@ export default function CheckboxAndRadio() {
 
   return (
     <ContextMenu>
-      <ContextMenu.Trigger style={{ padding: 'var(--m4x-spacing-8)', textAlign: 'center' }}>
-        Right-click the folder
+      <ContextMenu.Trigger>
+        <Card style={{ width: '18rem', cursor: 'context-menu', textAlign: 'center' }}>
+          <Card.Content>Right-click the folder</Card.Content>
+        </Card>
       </ContextMenu.Trigger>
       <ContextMenu.Content>
         <ContextMenu.CheckboxItem checked={hidden} onCheckedChange={setHidden}>

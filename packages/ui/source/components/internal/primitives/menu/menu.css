@@ -38,9 +38,90 @@
     scale: 0.6;
   }
 
+  /* An open context menu travels between areas, and swaps different content in place. */
+  .m4x-menu__positioner[data-travel] {
+    transition:
+      top var(--m4x-duration-enter) var(--m4x-easing-spring),
+      left var(--m4x-duration-enter) var(--m4x-easing-spring),
+      right var(--m4x-duration-enter) var(--m4x-easing-spring),
+      bottom var(--m4x-duration-enter) var(--m4x-easing-spring),
+      transform var(--m4x-duration-enter) var(--m4x-easing-spring);
+  }
+
+  .m4x-context-menu__size {
+    overflow: hidden;
+  }
+
+  .m4x-context-menu__morph {
+    position: relative;
+    min-inline-size: 10rem;
+  }
+
+  .m4x-context-menu__content--entering {
+    --_content-shift: 0px;
+
+    animation:
+      m4x-context-menu-fade-in var(--m4x-duration-medium) var(--m4x-easing-standard) both,
+      m4x-context-menu-slide-in var(--m4x-duration-enter) var(--m4x-easing-spring) both;
+  }
+
+  .m4x-context-menu__content--leaving {
+    --_content-shift: 0px;
+
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    pointer-events: none;
+    animation:
+      m4x-context-menu-fade-out var(--m4x-duration-medium) var(--m4x-easing-standard) both,
+      m4x-context-menu-slide-out var(--m4x-duration-enter) var(--m4x-easing-spring) both;
+  }
+
+  .m4x-context-menu__morph[data-direction='right'] .m4x-context-menu__content--entering,
+  .m4x-context-menu__morph[data-direction='left'] .m4x-context-menu__content--leaving {
+    --_content-shift: var(--m4x-spacing-4);
+  }
+
+  .m4x-context-menu__morph[data-direction='left'] .m4x-context-menu__content--entering,
+  .m4x-context-menu__morph[data-direction='right'] .m4x-context-menu__content--leaving {
+    --_content-shift: calc(var(--m4x-spacing-4) * -1);
+  }
+
+  @keyframes m4x-context-menu-fade-in {
+    from {
+      opacity: 0;
+      filter: blur(var(--m4x-blur-subtle));
+    }
+  }
+
+  @keyframes m4x-context-menu-fade-out {
+    to {
+      opacity: 0;
+      filter: blur(var(--m4x-blur-subtle));
+    }
+  }
+
+  @keyframes m4x-context-menu-slide-in {
+    from {
+      translate: var(--_content-shift);
+    }
+  }
+
+  @keyframes m4x-context-menu-slide-out {
+    to {
+      translate: var(--_content-shift);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .m4x-menu__item-indicator {
+    .m4x-menu__item-indicator,
+    .m4x-menu__positioner[data-travel] {
       transition: none;
+    }
+
+    .m4x-context-menu__content--entering,
+    .m4x-context-menu__content--leaving {
+      animation: none;
     }
   }
 

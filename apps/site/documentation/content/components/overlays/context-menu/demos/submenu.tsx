@@ -1,10 +1,12 @@
-import { ContextMenu } from '@dotm4x/ui'
+import { Card, ContextMenu } from '@dotm4x/ui'
 
 export default function Submenu() {
   return (
     <ContextMenu>
-      <ContextMenu.Trigger style={{ padding: 'var(--m4x-spacing-8)', textAlign: 'center' }}>
-        Right-click here
+      <ContextMenu.Trigger>
+        <Card style={{ width: '18rem', cursor: 'context-menu', textAlign: 'center' }}>
+          <Card.Content>Right-click here</Card.Content>
+        </Card>
       </ContextMenu.Trigger>
       <ContextMenu.Content>
         <ContextMenu.Item>Open</ContextMenu.Item>

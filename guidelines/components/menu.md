@@ -39,8 +39,9 @@ not use containers. A group that needs a name has a group label.
 ## Appearance
 
 A menu appears in its anchoring position from the first frame with a short fade, and leaves faster
-than it arrived. It does not slide across the page, and it does not move after it is placed. Items
-keep their positions; only the highlight moves between them. See [Popups](../patterns/popups.md) and
+than it arrived. It does not slide across the page on open or close, and it does not move after it
+is placed. While a context menu stays open, right-clicking somewhere else moves the same surface
+to the new pointer, so the person can follow where it went. See [Popups](../patterns/popups.md) and
 [Highlight](../patterns/highlight.md).
 
 ## Principle
