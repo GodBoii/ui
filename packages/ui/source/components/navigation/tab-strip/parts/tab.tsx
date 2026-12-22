@@ -1,6 +1,6 @@
 import { PreviewCard } from '@base-ui/react/preview-card'
 import { Tabs as BaseTabs } from '@base-ui/react/tabs'
-import { AnimatePresence, motion, Reorder, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
   forwardRef,
   type KeyboardEvent,
@@ -12,17 +12,13 @@ import {
 } from 'react'
 
 import { X } from '../../../../icons/index.js'
-import {
-  dragReturnInstant,
-  dragReturnSpring,
-  durationFast,
-  springLayout,
-} from '../../../../styles/motion.js'
+import { durationFast, springLayout } from '../../../../styles/motion.js'
 import { Button } from '../../../actions/button/button.js'
 import { assertDefined } from '../../../internal/helpers/assert-defined.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { isRightToLeft } from '../../../internal/helpers/is-right-to-left.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
+import { DragReorderItem, getReorderTargetIndex } from '../../../internal/primitives/drag/index.js'
 import { ContextMenu } from '../../../overlays/context-menu/context-menu.js'
 import { tabStripContext } from '../context.js'
 import { messages } from '../messages.js'
@@ -54,9 +50,7 @@ export const TabStripTab = forwardRef<HTMLButtonElement, TabStripTabProps>(funct
   const text = useMessages(messages)
   const menuId = useId()
   const reduceMotion = useReducedMotion()
-  const dragTransition = reduceMotion ? dragReturnInstant : dragReturnSpring
   const tabRef = useRef<HTMLButtonElement | null>(null)
-  const [dragging, setDragging] = useState(false)
   const [rtl, setRtl] = useState(false)
   const layoutTransition = reduceMotion ? { duration: 0 } : springLayout
   const pinned = context.pinned.includes(value)
@@ -109,13 +103,13 @@ export const TabStripTab = forwardRef<HTMLButtonElement, TabStripTabProps>(funct
 
     const from = context.order.indexOf(value)
     const last = context.order.length - 1
-    const targets: { [key: string]: number } = {
-      ArrowLeft: rtl ? from + 1 : from - 1,
-      ArrowRight: rtl ? from - 1 : from + 1,
-      Home: 0,
-      End: last,
-    }
-    const target = targets[event.key]
+    const target = getReorderTargetIndex({
+      key: event.key,
+      index: from,
+      length: context.order.length,
+      orientation: 'horizontal',
+      rtl,
+    })
 
     if (target === undefined) {
       return
@@ -227,25 +221,11 @@ export const TabStripTab = forwardRef<HTMLButtonElement, TabStripTabProps>(funct
   }
 
   return (
-    <Reorder.Item
+    <DragReorderItem
       as="div"
       className="m4x-tab-strip__item"
-      data-dragging={dragging || undefined}
-      // The tab stays inside the strip: past its edges it would only spring back.
-      dragConstraints={context.bounds}
-      dragElastic={0}
-      dragTransition={dragTransition}
       dragListener={!disabled}
-      // The tab is what takes the focus, not the item.
-      tabIndex={-1}
-      transition={layoutTransition}
       value={value}
-      onDragEnd={() => {
-        setDragging(false)
-      }}
-      onDragStart={() => {
-        setDragging(true)
-      }}
     >
       {first && (
         <span className="m4x-tab-strip__group" data-color={group.color ?? 'neutral'}>
@@ -262,6 +242,6 @@ export const TabStripTab = forwardRef<HTMLButtonElement, TabStripTabProps>(funct
       ) : (
         <div {...frameProps}>{content}</div>
       )}
-    </Reorder.Item>
+    </DragReorderItem>
   )
 })

@@ -1,0 +1,10 @@
+@layer m4x {
+  .m4x-drag-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: var(--m4x-layer-overlay);
+    pointer-events: none;
+    will-change: transform;
+  }
+}

@@ -1,4 +1,4 @@
-import { type MotionStyle, Reorder, useDragControls, useReducedMotion } from 'motion/react'
+import type { MotionStyle } from 'motion/react'
 import {
   createContext,
   type HTMLAttributes,
@@ -12,12 +12,18 @@ import {
 } from 'react'
 
 import { GripVertical } from '../../../icons/index.js'
-import { dragReturnInstant, dragReturnSpring, springLayout } from '../../../styles/motion.js'
 import { assertDefined } from '../../internal/helpers/assert-defined.js'
 import { classNames } from '../../internal/helpers/class-names.js'
-import { isRightToLeft } from '../../internal/helpers/is-right-to-left.js'
 import { omitUndefined } from '../../internal/helpers/omit-undefined.js'
 import { useMessages } from '../../internal/i18n/messages.js'
+import {
+  DragReorderGroup,
+  DragReorderItem,
+  getReorderTargetIndex,
+  prefersRtl,
+  reorderValues,
+  useDragControls,
+} from '../../internal/primitives/drag/index.js'
 
 import { messages } from './messages.js'
 
@@ -79,7 +85,7 @@ export interface SortableItemProps<TValue> {
 }
 
 interface SortableState {
-  bounds: RefObject<HTMLUListElement | null>
+  bounds: RefObject<HTMLElement | null>
   disabled: boolean
   grabbed: unknown
   orientation: SortableOrientation
@@ -106,7 +112,7 @@ function SortableRoot<TValue>({
 
   const [grabbed, setGrabbed] = useState<unknown>(nothing)
   const [announcement, setAnnouncement] = useState('')
-  const bounds = useRef<HTMLUListElement>(null)
+  const bounds = useRef<HTMLElement | null>(null)
   const before = useRef<readonly TValue[]>(value)
   const moving = useRef(false)
 
@@ -149,29 +155,21 @@ function SortableRoot<TValue>({
         return true
       }
 
-      const horizontal = orientation === 'horizontal'
       const from = value.indexOf(item as TValue)
-      const rtl = isRightToLeft(document.activeElement ?? document.documentElement)
-      let [previousKey, nextKey] = ['ArrowUp', 'ArrowDown']
-      if (horizontal) {
-        ;[previousKey, nextKey] = rtl ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight']
-      }
-
-      const targets: { [key: string]: number } = {
-        [previousKey]: from - 1,
-        [nextKey]: from + 1,
-        Home: 0,
-        End: value.length - 1,
-      }
-      const target = targets[key]
+      const target = getReorderTargetIndex({
+        key,
+        index: from,
+        length: value.length,
+        orientation,
+        rtl: prefersRtl(),
+      })
 
       if (target === undefined) {
         return false
       }
 
       if (target !== from && target >= 0 && target < value.length) {
-        const next = value.filter((current) => current !== item)
-        next.splice(target, 0, item as TValue)
+        const next = reorderValues(value, item as TValue, target)
         setAnnouncement(text.moved(label, place(next, item)))
         move(next)
       }
@@ -182,17 +180,17 @@ function SortableRoot<TValue>({
 
   return (
     <SortableContext.Provider value={context}>
-      <Reorder.Group
+      <DragReorderGroup
         {...omitUndefined(props)}
-        ref={bounds}
         axis={orientation === 'horizontal' ? 'x' : 'y'}
+        bounds={bounds}
         className={classNames('m4x-sortable', `m4x-sortable--${orientation}`, className)}
         data-disabled={disabled || undefined}
-        values={[...value]}
+        values={value}
         onReorder={onValueChange}
       >
         {children}
-      </Reorder.Group>
+      </DragReorderGroup>
       <span aria-live="assertive" className="m4x-visually-hidden" role="status">
         {announcement}
       </span>
@@ -212,10 +210,7 @@ function SortableItem<TValue>({
   )
   const text = useMessages(messages)
   const controls = useDragControls()
-  const reduceMotion = useReducedMotion()
-  const dragTransition = reduceMotion ? dragReturnInstant : dragReturnSpring
   const handleRef = useRef<HTMLButtonElement>(null)
-  const [dragging, setDragging] = useState(false)
   const pressed = useRef(false)
   const grabbed = context.grabbed === value
 
@@ -228,25 +223,12 @@ function SortableItem<TValue>({
   })
 
   return (
-    <Reorder.Item
+    <DragReorderItem
+      active={grabbed}
       className={classNames('m4x-sortable__item', className)}
-      data-dragging={dragging || grabbed || undefined}
-      // The item stays inside the list: past its edges it would only spring back.
-      dragConstraints={context.bounds}
       dragControls={controls}
-      dragElastic={0}
       dragListener={false}
-      dragTransition={dragTransition}
-      // The handle is what takes the focus, not the item.
-      tabIndex={-1}
-      transition={reduceMotion ? { duration: 0 } : springLayout}
       value={value}
-      onDragEnd={() => {
-        setDragging(false)
-      }}
-      onDragStart={() => {
-        setDragging(true)
-      }}
     >
       <button
         ref={handleRef}
@@ -290,7 +272,7 @@ function SortableItem<TValue>({
         <GripVertical aria-hidden="true" />
       </button>
       <div className="m4x-sortable__content">{children ?? label}</div>
-    </Reorder.Item>
+    </DragReorderItem>
   )
 }
 
@@ -304,6 +286,6 @@ export interface SortableComponent extends SortableRootComponent {
 /**
  * A list that people put in order. Each item has a handle: they drag it, or press Space on it, move
  * the item with the arrow keys, and press Space again. Escape puts it back. It is built on the
- * `Reorder` components of Motion.
+ * library's internal reorder drag primitive.
  */
 export const Sortable: SortableComponent = Object.assign(SortableRoot, { Item: SortableItem })

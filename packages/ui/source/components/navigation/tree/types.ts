@@ -12,6 +12,8 @@ export interface TreeNode {
   icon?: ReactNode | undefined
   /** Nested destinations. Presence makes the node a disclosure branch. */
   children?: TreeNode[] | undefined
+  /** Content shown at the trailing edge of the row, such as a toggle button. */
+  actions?: ReactNode | undefined
   /**
    * Prevents interaction with the node.
    * @default `false`
@@ -20,6 +22,22 @@ export interface TreeNode {
   /** Plain text used for typeahead when the label is not a string. */
   textValue?: string | undefined
 }
+
+/** Where a moved node lands relative to its drop target. */
+export type TreeDropPosition = 'before' | 'after' | 'inside'
+
+/** A requested move of one node relative to another. */
+export interface TreeMove {
+  /** Id of the node being moved. */
+  activeId: string
+  /** Id of the node the active node is placed against. */
+  overId: string
+  /** Whether the node lands before, after, or inside the target. */
+  position: TreeDropPosition
+}
+
+/** How many nodes a tree can select at once. */
+export type TreeSelectionMode = 'single' | 'multiple'
 
 export type TreeProps = Omit<HTMLAttributes<HTMLUListElement>, 'children'> & {
   /** Top-level nodes. */
@@ -43,6 +61,30 @@ export type TreeProps = Omit<HTMLAttributes<HTMLUListElement>, 'children'> & {
    * @default `false`
    */
   compact?: boolean | undefined
+  /**
+   * Shows the connector lines that lead from a branch to its children.
+   * @default `false`
+   */
+  showLines?: boolean | undefined
+  /** Selected node ids in controlled mode. Passing any selection prop enables selection. */
+  selectedIds?: string[] | undefined
+  /** Initial selected node ids in uncontrolled mode. */
+  defaultSelectedIds?: string[] | undefined
+  /**
+   * How many nodes can be selected at once. Defaults to `single`.
+   * @default `'single'`
+   */
+  selectionMode?: TreeSelectionMode | undefined
+  /** Called whenever the selection changes. */
+  onSelectionChange?: ((ids: string[]) => void) | undefined
+  /**
+   * Enables moving nodes by dragging a row or with the keyboard. The callback
+   * receives the requested move; update `items` yourself, or pass the move to
+   * `moveTreeNode`.
+   */
+  onMove?: ((move: TreeMove) => void) | undefined
+  /** Decides whether a move is allowed. */
+  canMove?: ((move: TreeMove) => boolean) | undefined
   /** Called when a link destination is activated. */
   onNavigate?: ((node: TreeNode) => void) | undefined
   /** Called when a branch is clicked in compact mode. */
