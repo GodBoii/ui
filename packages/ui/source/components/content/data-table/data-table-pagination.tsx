@@ -31,6 +31,9 @@ export function DataTablePagination<TData extends RowData>({
   const pageCount = table.getPageCount()
   const selectedCount = table.getFilteredSelectedRowModel().rows.length
   const rowCount = table.getFilteredRowModel().rows.length
+  const pageSizes = pageSizeOptions.includes(pageSize)
+    ? pageSizeOptions
+    : [...pageSizeOptions, pageSize].toSorted((first, second) => first - second)
 
   return (
     <div className="m4x-data-table__pagination">
@@ -55,7 +58,7 @@ export function DataTablePagination<TData extends RowData>({
               <Select.Icon />
             </Select.Trigger>
             <Select.Content>
-              {pageSizeOptions.map((size) => (
+              {pageSizes.map((size) => (
                 <Select.Item key={size} value={String(size)}>
                   {size}
                 </Select.Item>

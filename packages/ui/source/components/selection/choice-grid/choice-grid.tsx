@@ -36,7 +36,17 @@ interface ChoiceGridContext {
 const choiceGridContext = createContext<ChoiceGridContext | null>(null)
 
 /** Where an arrow, Home, or End leads from one item, on a grid of that many columns. */
-function target(key: string, index: number, count: number, columns: number): number | undefined {
+function target(
+  key: string,
+  index: number,
+  count: number,
+  columns: number,
+  rtl: boolean,
+): number | undefined {
+  const mirrored: { [key: string]: string } | undefined = rtl
+    ? { ArrowLeft: 'ArrowRight', ArrowRight: 'ArrowLeft' }
+    : undefined
+  const resolvedKey = mirrored?.[key] ?? key
   const moves: { [key: string]: number } = {
     ArrowLeft: index - 1,
     ArrowRight: index + 1,
@@ -46,7 +56,7 @@ function target(key: string, index: number, count: number, columns: number): num
     End: count - 1,
   }
 
-  return moves[key]
+  return moves[resolvedKey]
 }
 
 const ChoiceGridRoot = forwardRef<HTMLDivElement, ChoiceGridProps>(function ChoiceGrid(
@@ -71,7 +81,16 @@ const ChoiceGridRoot = forwardRef<HTMLDivElement, ChoiceGridProps>(function Choi
 
   const keys = (event: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event)
-    const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[data-choice]')]
+
+    if (event.defaultPrevented) {
+      return
+    }
+
+    const items = [
+      ...event.currentTarget.querySelectorAll<HTMLButtonElement>(
+        '[data-choice]:not(:disabled, [aria-disabled="true"])',
+      ),
+    ]
     const index = items.indexOf(event.target as HTMLButtonElement)
 
     if (index === -1) {
@@ -80,7 +99,8 @@ const ChoiceGridRoot = forwardRef<HTMLDivElement, ChoiceGridProps>(function Choi
 
     // The first row tells how many columns the width made.
     const columns = items.filter((item) => item.offsetTop === items[0]?.offsetTop).length
-    const next = target(event.key, index, items.length, columns)
+    const rtl = getComputedStyle(event.currentTarget).direction === 'rtl'
+    const next = target(event.key, index, items.length, columns, rtl)
 
     if (next !== undefined) {
       event.preventDefault()

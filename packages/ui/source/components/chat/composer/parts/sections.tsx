@@ -153,7 +153,7 @@ export const ComposerSubmit = forwardRef<HTMLButtonElement, ComposerSubmitProps>
 
     return (
       <Button
-        disabled={composer.busy ? false : !composer.canSubmit}
+        disabled={composer.disabled || (!composer.busy && !composer.canSubmit)}
         {...props}
         ref={ref}
         aria-label={ariaLabel ?? (composer.busy ? (stopLabel ?? text.stop) : (label ?? text.send))}
@@ -161,7 +161,7 @@ export const ComposerSubmit = forwardRef<HTMLButtonElement, ComposerSubmitProps>
         size="icon"
         type={composer.busy ? 'button' : 'submit'}
         variant="primary"
-        onClick={composer.busy ? composer.stop : undefined}
+        onClick={composer.busy && !composer.disabled ? composer.stop : undefined}
       >
         {composer.busy ? <Square aria-hidden="true" /> : <ArrowUp aria-hidden="true" />}
       </Button>

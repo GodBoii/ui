@@ -7,6 +7,10 @@ import {
   useState,
 } from 'react'
 
+import { useMessages } from '../../internal/i18n/messages.js'
+
+import { messages } from './messages.js'
+
 import './section-rail.css'
 
 export interface SectionRailItem {
@@ -25,9 +29,6 @@ export interface SectionRailProps extends Omit<ComponentPropsWithoutRef<'nav'>, 
   readonly formatCount?: (index: number, total: number) => string
 }
 
-const defaultFormatCount = (index: number, total: number): string =>
-  `${String(index + 1)} of ${String(total)}`
-
 /**
  * Vertical dot navigator for jumping between sections (chat turns, markdown headings, docs).
  * Hovering or focusing a dot reveals a preview card styled like `NavigationMenu` dropdowns.
@@ -39,13 +40,16 @@ export const SectionRail = forwardRef<HTMLElement, SectionRailProps>(function Se
     defaultActiveId,
     onSelect,
     side = 'end',
-    formatCount = defaultFormatCount,
+    formatCount,
     className,
-    'aria-label': ariaLabel = 'Sections',
+    'aria-label': ariaLabelProp,
     ...props
   },
   ref,
 ) {
+  const text = useMessages(messages)
+  const ariaLabel = ariaLabelProp ?? text.sections
+  const countLabel = formatCount ?? text.count
   const [uncontrolledActiveId, setUncontrolledActiveId] = useState(defaultActiveId ?? items[0]?.id)
   const [previewIndex, setPreviewIndex] = useState<number | null>(null)
   const [previewOffset, setPreviewOffset] = useState({ highlightY: 0, previewY: 0 })
@@ -126,15 +130,11 @@ export const SectionRail = forwardRef<HTMLElement, SectionRailProps>(function Se
       onMouseLeave={closePreview}
     >
       <ol ref={listRef} className="m4x-section-rail__list">
-        <span
-          aria-hidden="true"
-          className="m4x-section-rail__highlight"
-          data-instant={instant ? '' : undefined}
-          data-open={isOpen ? '' : undefined}
-          style={highlightStyle}
-        />
         {items.map((item, index) => {
           const isActive = item.id === currentId
+          const description = [item.description, item.meta, countLabel(index + 1, items.length)]
+            .filter(Boolean)
+            .join(' · ')
 
           return (
             <li key={item.id} className="m4x-section-rail__item">
@@ -144,6 +144,7 @@ export const SectionRail = forwardRef<HTMLElement, SectionRailProps>(function Se
                 }}
                 aria-current={isActive ? 'true' : undefined}
                 aria-label={item.label}
+                aria-description={description || undefined}
                 className="m4x-section-rail__dot"
                 data-active={isActive ? '' : undefined}
                 type="button"
@@ -167,6 +168,13 @@ export const SectionRail = forwardRef<HTMLElement, SectionRailProps>(function Se
           )
         })}
       </ol>
+      <span
+        aria-hidden="true"
+        className="m4x-section-rail__highlight"
+        data-instant={instant ? '' : undefined}
+        data-open={isOpen ? '' : undefined}
+        style={highlightStyle}
+      />
       {previewItem && shownIndex !== null ? (
         <div
           aria-hidden="true"
@@ -180,7 +188,7 @@ export const SectionRail = forwardRef<HTMLElement, SectionRailProps>(function Se
             <p className="m4x-section-rail__description">{previewItem.description}</p>
           ) : null}
           <div className="m4x-section-rail__footer">
-            <span>{formatCount(shownIndex, items.length)}</span>
+            <span>{countLabel(shownIndex + 1, items.length)}</span>
             {previewItem.meta ? <span>{previewItem.meta}</span> : null}
           </div>
         </div>

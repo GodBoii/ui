@@ -11,6 +11,7 @@
 
   .m4x-section-rail__list {
     position: relative;
+    z-index: 1;
     isolation: isolate;
     display: flex;
     flex-direction: column;

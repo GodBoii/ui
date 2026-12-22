@@ -119,7 +119,6 @@ function SortableRoot<TValue>({
     onValueChange(next)
   }
 
-  // shortcut: the announcements are English only, add a prop for them when someone translates.
   const context: SortableState = {
     bounds,
     disabled,

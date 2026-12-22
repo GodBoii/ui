@@ -1,4 +1,12 @@
-import { Children, forwardRef, type ReactElement, useContext, useRef } from 'react'
+import {
+  Children,
+  forwardRef,
+  type HTMLAttributes,
+  type ReactElement,
+  type Ref,
+  useContext,
+  useRef,
+} from 'react'
 
 import { Ban, Check, ChevronDown, Circle, CircleAlert, Clock } from '../../../../icons/index.js'
 import { Collapsible } from '../../../content/collapsible/collapsible.js'
@@ -75,6 +83,13 @@ export const TraceTrigger = forwardRef<HTMLButtonElement, TraceTriggerProps>(fun
 ) {
   const { expandable, status } = useContext(traceContext)
   const text = useMessages(messages)
+  const divAttributes = { ...props }
+  delete divAttributes.type
+  delete divAttributes.disabled
+  delete divAttributes.form
+  delete divAttributes.name
+  delete divAttributes.value
+  const attributes = divAttributes as unknown as HTMLAttributes<HTMLDivElement>
   const marker = (
     <span
       className="m4x-trace__icon"
@@ -101,7 +116,13 @@ export const TraceTrigger = forwardRef<HTMLButtonElement, TraceTriggerProps>(fun
       {content}
     </Collapsible.Trigger>
   ) : (
-    <div className={classNames('m4x-trace__trigger', className)}>{content}</div>
+    <div
+      {...attributes}
+      ref={ref as unknown as Ref<HTMLDivElement>}
+      className={classNames('m4x-trace__trigger', className)}
+    >
+      {content}
+    </div>
   )
 })
 

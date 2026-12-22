@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 
+import { durationEnter } from '../../../styles/motion.js'
+
 /**
  * Marks a shared popup while it moves from one trigger to another. Any other change of position, as
  * when the page scrolls, must follow the trigger at once.
@@ -18,10 +20,13 @@ export function useTravel(trigger: string | null | undefined): '' | undefined {
     }
 
     setTravelling(true)
-    // shortcut: outlasts the 360ms of --m4x-duration-enter; wait for transitionend if themes lengthen it
-    const timer = setTimeout(() => {
-      setTravelling(false)
-    }, 600)
+    // Wait for the travel motion plus a small margin instead of guessing a separate duration.
+    const timer = setTimeout(
+      () => {
+        setTravelling(false)
+      },
+      durationEnter * 1000 + 240,
+    )
 
     return () => {
       clearTimeout(timer)

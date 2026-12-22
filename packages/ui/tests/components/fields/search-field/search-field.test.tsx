@@ -16,6 +16,19 @@ describe('SearchField', () => {
     expect(onValueChange).toHaveBeenLastCalledWith('')
   })
 
+  it('returns focus to the field and reports onChange when cleared', async () => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+    render(<SearchField defaultValue="chairs" onChange={onChange} />)
+
+    const field = screen.getByRole('searchbox', { name: 'Search' })
+    await user.click(screen.getByRole('button', { name: 'Clear search' }))
+
+    expect(field).toHaveFocus()
+    expect(onChange).toHaveBeenCalled()
+    expect(onChange.mock.calls.at(-1)?.[0]?.target.value).toBe('')
+  })
+
   it('clears with Escape only while it has text', async () => {
     const user = userEvent.setup()
     render(<SearchField defaultValue="desk" />)

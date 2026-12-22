@@ -1,8 +1,10 @@
 import { forwardRef } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useMessages } from '../../../internal/i18n/messages.js'
 import { fileUploadContext } from '../context.js'
 import { useFileUploadRoot } from '../hooks/use-file-upload-root.js'
+import { messages } from '../messages.js'
 import type { FileUploadRootProps } from '../types.js'
 
 import '../../../internal/styles/visually-hidden.css'
@@ -54,6 +56,7 @@ export const FileUploadRoot = forwardRef<HTMLDivElement, FileUploadRootProps>(
       readOnly,
       value,
     })
+    const text = useMessages(messages)
 
     return (
       <fileUploadContext.Provider value={context}>
@@ -84,7 +87,7 @@ export const FileUploadRoot = forwardRef<HTMLDivElement, FileUploadRootProps>(
             required={required}
             className="m4x-file-upload__input m4x-visually-hidden"
             tabIndex={-1}
-            aria-hidden="true"
+            aria-label={text.attach}
             onChange={handleInputChange}
           />
           {children}

@@ -18,6 +18,7 @@ export function FileUploadDropzone({
   ...props
 }: FileUploadDropzoneProps): ReactElement {
   const { select, constraintSummary, openPicker } = useFileUploadContext()
+  const text = useMessages(messages)
 
   const handleClick = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target instanceof Element && event.target.closest('button, a, input, label')) {
@@ -38,7 +39,7 @@ export function FileUploadDropzone({
       {children ?? (
         <>
           <FileUploadIcon />
-          <FileUploadTitle>Drop files here</FileUploadTitle>
+          <FileUploadTitle>{text.dropHere}</FileUploadTitle>
           {constraintSummary && <FileUploadDescription>{constraintSummary}</FileUploadDescription>}
           <FileUploadTrigger />
         </>

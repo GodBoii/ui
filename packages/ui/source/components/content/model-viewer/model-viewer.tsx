@@ -101,6 +101,7 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
   )
   const [expanded, setExpanded] = useState(false)
   const callbacks = useRef({ onError, onLoad })
+  const mounted = useRef(true)
   const opener = useRef<Element | null>(null)
   const frame = useRef<HTMLDivElement | null>(null)
   // Opening or closing: the next press waits for it to end.
@@ -116,6 +117,14 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
   const zoomLocked = disableZoom || quiet
 
   callbacks.current = { onError, onLoad }
+
+  useEffect(() => {
+    mounted.current = true
+
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   useEffect(() => {
     if (!element) {
@@ -202,7 +211,10 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
     if (picture) {
       // The picture waits where the model was until the viewer has drawn at its new size.
       picture.element.style.transform = flight
-      await afterFrames(3)
+      await afterFrames(3, () => !mounted.current)
+      if (!mounted.current) {
+        return
+      }
     }
 
     // The model flies from its place in the page to the middle of the screen.
@@ -250,7 +262,11 @@ const Viewer = forwardRef<HTMLDivElement, ModelViewerProps>(function ModelViewer
     animation?.cancel()
 
     if (picture) {
-      await afterFrames(3)
+      await afterFrames(3, () => !mounted.current)
+      if (!mounted.current) {
+        return
+      }
+
       picture.remove()
     }
   }

@@ -80,6 +80,14 @@ describe('Resizable', () => {
     expect(handle).toHaveAttribute('aria-disabled', 'true')
   })
 
+  it('disables every handle when the whole group is disabled', () => {
+    renderGroup({ disabled: true })
+
+    const handle = screen.getByRole('separator')
+    expect(handle).toHaveAttribute('aria-disabled', 'true')
+    expect(handle).not.toHaveAttribute('tabindex')
+  })
+
   it('forwards refs and native attributes to the elements', () => {
     const rootRef = createRef<HTMLDivElement>()
     const panelRef = createRef<HTMLDivElement>()

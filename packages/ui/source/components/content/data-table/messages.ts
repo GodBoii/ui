@@ -9,6 +9,8 @@ export interface Texts {
   noResultsDescription: string
   selectAll: string
   selectRow: string
+  filter: string
+  toggleColumns: string
 }
 
 export const messages: Messages<Texts> = {
@@ -22,6 +24,8 @@ export const messages: Messages<Texts> = {
     noResultsDescription: 'لا توجد صفوف تطابق عوامل التصفية.',
     selectAll: 'تحديد كل صفوف الصفحة',
     selectRow: 'تحديد الصف',
+    filter: 'تصفية…',
+    toggleColumns: 'تبديل الأعمدة',
   },
   de: {
     rowsPerPage: 'Zeilen pro Seite',
@@ -33,6 +37,8 @@ export const messages: Messages<Texts> = {
     noResultsDescription: 'Keine Zeile entspricht den Filtern.',
     selectAll: 'Alle Zeilen dieser Seite auswählen',
     selectRow: 'Zeile auswählen',
+    filter: 'Filtern…',
+    toggleColumns: 'Spalten umschalten',
   },
   en: {
     rowsPerPage: 'Rows per page',
@@ -44,6 +50,8 @@ export const messages: Messages<Texts> = {
     noResultsDescription: 'No rows match the current filters.',
     selectAll: 'Select all rows on this page',
     selectRow: 'Select row',
+    filter: 'Filter…',
+    toggleColumns: 'Toggle columns',
   },
   es: {
     rowsPerPage: 'Filas por página',
@@ -55,6 +63,8 @@ export const messages: Messages<Texts> = {
     noResultsDescription: 'Ninguna fila coincide con los filtros.',
     selectAll: 'Seleccionar las filas de esta página',
     selectRow: 'Seleccionar fila',
+    filter: 'Filtrar…',
+    toggleColumns: 'Mostrar u ocultar columnas',
   },
   fr: {
     rowsPerPage: 'Lignes par page',
@@ -66,6 +76,8 @@ export const messages: Messages<Texts> = {
     noResultsDescription: 'Aucune ligne ne correspond aux filtres.',
     selectAll: 'Sélectionner les lignes de cette page',
     selectRow: 'Sélectionner la ligne',
+    filter: 'Filtrer…',
+    toggleColumns: 'Afficher ou masquer les colonnes',
   },
   it: {
     rowsPerPage: 'Righe per pagina',
@@ -77,6 +89,8 @@ export const messages: Messages<Texts> = {
     noResultsDescription: 'Nessuna riga corrisponde ai filtri.',
     selectAll: 'Seleziona le righe di questa pagina',
     selectRow: 'Seleziona riga',
+    filter: 'Filtra…',
+    toggleColumns: 'Mostra o nascondi colonne',
   },
   ja: {
     rowsPerPage: '1ページの行数',
@@ -89,6 +103,8 @@ export const messages: Messages<Texts> = {
     noResultsDescription: '条件に一致する行がありません。',
     selectAll: 'このページの全行を選択',
     selectRow: '行を選択',
+    filter: 'フィルター…',
+    toggleColumns: '列の表示を切り替え',
   },
   ko: {
     rowsPerPage: '페이지당 행 수',
@@ -101,6 +117,8 @@ export const messages: Messages<Texts> = {
     noResultsDescription: '필터에 맞는 행이 없습니다.',
     selectAll: '이 페이지의 모든 행 선택',
     selectRow: '행 선택',
+    filter: '필터…',
+    toggleColumns: '열 표시 전환',
   },
   'pt-BR': {
     rowsPerPage: 'Linhas por página',
@@ -112,6 +130,8 @@ export const messages: Messages<Texts> = {
     noResultsDescription: 'Nenhuma linha corresponde aos filtros.',
     selectAll: 'Selecionar as linhas desta página',
     selectRow: 'Selecionar linha',
+    filter: 'Filtrar…',
+    toggleColumns: 'Alternar colunas',
   },
   ru: {
     rowsPerPage: 'Строк на странице',
@@ -123,6 +143,8 @@ export const messages: Messages<Texts> = {
     noResultsDescription: 'Нет строк по заданным фильтрам.',
     selectAll: 'Выбрать все строки на странице',
     selectRow: 'Выбрать строку',
+    filter: 'Фильтр…',
+    toggleColumns: 'Показать столбцы',
   },
   'zh-CN': {
     rowsPerPage: '每页行数',
@@ -135,5 +157,7 @@ export const messages: Messages<Texts> = {
     noResultsDescription: '没有符合筛选条件的行。',
     selectAll: '选择本页所有行',
     selectRow: '选择行',
+    filter: '筛选…',
+    toggleColumns: '切换列显示',
   },
 }

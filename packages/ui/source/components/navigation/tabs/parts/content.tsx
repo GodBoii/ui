@@ -91,6 +91,7 @@ export const TabsContent = forwardRef<HTMLDivElement, TabsContentProps>(function
         }
       }}
       keepMounted
+      inert={!active}
       value={value}
       hidden={!active && exited}
       data-exiting={!active && !exited ? '' : undefined}

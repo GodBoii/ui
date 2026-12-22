@@ -22,4 +22,10 @@
   .m4x-dots-background:hover .m4x-dots-background__lit {
     opacity: 1;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-dots-background__lit {
+      transition: none;
+    }
+  }
 }

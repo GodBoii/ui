@@ -57,4 +57,10 @@
     visibility: visible;
     animation: m4x-choice-check var(--m4x-duration-base) var(--m4x-easing-spring) backwards;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-choice-list__item[aria-pressed='true'] > .m4x-choice-list__check {
+      animation: none;
+    }
+  }
 }

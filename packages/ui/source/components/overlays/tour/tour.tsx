@@ -15,6 +15,7 @@ import {
 import { Button } from '../../actions/button/index.js'
 import { classNames } from '../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../internal/helpers/css-custom-properties.js'
+import { readDuration } from '../../internal/helpers/read-duration.js'
 import { useMessages } from '../../internal/i18n/messages.js'
 import {
   type FloatingAlign,
@@ -118,8 +119,8 @@ function readSteps(children: ReactNode): TourStepProps[] {
 /** Space between the light and the card. */
 const cardGap = 12
 
-/** Time for the card of a step to leave before the next one comes in: `--m4x-duration-exit`. */
-const cardExit = 240
+/** Fallback time for the card of a step to leave before the next one comes in, in milliseconds. */
+const fallbackCardExit = 240
 
 /**
  * Guides people through parts of the page, one at a time: it dims everything but the element of the
@@ -164,11 +165,12 @@ function TourRoot({
       return undefined
     }
 
+    const token = getComputedStyle(document.documentElement).getPropertyValue('--m4x-duration-exit')
     const timeout = setTimeout(
       () => {
         setCard({ element, index })
       },
-      reduceMotion ? 0 : cardExit,
+      reduceMotion ? 0 : (readDuration(token) ?? fallbackCardExit),
     )
 
     return () => {

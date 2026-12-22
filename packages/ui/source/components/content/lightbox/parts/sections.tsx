@@ -94,6 +94,7 @@ export function LightboxNext({
 
 export const LightboxCounter = forwardRef<HTMLSpanElement, LightboxCounterProps>(
   function LightboxCounter({ className, ...props }, ref) {
+    const text = useMessages(messages)
     const { count, index } = useLightboxContext('Lightbox.Counter')
 
     return (
@@ -103,7 +104,7 @@ export const LightboxCounter = forwardRef<HTMLSpanElement, LightboxCounterProps>
         ref={ref}
         className={classNames('m4x-lightbox__counter', className)}
       >
-        {String(index + 1)} of {String(count)}
+        {text.counter(index + 1, count)}
       </span>
     )
   },

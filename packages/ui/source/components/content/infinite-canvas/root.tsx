@@ -196,17 +196,28 @@ export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, InfiniteCanvasProps
         }
       }
 
+      const reset = () => {
+        space.current = false
+      }
+
       window.addEventListener('keydown', press)
       window.addEventListener('keyup', release)
+      window.addEventListener('blur', reset)
 
       return () => {
         window.removeEventListener('keydown', press)
         window.removeEventListener('keyup', release)
+        window.removeEventListener('blur', reset)
       }
     }, [])
 
     const down = (event: PointerEvent<HTMLDivElement>) => {
       onPointerDown?.(event)
+
+      if (event.defaultPrevented) {
+        return
+      }
+
       // A finger drags the empty canvas; a mouse needs Space or its middle button, so that what is
       // inside keeps working.
       const empty = event.target === event.currentTarget || event.target === content.current
@@ -260,6 +271,10 @@ export const InfiniteCanvasRoot = forwardRef<HTMLDivElement, InfiniteCanvasProps
 
     const key = (event: KeyboardEvent<HTMLDivElement>) => {
       onKeyDown?.(event)
+
+      if (event.defaultPrevented) {
+        return
+      }
 
       // Keys typed in the content belong to it.
       if (event.target !== event.currentTarget || event.ctrlKey || event.metaKey) {

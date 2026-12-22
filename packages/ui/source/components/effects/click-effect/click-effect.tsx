@@ -1,4 +1,4 @@
-import { type CSSProperties, forwardRef, useRef, useState } from 'react'
+import { type CSSProperties, forwardRef, useEffect, useRef, useState } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
 
@@ -15,6 +15,18 @@ export const ClickEffect = forwardRef<HTMLDivElement, ClickEffectProps>(function
 ) {
   const [bursts, setBursts] = useState<{ id: number; x: number; y: number }[]>([])
   const next = useRef(0)
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>())
+
+  useEffect(
+    () => () => {
+      for (const timer of timers.current) {
+        clearTimeout(timer)
+      }
+
+      timers.current.clear()
+    },
+    [],
+  )
 
   return (
     <div
@@ -29,9 +41,11 @@ export const ClickEffect = forwardRef<HTMLDivElement, ClickEffectProps>(function
         const burst = { id: next.current, x: event.clientX - box.left, y: event.clientY - box.top }
         setBursts((last) => [...last.slice(-4), burst])
         // Cleared by the clock: with less motion there is no animation to end.
-        setTimeout(() => {
+        const timer = setTimeout(() => {
+          timers.current.delete(timer)
           setBursts((last) => last.filter((one) => one.id !== burst.id))
         }, 600)
+        timers.current.add(timer)
       }}
     >
       {children}

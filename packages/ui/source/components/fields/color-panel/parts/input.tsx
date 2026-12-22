@@ -105,6 +105,7 @@ export const ColorPanelInput = forwardRef<HTMLInputElement, ColorInputProps>(
 
             commit()
           } else if (event.key === 'Escape') {
+            event.stopPropagation()
             setDraft(null)
           }
         }}

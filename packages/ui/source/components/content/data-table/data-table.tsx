@@ -56,7 +56,7 @@ export function DataTable<TData extends RowData>({
   enablePagination = true,
   enableRowSelection = false,
   filterColumn,
-  filterPlaceholder = 'Filter…',
+  filterPlaceholder: filterPlaceholderProp,
   getPageLabel,
   getSelectionLabel,
   noResultsDescription: noResultsDescriptionProp,
@@ -69,6 +69,7 @@ export function DataTable<TData extends RowData>({
   const text = useMessages(messages)
   const noResultsDescription = noResultsDescriptionProp ?? text.noResultsDescription
   const noResultsLabel = noResultsLabelProp ?? text.noResults
+  const filterPlaceholder = filterPlaceholderProp ?? text.filter
 
   const [sorting, setSorting] = useState<SortingState>([])
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])

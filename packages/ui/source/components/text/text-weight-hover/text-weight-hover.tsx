@@ -1,3 +1,4 @@
+import { useReducedMotion } from 'motion/react'
 import { forwardRef, useRef } from 'react'
 
 import { classNames } from '../../internal/helpers/class-names.js'
@@ -13,6 +14,7 @@ export type { TextWeightHoverProps } from './types.js'
 export const TextWeightHover = forwardRef<HTMLSpanElement, TextWeightHoverProps>(
   function TextWeightHover({ children, className, onPointerMove, onPointerLeave, ...props }, ref) {
     const letters = useRef<HTMLSpanElement>(null)
+    const still = useReducedMotion()
 
     // Written to the letters themselves: a render for each movement would be wasted.
     const weigh = (x: number | null, y: number): void => {
@@ -31,7 +33,10 @@ export const TextWeightHover = forwardRef<HTMLSpanElement, TextWeightHoverProps>
         className={classNames('m4x-text-weight-hover', className)}
         onPointerMove={(event) => {
           onPointerMove?.(event)
-          weigh(event.clientX, event.clientY)
+
+          if (!still) {
+            weigh(event.clientX, event.clientY)
+          }
         }}
         onPointerLeave={(event) => {
           onPointerLeave?.(event)

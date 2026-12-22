@@ -51,12 +51,13 @@ export const StepperItem = forwardRef<HTMLLIElement, StepperItemProps>(function 
         {...props}
         ref={ref}
         data-status={status}
-        aria-current={status === 'current' ? 'step' : undefined}
+        aria-current={!stepper.interactive && status === 'current' ? 'step' : undefined}
         className={classNames('m4x-stepper__item', className)}
       >
         {stepper.interactive ? (
           <button
             type="button"
+            aria-current={status === 'current' ? 'step' : undefined}
             className="m4x-stepper__step"
             disabled={disabled}
             onClick={() => {

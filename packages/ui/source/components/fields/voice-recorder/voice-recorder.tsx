@@ -138,12 +138,14 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
           frame ||= requestAnimationFrame(paint)
         },
         onProgress: (milliseconds) => {
-          seconds.current = milliseconds / 1000
-          setElapsed(seconds.current)
+          const next = milliseconds / 1000
+          seconds.current = next
 
-          if (maxDuration !== undefined && seconds.current >= maxDuration) {
+          if (maxDuration !== undefined && next >= maxDuration) {
             current.recording?.stop()
           }
+
+          setElapsed((current) => (Math.floor(current) === Math.floor(next) ? current : next))
         },
       })
 
@@ -206,6 +208,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
                 variant="ghost"
                 size="icon-small"
                 aria-label={text.cancel}
+                disabled={disabled}
                 onClick={() => {
                   if (session.current) {
                     session.current.cancelled = true
@@ -252,6 +255,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
                   variant="ghost"
                   size="icon-small"
                   aria-label={status === 'paused' ? text.resume : text.pause}
+                  disabled={disabled}
                   onClick={() => {
                     if (status === 'paused') {
                       session.current?.recording?.resume()
@@ -270,6 +274,7 @@ export const VoiceRecorder = forwardRef<HTMLDivElement, VoiceRecorderProps>(func
                   variant="primary"
                   size="icon-small"
                   aria-label={text.finish}
+                  disabled={disabled}
                   onClick={() => {
                     session.current?.recording?.stop()
                   }}

@@ -21,6 +21,8 @@ export interface GroupContextValue {
   /** What each handle reports, by its id. */
   aria: { readonly [id: string]: HandleAria | undefined }
   axis: Axis
+  /** Whether the whole group is disabled. */
+  disabled: boolean
   /** The id of the handle being dragged, if any. */
   dragging: string | undefined
   /** The layout asked for at the start, before the panels are measured. */

@@ -12,6 +12,7 @@ import { assertDefined } from '../../../../source/components/internal/helpers/as
 
 const mediumEn = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium' })
 const fullEn = new Intl.DateTimeFormat('en-US', { dateStyle: 'full' })
+const rangeEn = (start: Date, end: Date) => mediumEn.formatRange(start, end).replace(/\s+/g, ' ')
 
 function renderPicker(props: Partial<DateRangePickerProps> = {}) {
   return render(<DateRangePicker locale="en-US" aria-label="Travel dates" {...props} />)
@@ -61,7 +62,7 @@ describe('DateRangePicker', () => {
       const end = new Date(2025, 2, 14)
       renderPicker({ defaultValue: { start, end } })
 
-      expect(trigger()).toHaveTextContent(`${mediumEn.format(start)} – ${mediumEn.format(end)}`)
+      expect(trigger()).toHaveTextContent(rangeEn(start, end))
     })
 
     it('shows only the start of a partial range', () => {
@@ -123,9 +124,7 @@ describe('DateRangePicker', () => {
         start: new Date(2025, 2, 10),
         end: new Date(2025, 2, 14),
       })
-      expect(trigger()).toHaveTextContent(
-        `${mediumEn.format(new Date(2025, 2, 10))} – ${mediumEn.format(new Date(2025, 2, 14))}`,
-      )
+      expect(trigger()).toHaveTextContent(rangeEn(new Date(2025, 2, 10), new Date(2025, 2, 14)))
       await waitFor(() => {
         expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
       })
@@ -263,9 +262,7 @@ describe('DateRangePicker', () => {
       await user.click(dayButton(new Date(2025, 2, 10)))
       await user.click(dayButton(new Date(2025, 2, 14)))
 
-      expect(trigger()).toHaveTextContent(
-        `${mediumEn.format(new Date(2025, 2, 10))} – ${mediumEn.format(new Date(2025, 2, 14))}`,
-      )
+      expect(trigger()).toHaveTextContent(rangeEn(new Date(2025, 2, 10), new Date(2025, 2, 14)))
     })
 
     it('keeps a controlled value until the parent updates it', async () => {
@@ -297,9 +294,7 @@ describe('DateRangePicker', () => {
       await user.click(dayButton(new Date(2025, 2, 10)))
       await user.click(dayButton(new Date(2025, 2, 14)))
 
-      expect(trigger()).toHaveTextContent(
-        `${mediumEn.format(new Date(2025, 2, 10))} – ${mediumEn.format(new Date(2025, 2, 14))}`,
-      )
+      expect(trigger()).toHaveTextContent(rangeEn(new Date(2025, 2, 10), new Date(2025, 2, 14)))
       expect(screen.getByRole('status')).toHaveTextContent('complete')
     })
 
@@ -411,9 +406,7 @@ describe('DateRangePicker', () => {
       })
 
       expect(trigger()).toHaveAttribute('data-readonly')
-      expect(trigger()).toHaveTextContent(
-        `${mediumEn.format(new Date(2025, 2, 10))} – ${mediumEn.format(new Date(2025, 2, 14))}`,
-      )
+      expect(trigger()).toHaveTextContent(rangeEn(new Date(2025, 2, 10), new Date(2025, 2, 14)))
       expect(clearButton()).not.toBeInTheDocument()
 
       await user.click(trigger())

@@ -7,6 +7,7 @@ import {
   type RefObject,
   useCallback,
   useContext,
+  useEffect,
   useImperativeHandle,
   useLayoutEffect,
   useRef,
@@ -56,17 +57,38 @@ function boundsOf(item: HTMLElement): SelectorBounds {
 /** The destinations, over a surface that marks the current one and can be dragged to another. */
 export const BottomNavigationList = forwardRef<HTMLUListElement, HTMLAttributes<HTMLUListElement>>(
   function BottomNavigationList(
-    { className, children, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, ...props },
+    {
+      className,
+      children,
+      onClickCapture,
+      onPointerDown,
+      onPointerMove,
+      onPointerUp,
+      onPointerCancel,
+      ...props
+    },
     ref,
   ) {
     const value = useContext(bottomNavigationContext)?.value
     const list = useRef<HTMLUListElement>(null)
+    const timers = useRef<ReturnType<typeof setTimeout>[]>([])
     const [bounds, setBounds] = useState<SelectorBounds | null>(null)
     const reduceMotion = useReducedMotion()
     const swallowed = useRef(false)
     // Read through a call: the click in between changes it, which types cannot see.
     const wasSwallowed = () => swallowed.current
     useImperativeHandle<HTMLUListElement | null, HTMLUListElement | null>(ref, () => list.current)
+
+    useEffect(
+      () => () => {
+        for (const timer of timers.current) {
+          clearTimeout(timer)
+        }
+
+        timers.current = []
+      },
+      [],
+    )
 
     const elements = useCallback(
       () => [...(list.current?.querySelectorAll<HTMLElement>(itemSelector) ?? [])],
@@ -185,7 +207,7 @@ export const BottomNavigationList = forwardRef<HTMLUListElement, HTMLAttributes<
           // Measured at the release, so the mark goes straight there instead of back first.
           pending.current = { from: value, to: next }
           // A real click, so a link navigates; after the one that ends the drag is swallowed.
-          setTimeout(() => {
+          const clickTimer = setTimeout(() => {
             const item = elementOf(next)
             swallowed.current = false
             item?.click()
@@ -196,11 +218,13 @@ export const BottomNavigationList = forwardRef<HTMLUListElement, HTMLAttributes<
             }
 
             // Back to the current one if nothing chose the other, with room for a slow router.
-            setTimeout(() => {
+            const settleTimer = setTimeout(() => {
               pending.current = undefined
               latestMeasure.current()
             }, selectionWait)
-          })
+            timers.current.push(settleTimer)
+          }, 0)
+          timers.current.push(clickTimer)
         }
       },
       measureIndicator: measure,
@@ -214,6 +238,7 @@ export const BottomNavigationList = forwardRef<HTMLUListElement, HTMLAttributes<
         className={classNames('m4x-bottom-navigation__list', className)}
         data-dragging={drag.dragging ? '' : undefined}
         onClickCapture={(event) => {
+          onClickCapture?.(event)
           const already = event.defaultPrevented
           drag.onClickCapture(event as never)
           swallowed.current = !already && event.defaultPrevented

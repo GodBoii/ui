@@ -51,11 +51,11 @@ export async function fly(
   return animation
 }
 
-/** Resolves after the browser has drawn this many frames. */
-export function afterFrames(count: number): Promise<void> {
+/** Resolves after the browser has drawn this many frames, or early when cancelled. */
+export function afterFrames(count: number, cancelled: () => boolean = () => false): Promise<void> {
   return new Promise((resolve) => {
     const wait = (left: number) => {
-      if (left === 0) {
+      if (left === 0 || cancelled()) {
         resolve()
         return
       }

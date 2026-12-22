@@ -68,6 +68,18 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
       [locale],
     )
     const formatDay = (day: Date) => formatDate?.(day) ?? formatter.format(day)
+    const formatRange = (start: Date, end: Date): string => {
+      if (formatDate) {
+        return `${formatDate(start)} – ${formatDate(end)}`
+      }
+
+      try {
+        return formatter.formatRange(start, end)
+      } catch {
+        return `${formatDay(start)} – ${formatDay(end)}`
+      }
+    }
+
     const displayStart = pendingStart ?? value.start
     const displayEnd = pendingStart ? null : value.end
     const anchor = pendingStart ?? (value.end ? null : value.start)
@@ -76,9 +88,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
     let displayText = placeholder
 
     if (displayStart) {
-      displayText = displayEnd
-        ? `${formatDay(displayStart)} – ${formatDay(displayEnd)}`
-        : formatDay(displayStart)
+      displayText = displayEnd ? formatRange(displayStart, displayEnd) : formatDay(displayStart)
     }
 
     const isBlocked = (day: Date) =>
@@ -159,15 +169,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
                   className="m4x-field__value m4x-date-range-picker__value"
                   data-placeholder={selection ? undefined : ''}
                 >
-                  {displayStart && displayEnd ? (
-                    <>
-                      {formatDay(displayStart)}
-                      <span className="m4x-date-range-picker__separator">{' – '}</span>
-                      {formatDay(displayEnd)}
-                    </>
-                  ) : (
-                    displayText
-                  )}
+                  {displayStart && displayEnd ? formatRange(displayStart, displayEnd) : displayText}
                 </span>
               </Field.Box>
             </Popover.Trigger>

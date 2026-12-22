@@ -128,6 +128,20 @@ describe('TagsInput', () => {
     expect(document.querySelector('output')?.textContent).toBe('start|next')
   })
 
+  it('sends a pending draft with a form before it is turned into a tag', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <form>
+        <TagsInput label="Tags" name="tag" />
+      </form>,
+    )
+
+    await user.type(getInput(), 'draft')
+    const form = container.querySelector('form')
+
+    expect(new FormData(form ?? undefined).getAll('tag')).toEqual(['draft'])
+  })
+
   it('sends its tags with a form, and is required only while empty', async () => {
     const user = userEvent.setup()
     const { container } = render(

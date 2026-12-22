@@ -227,7 +227,10 @@ export function useSelectorDrag<TValue extends string>({
       setIsDragging(false)
 
       if (drag.moved) {
-        suppressClickRef.current = true
+        if (!cancelled) {
+          suppressClickRef.current = true
+        }
+
         const clientPosition = orientation === 'vertical' ? event.clientY : event.clientX
         const item = cancelled ? undefined : getItemAtPosition(clientPosition)
         if (item && !item.disabled) {

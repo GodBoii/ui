@@ -55,128 +55,134 @@ const theme = {
   },
 }
 
-const Editor = forwardRef<HTMLDivElement, RichTextEditorProps>(function RichTextEditor(
-  {
-    'aria-label': ariaLabel,
-    children,
-    className,
-    defaultValue,
-    description,
-    disabled = false,
-    error,
-    format = 'markdown',
-    id,
-    invalid = false,
-    label,
-    name,
-    onImageUpload,
-    onValueChange,
-    placeholder = '',
-    readOnly = false,
-    value,
-    ...props
-  },
-  ref,
-) {
-  const generatedId = useId()
-  const fieldId = id ?? generatedId
-  const labelId = `${fieldId}-label`
-  const descriptionId = `${fieldId}-description`
-  const errorId = `${fieldId}-error`
-  const invalidState = invalid || Boolean(error)
-  const editable = !disabled && !readOnly
-  const labels = useMessages(messages)
-  const [text, setText] = useState(value ?? defaultValue ?? '')
-  // The editor is made once. Another format needs another editor, so the key follows it.
-  const [extension] = useState(() => {
-    const first = value ?? defaultValue ?? ''
+const EditorContent = forwardRef<HTMLDivElement, RichTextEditorProps>(
+  function RichTextEditorContent(
+    {
+      'aria-label': ariaLabel,
+      children,
+      className,
+      defaultValue,
+      description,
+      disabled = false,
+      error,
+      format = 'markdown',
+      id,
+      invalid = false,
+      label,
+      name,
+      onImageUpload,
+      onValueChange,
+      placeholder = '',
+      readOnly = false,
+      value,
+      ...props
+    },
+    ref,
+  ) {
+    const generatedId = useId()
+    const fieldId = id ?? generatedId
+    const labelId = `${fieldId}-label`
+    const descriptionId = `${fieldId}-description`
+    const errorId = `${fieldId}-error`
+    const invalidState = invalid || Boolean(error)
+    const editable = !disabled && !readOnly
+    const labels = useMessages(messages)
+    const [text, setText] = useState(value ?? defaultValue ?? '')
+    // The editor is made once. Another format needs another editor, so the key follows it.
+    const [extension] = useState(() => {
+      const first = value ?? defaultValue ?? ''
 
-    return defineExtension({
-      $initialEditorState: (editor) => {
-        if (format !== 'json') {
-          $writeText(editor, format, first)
-        }
-      },
-      dependencies: [
-        RichTextExtension,
-        HistoryExtension,
-        ListExtension,
-        CheckListExtension,
-        configExtension(LinkExtension, { validateUrl: isSafeLink }),
-        TableExtension,
-        CodeExtension,
-        HorizontalRuleExtension,
-      ],
-      editable,
-      name: '@dotm4x/ui/RichTextEditor',
-      namespace: 'm4x-rich-text-editor',
-      nodes: [ImageNode],
-      theme,
+      return defineExtension({
+        $initialEditorState: (editor) => {
+          if (format !== 'json') {
+            $writeText(editor, format, first)
+          }
+        },
+        dependencies: [
+          RichTextExtension,
+          HistoryExtension,
+          ListExtension,
+          CheckListExtension,
+          configExtension(LinkExtension, { validateUrl: isSafeLink }),
+          TableExtension,
+          CodeExtension,
+          HorizontalRuleExtension,
+        ],
+        editable,
+        name: '@dotm4x/ui/RichTextEditor',
+        namespace: 'm4x-rich-text-editor',
+        nodes: [ImageNode],
+        theme,
+      })
     })
-  })
-  const describedBy = [description ? descriptionId : '', error ? errorId : '']
-    .filter(Boolean)
-    .join(' ')
+    const describedBy = [description ? descriptionId : '', error ? errorId : '']
+      .filter(Boolean)
+      .join(' ')
 
-  return (
-    <Field
-      data-invalid={invalidState || undefined}
-      data-readonly={readOnly ? true : undefined}
-      disabled={disabled}
-      invalid={invalidState}
-    >
-      <LexicalExtensionComposer contentEditable={null} extension={extension}>
-        {label && (
-          <Field.Label id={labelId} render={<div />}>
-            {label}
-          </Field.Label>
-        )}
-        <div
-          {...props}
-          ref={ref}
-          className={classNames('m4x-rich-text-editor', className)}
-          data-disabled={disabled || undefined}
-          data-invalid={invalidState || undefined}
-        >
-          <Provider
-            defaultValue={defaultValue ?? ''}
-            editable={editable}
-            field={{
-              id: fieldId,
-              label: label ? undefined : ariaLabel,
-              labelledBy: label ? labelId : undefined,
-              describedBy: describedBy || undefined,
-              invalid: invalidState,
-            }}
-            format={format}
-            labels={labels}
-            placeholder={placeholder}
-            value={value}
-            onImageUpload={onImageUpload}
-            onTextChange={setText}
-            onValueChange={onValueChange}
+    return (
+      <Field
+        data-invalid={invalidState || undefined}
+        data-readonly={readOnly ? true : undefined}
+        disabled={disabled}
+        invalid={invalidState}
+      >
+        <LexicalExtensionComposer contentEditable={null} extension={extension}>
+          {label && (
+            <Field.Label id={labelId} render={<div />}>
+              {label}
+            </Field.Label>
+          )}
+          <div
+            {...props}
+            ref={ref}
+            className={classNames('m4x-rich-text-editor', className)}
+            data-disabled={disabled || undefined}
+            data-invalid={invalidState || undefined}
           >
-            {children ?? (
-              <>
-                <Toolbar />
-                <Content />
-                <Footer />
-                <BubbleMenu />
-                <SlashMenu />
-              </>
-            )}
-          </Provider>
-        </div>
-      </LexicalExtensionComposer>
-      {description && <Field.Description id={descriptionId}>{description}</Field.Description>}
-      {error && (
-        <Field.Error id={errorId} match aria-live="polite">
-          {error}
-        </Field.Error>
-      )}
-      {name !== undefined && <input name={name} type="hidden" value={text} />}
-    </Field>
-  )
+            <Provider
+              defaultValue={defaultValue ?? ''}
+              editable={editable}
+              field={{
+                id: fieldId,
+                label: label ? undefined : ariaLabel,
+                labelledBy: label ? labelId : undefined,
+                describedBy: describedBy || undefined,
+                invalid: invalidState,
+              }}
+              format={format}
+              labels={labels}
+              placeholder={placeholder}
+              value={value}
+              onImageUpload={onImageUpload}
+              onTextChange={setText}
+              onValueChange={onValueChange}
+            >
+              {children ?? (
+                <>
+                  <Toolbar />
+                  <Content />
+                  <Footer />
+                  <BubbleMenu />
+                  <SlashMenu />
+                </>
+              )}
+            </Provider>
+          </div>
+        </LexicalExtensionComposer>
+        {description && <Field.Description id={descriptionId}>{description}</Field.Description>}
+        {error && (
+          <Field.Error id={errorId} match aria-live="polite">
+            {error}
+          </Field.Error>
+        )}
+        {name !== undefined && <input name={name} type="hidden" disabled={disabled} value={text} />}
+      </Field>
+    )
+  },
+)
+
+const Editor = forwardRef<HTMLDivElement, RichTextEditorProps>(function RichTextEditor(props, ref) {
+  return <EditorContent key={props.format ?? 'markdown'} {...props} ref={ref} />
 })
 
 export interface RichTextEditorComponent extends ForwardRefExoticComponent<

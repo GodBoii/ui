@@ -34,7 +34,7 @@ export function DataTableViewOptions<TData extends RowData>({
       </DropdownMenu.Trigger>
       <DropdownMenu.Content align="end">
         <DropdownMenu.Group>
-          <DropdownMenu.GroupLabel>Toggle columns</DropdownMenu.GroupLabel>
+          <DropdownMenu.GroupLabel>{text.toggleColumns}</DropdownMenu.GroupLabel>
           <DropdownMenu.Separator />
           {columns.map((column) => (
             <DropdownMenu.CheckboxItem

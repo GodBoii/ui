@@ -63,10 +63,6 @@ export type ImageCompareProps = Omit<
   position?: number | undefined
 }
 
-function getDefaultValueText(position: number): string {
-  return `${String(Math.round(position))}% before`
-}
-
 function clamp(position: number): number {
   return Math.min(Math.max(position, 0), 100)
 }
@@ -83,7 +79,7 @@ export const ImageCompare = forwardRef<HTMLDivElement, ImageCompareProps>(functi
     className,
     defaultPosition = 50,
     disabled = false,
-    getValueText = getDefaultValueText,
+    getValueText,
     label: labelProp,
     onPositionChange,
     orientation = 'horizontal',
@@ -95,6 +91,7 @@ export const ImageCompare = forwardRef<HTMLDivElement, ImageCompareProps>(functi
 ) {
   const text = useMessages(messages)
   const label = labelProp ?? text.comparison
+  const valueText = getValueText ?? text.before
 
   const [internal, setInternal] = useState(defaultPosition)
   const current = clamp(position ?? internal)
@@ -135,7 +132,7 @@ export const ImageCompare = forwardRef<HTMLDivElement, ImageCompareProps>(functi
           <BaseSlider.Thumb
             aria-label={label}
             className="m4x-image-compare__thumb"
-            getAriaValueText={(_formatted, value) => getValueText(flip(value))}
+            getAriaValueText={(_formatted, value) => valueText(flip(value))}
           >
             <span aria-hidden="true" className="m4x-image-compare__handle">
               <ChevronLeft />

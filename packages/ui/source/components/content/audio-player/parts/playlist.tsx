@@ -20,6 +20,7 @@ export function PreviousButton({ className }: MediaControlProps): ReactElement |
   return tracks.length > 1 ? (
     <ControlButton
       className={className}
+      disabled={index <= 0}
       label={labels.previous}
       onClick={() => {
         select(index - 1)
@@ -38,6 +39,7 @@ export function NextButton({ className }: MediaControlProps): ReactElement | nul
   return tracks.length > 1 ? (
     <ControlButton
       className={className}
+      disabled={index >= tracks.length - 1}
       label={labels.next}
       onClick={() => {
         select(index + 1)

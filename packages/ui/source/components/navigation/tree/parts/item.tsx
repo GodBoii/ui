@@ -185,7 +185,12 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
 
   return (
     <li className="m4x-tree__item">
-      <div {...rowProps} aria-disabled="true" className="m4x-tree__row" tabIndex={-1}>
+      <div
+        {...rowProps}
+        aria-disabled={node.disabled ? true : undefined}
+        className="m4x-tree__row"
+        tabIndex={-1}
+      >
         {content}
       </div>
     </li>

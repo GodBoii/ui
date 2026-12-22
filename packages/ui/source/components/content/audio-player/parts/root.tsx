@@ -1,4 +1,4 @@
-import { type ReactElement, useRef, useState } from 'react'
+import { type ReactElement, useEffect, useRef, useState } from 'react'
 
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
 import { MediaRoot } from '../../../internal/primitives/media/root.js'
@@ -23,6 +23,14 @@ export function Root({
   )
   const track = tracks[index]
   const audio = useRef<HTMLAudioElement>(null)
+  const pendingPlay = useRef<(() => void) | null>(null)
+
+  useEffect(
+    () => () => {
+      pendingPlay.current?.()
+    },
+    [],
+  )
 
   const select = (next: number) => {
     if (next < 0 || next >= tracks.length || next === index) {
@@ -32,14 +40,19 @@ export function Root({
     // A change made while playing, or by the end of a track, goes on playing.
     const element = audio.current
 
+    pendingPlay.current?.()
+
     if (element && (!element.paused || element.ended)) {
-      element.addEventListener(
-        'loadedmetadata',
-        () => {
-          void element.play().catch(() => undefined)
-        },
-        { once: true },
-      )
+      const play = () => {
+        pendingPlay.current = null
+        void element.play().catch(() => undefined)
+      }
+
+      element.addEventListener('loadedmetadata', play, { once: true })
+      pendingPlay.current = () => {
+        element.removeEventListener('loadedmetadata', play)
+        pendingPlay.current = null
+      }
     }
 
     setUncontrolledIndex(next)

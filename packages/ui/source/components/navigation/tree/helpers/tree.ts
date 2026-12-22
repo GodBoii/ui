@@ -23,9 +23,15 @@ export function getAncestorIds(items: TreeNode[], activeId: string): string[] {
   return walk(items, []) ?? []
 }
 
-/** Returns the first node id in document order. */
+/** Returns the first enabled node id in document order. */
 export function findFirstId(items: TreeNode[]): string | undefined {
-  return items[0]?.id
+  for (const node of items) {
+    if (!node.disabled) {
+      return node.id
+    }
+  }
+
+  return undefined
 }
 
 /** Returns the plain text used for typeahead and tooltips. */

@@ -43,6 +43,8 @@ export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(function
     className,
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
+    form,
+    name,
     ...props
   },
   ref,
@@ -97,7 +99,9 @@ export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(function
             autoComplete="off"
             className="m4x-field__control m4x-time-picker__value"
             disabled={disabled}
+            form={form}
             inputMode="text"
+            name={name}
             placeholder={placeholder}
             readOnly={readOnly}
             type="text"
