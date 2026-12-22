@@ -141,7 +141,7 @@ export const Default: StoryCase = {
   parameters: {
     docs: {
       description: {
-        story: 'The default modal dialog with header, content, and footer.',
+        story: 'The default modal dialog, growing out of its trigger and returning to it on close.',
       },
     },
   },

@@ -1,5 +1,3 @@
-import { readDuration } from '../../../internal/helpers/read-duration.js'
-
 /** Where the image starts, as seen from where it rests in the middle of the screen. */
 export interface Flight {
   /** The part of the image that the trigger shows, as a `clip-path`, when it crops the image. */
@@ -117,19 +115,5 @@ export function measureFlight(frame: HTMLElement, trigger: HTMLElement): Flight 
     clip: crop.some((side) => side > 0.5) ? `inset(${inset} round ${String(radius)}px)` : null,
     radius,
     transform: `translate(${String(x)}px, ${String(y)}px) scale(${String(scale)})`,
-  }
-}
-
-/** Reads a duration and an easing from the motion tokens, so the flight moves like everything else. */
-export function readMotion(
-  element: HTMLElement,
-  durationToken: string,
-  easingToken: string,
-): { duration: number; easing: string } {
-  const style = getComputedStyle(element)
-
-  return {
-    duration: readDuration(style.getPropertyValue(durationToken)) ?? 0,
-    easing: style.getPropertyValue(easingToken).trim() || 'ease',
   }
 }

@@ -14,10 +14,11 @@ import {
 
 import { classNames } from '../../../internal/helpers/class-names.js'
 import type { CssCustomProperties } from '../../../internal/helpers/css-custom-properties.js'
+import { readMotion } from '../../../internal/helpers/read-motion.js'
 import { useMediaQuery } from '../../../internal/helpers/use-media-query.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
 import { useImageZoomContext } from '../context.js'
-import { measureFlight, readMotion } from '../helpers/flight.js'
+import { measureFlight } from '../helpers/flight.js'
 import type { Size } from '../helpers/zoom.js'
 import { messages } from '../messages.js'
 import type { ImageZoomContentProps } from '../types.js'

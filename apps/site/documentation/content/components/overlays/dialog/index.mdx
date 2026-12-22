@@ -101,7 +101,7 @@ Opens the dialog. Pass one element and it keeps its attributes and its `onClick`
 
 ### Dialog.Content
 
-Renders the window and the backdrop behind it. It accepts the attributes of a `<div>`.
+Renders the window and the backdrop behind it. It grows out of the `Dialog.Trigger` that opened it and returns to it when it closes; without a trigger it scales from the center. It accepts the attributes of a `<div>`.
 
 <ApiProps of="Dialog.Content" />
 

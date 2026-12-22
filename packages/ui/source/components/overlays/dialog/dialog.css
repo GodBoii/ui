@@ -14,22 +14,41 @@
     padding: 0;
     border: var(--m4x-border-width-subtle) solid var(--m4x-color-border);
     border-radius: var(--m4x-radius-overlay);
-    background: var(--m4x-color-surface-floating);
+    background-color: var(--m4x-color-surface-floating);
     color: var(--m4x-color-text);
     box-shadow: var(--m4x-shadow-lg);
     overflow: auto;
     overscroll-behavior: contain;
     font-family: var(--m4x-font-family);
     transition:
-      opacity var(--m4x-duration-base) var(--m4x-easing-standard),
-      transform var(--m4x-duration-base) var(--m4x-easing-standard);
+      opacity var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate),
+      transform var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate),
+      border-radius var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate),
+      border-color var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate),
+      background-color var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate),
+      box-shadow var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate);
+  }
+
+  .m4x-dialog[data-ending-style] {
+    transition-duration: var(--m4x-duration-exit);
+    transition-timing-function: var(--m4x-easing-emphasized-accelerate);
+  }
+
+  /* The morph variables are measured after mount, so the fallback start must not animate first. */
+  .m4x-dialog[data-starting-style] {
+    transition: none;
   }
 
   .m4x-dialog[data-starting-style],
   .m4x-dialog[data-ending-style] {
     opacity: 0;
-    /* It grows from its own middle, which is the middle of the screen. */
-    transform: scale(0.95);
+    border-color: var(--_morph-border-color, var(--m4x-color-border));
+    border-radius: var(--_morph-radius, var(--m4x-radius-overlay));
+    background-color: var(--_morph-background, var(--m4x-color-surface-floating));
+    box-shadow: var(--_morph-shadow, var(--m4x-shadow-lg));
+    /* Morphs from its trigger center and scale when available, falling back to a centered scale. */
+    transform: translate(var(--_morph-x, 0px), var(--_morph-y, 0px))
+      scale(var(--_morph-sx, 0.95), var(--_morph-sy, 0.95));
   }
 
   .m4x-dialog__backdrop {
@@ -39,14 +58,18 @@
     background-color: var(--m4x-color-overlay);
     backdrop-filter: blur(var(--m4x-blur-subtle));
     transition:
-      opacity var(--m4x-duration-base) var(--m4x-easing-standard),
-      backdrop-filter var(--m4x-duration-base) var(--m4x-easing-standard);
+      opacity var(--m4x-duration-enter) var(--m4x-easing-standard),
+      backdrop-filter var(--m4x-duration-enter) var(--m4x-easing-standard);
   }
 
   .m4x-dialog__backdrop[data-starting-style],
   .m4x-dialog__backdrop[data-ending-style] {
     opacity: 0;
     backdrop-filter: blur(var(--m4x-blur-none));
+  }
+
+  .m4x-dialog__backdrop[data-ending-style] {
+    transition-duration: var(--m4x-duration-exit);
   }
 
   .m4x-dialog--small {
@@ -67,6 +90,17 @@
     flex-direction: column;
     gap: var(--m4x-spacing-4);
     padding: var(--m4x-spacing-6);
+    transition: opacity var(--m4x-duration-enter) var(--m4x-easing-emphasized-decelerate);
+  }
+
+  .m4x-dialog[data-starting-style] .m4x-dialog__body,
+  .m4x-dialog[data-ending-style] .m4x-dialog__body {
+    opacity: 0;
+  }
+
+  .m4x-dialog[data-ending-style] .m4x-dialog__body {
+    transition-duration: var(--m4x-duration-exit);
+    transition-timing-function: var(--m4x-easing-emphasized-accelerate);
   }
 
   .m4x-dialog__header {
@@ -160,8 +194,14 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .m4x-dialog,
+    .m4x-dialog__body,
     .m4x-dialog__backdrop {
       transition: none;
+    }
+
+    .m4x-dialog[data-starting-style],
+    .m4x-dialog[data-ending-style] {
+      transform: none;
     }
   }
 
