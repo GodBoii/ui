@@ -30,7 +30,7 @@ export function usePointerDrag(): PointerDragController {
   )
 
   const start = useCallback(
-    <TContext>(event: ReactPointerEvent<Element>, handlers: PointerDragHandlers<TContext>) => {
+    <TContext>(event: ReactPointerEvent, handlers: PointerDragHandlers<TContext>) => {
       cleanupRef.current?.()
       clearTimeout(suppressTimerRef.current)
       suppressClickRef.current = false

@@ -233,12 +233,13 @@ function OutlinerExample() {
       }
 
       const isHidden = hidden[node.id] ?? false
+      const label = typeof node.label === 'string' ? node.label : node.id
 
       return {
         ...node,
         actions: (
           <Button
-            aria-label={isHidden ? `Show ${String(node.label)}` : `Hide ${String(node.label)}`}
+            aria-label={isHidden ? `Show ${label}` : `Hide ${label}`}
             aria-pressed={isHidden}
             data-icon-hover=""
             size="icon-small"

@@ -78,8 +78,8 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
     const element = inputRef.current
 
     if (element) {
-      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
-      setter?.call(element, '')
+      const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')
+      descriptor?.set?.call(element, '')
       element.dispatchEvent(new Event('input', { bubbles: true }))
       element.focus()
     } else {

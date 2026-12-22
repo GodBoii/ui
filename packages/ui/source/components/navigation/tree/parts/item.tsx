@@ -82,7 +82,7 @@ export function TreeItem({ node, level }: TreeItemProps): ReactElement {
   const active = activeId === node.id
   const isSelected = selected.has(node.id)
   const dragging = drag?.activeId === node.id
-  const pointerDragged = dragging && drag?.mode === 'pointer'
+  const pointerDragged = dragging && drag.mode === 'pointer'
   const dropPosition = drag?.overId === node.id ? drag.position : undefined
   const text = getNodeText(node) || node.id
   const rowProps = {

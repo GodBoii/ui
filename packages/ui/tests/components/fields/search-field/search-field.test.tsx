@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import type { ChangeEvent } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { SearchField } from '../../../../source/components/fields/search-field/index.js'
@@ -18,7 +19,7 @@ describe('SearchField', () => {
 
   it('returns focus to the field and reports onChange when cleared', async () => {
     const user = userEvent.setup()
-    const onChange = vi.fn()
+    const onChange = vi.fn<(event: ChangeEvent<HTMLInputElement>) => void>()
     render(<SearchField defaultValue="chairs" onChange={onChange} />)
 
     const field = screen.getByRole('searchbox', { name: 'Search' })
@@ -26,7 +27,7 @@ describe('SearchField', () => {
 
     expect(field).toHaveFocus()
     expect(onChange).toHaveBeenCalled()
-    expect(onChange.mock.calls.at(-1)?.[0]?.target.value).toBe('')
+    expect(onChange.mock.calls.at(-1)?.[0].target.value).toBe('')
   })
 
   it('clears with Escape only while it has text', async () => {

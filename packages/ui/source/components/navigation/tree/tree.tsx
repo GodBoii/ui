@@ -575,7 +575,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
           }
 
           // Over an empty slot or gap: keep the current target until the pointer reaches a row.
-          if (!row || !row.dataset.treeId) {
+          if (!row?.dataset.treeId) {
             return
           }
 
@@ -633,7 +633,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
           const overNode = moveTarget ? findNode(items, moveTarget.overId) : undefined
 
           if (moveTarget && overNode && canApplyMove({ activeId, ...moveTarget })) {
-            onMove?.({ activeId, ...moveTarget })
+            onMove({ activeId, ...moveTarget })
             setAnnouncement(
               text.moved(label, getNodeText(overNode), positionText(text, moveTarget.position)),
             )
@@ -652,11 +652,14 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
 
           if (slot && slot.width > 0 && slot.height > 0) {
             const token = ++settleTokenRef.current
-            void dragOverlay.settleTo(slot.left, slot.top).then(() => {
-              if (settleTokenRef.current === token) {
-                finish()
-              }
-            })
+            void dragOverlay
+              .settleTo(slot.left, slot.top)
+              .then(() => {
+                if (settleTokenRef.current === token) {
+                  finish()
+                }
+              })
+              .catch(() => undefined)
             return
           }
 
@@ -676,11 +679,14 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
 
           if (slot && slot.width > 0 && slot.height > 0) {
             const token = ++settleTokenRef.current
-            void dragOverlay.settleTo(slot.left, slot.top).then(() => {
-              if (settleTokenRef.current === token) {
-                finish()
-              }
-            })
+            void dragOverlay
+              .settleTo(slot.left, slot.top)
+              .then(() => {
+                if (settleTokenRef.current === token) {
+                  finish()
+                }
+              })
+              .catch(() => undefined)
             return
           }
 
@@ -712,7 +718,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
     ): boolean => {
       const dragState = dragRef.current
 
-      if (!dragState || dragState.mode !== 'keyboard') {
+      if (dragState?.mode !== 'keyboard') {
         return false
       }
 
@@ -1068,7 +1074,7 @@ export const Tree = forwardRef<HTMLUListElement, TreeProps>(function Tree(
   )
 
   const renderedItems = useMemo(() => {
-    if (!drag || drag.mode !== 'pointer' || !drag.overId || !drag.position) {
+    if (drag?.mode !== 'pointer' || !drag.overId || !drag.position) {
       return items
     }
 

@@ -111,11 +111,9 @@ export function Waveform({
     theme.observe(document.documentElement, {
       attributeFilter: ['data-mode', 'data-theme', 'class'],
     })
-    if (document.body) {
-      theme.observe(document.body, {
-        attributeFilter: ['data-mode', 'data-theme', 'class'],
-      })
-    }
+    theme.observe(document.body, {
+      attributeFilter: ['data-mode', 'data-theme', 'class'],
+    })
 
     return () => {
       resize.disconnect()

@@ -24,10 +24,7 @@ export interface PointerDragHandlers<TContext> {
 
 /** Starts and cancels pointer drag sessions, and suppresses the click after a drag. */
 export interface PointerDragController {
-  start: <TContext>(
-    event: ReactPointerEvent<Element>,
-    handlers: PointerDragHandlers<TContext>,
-  ) => void
+  start: <TContext>(event: ReactPointerEvent, handlers: PointerDragHandlers<TContext>) => void
   cancel: () => void
   /** Reports a click that followed a drag and clears the suppression. */
   consumeClickSuppression: () => boolean
