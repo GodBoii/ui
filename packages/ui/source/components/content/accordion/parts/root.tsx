@@ -1,13 +1,41 @@
-import { Accordion as BaseAccordion } from '@base-ui/react/accordion'
-import { type KeyboardEvent, type ReactElement, useRef } from 'react'
+import { type KeyboardEvent, type ReactElement, useRef, useState } from 'react'
 
+import { accordionContext } from '../context.js'
 import { toExpandedValues } from '../helpers/state.js'
 import type { AccordionProps } from '../types.js'
 
 export function AccordionRoot(props: AccordionProps): ReactElement {
   const { children, className, disabled = false } = props
   const rootRef = useRef<HTMLDivElement>(null)
+  const [ownValues, setOwnValues] = useState(() => toExpandedValues(props.defaultValue))
+  const values = props.value === undefined ? ownValues : toExpandedValues(props.value)
   const classes = ['m4x-accordion', className].filter(Boolean).join(' ')
+
+  const toggle = (value: string, open: boolean): void => {
+    if (disabled) {
+      return
+    }
+
+    let next: string[]
+
+    if (props.type === 'single') {
+      next = open ? [value] : []
+    } else if (open) {
+      next = values.includes(value) ? [...values] : [...values, value]
+    } else {
+      next = values.filter((current) => current !== value)
+    }
+
+    if (props.value === undefined) {
+      setOwnValues(next)
+    }
+
+    if (props.type === 'single') {
+      props.onValueChange?.(next[0] ?? null)
+    } else {
+      props.onValueChange?.(next)
+    }
+  }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const root = rootRef.current
@@ -49,23 +77,15 @@ export function AccordionRoot(props: AccordionProps): ReactElement {
   }
 
   return (
-    <BaseAccordion.Root
-      ref={rootRef}
-      className={classes}
-      disabled={disabled}
-      multiple={props.type === 'multiple'}
-      value={props.value === undefined ? undefined : toExpandedValues(props.value)}
-      defaultValue={toExpandedValues(props.defaultValue)}
-      onKeyDown={handleKeyDown}
-      onValueChange={(nextValues: string[]) => {
-        if (props.type === 'single') {
-          props.onValueChange?.(nextValues[0] ?? null)
-        } else {
-          props.onValueChange?.(nextValues)
-        }
-      }}
-    >
-      {children}
-    </BaseAccordion.Root>
+    <accordionContext.Provider value={{ disabled, toggle, values }}>
+      <div
+        ref={rootRef}
+        className={classes}
+        data-disabled={disabled || undefined}
+        onKeyDown={handleKeyDown}
+      >
+        {children}
+      </div>
+    </accordionContext.Provider>
   )
 }

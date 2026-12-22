@@ -52,13 +52,6 @@ export type InputGroupTextareaProps = Omit<
   'disabled' | 'id' | 'readOnly'
 > & {
   /**
-   * Grows and shrinks the field with its content instead of scrolling or resizing by hand.
-   * Needs `field-sizing` support; without it the field keeps `rows`. Defaults to `true`.
-   * @default `true`
-   */
-  autoSize?: boolean | undefined
-} & {
-  /**
    * Number of lines shown before the text grows or scrolls.
    * @default `3`
    */

@@ -1,5 +1,7 @@
 @layer m4x {
   .m4x-toggle-group {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     gap: var(--m4x-spacing-1);
@@ -11,6 +13,8 @@
   }
 
   .m4x-toggle-group__item {
+    position: relative;
+    z-index: 1;
     flex: 0 0 auto;
   }
 }

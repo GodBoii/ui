@@ -265,15 +265,25 @@
     z-index: var(--m4x-layer-overlay);
   }
 
-  /* While it asks for an address the menu is a surface; its toolbar already is one. */
+  /* The bubble is a surface for both the marks toolbar and the address form it opens. */
   .m4x-rich-text-editor__bubble.m4x-floating-surface {
+    padding: var(--m4x-spacing-1);
+  }
+
+  .m4x-rich-text-editor__bubble--linking.m4x-floating-surface {
     padding: var(--m4x-spacing-3);
+  }
+
+  .m4x-rich-text-editor__bubble .m4x-toolbar {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   div.m4x-rich-text-editor__marks {
     flex-wrap: nowrap;
     gap: var(--m4x-spacing-1);
-    padding: var(--m4x-spacing-1);
   }
 
   .m4x-rich-text-editor__slash {

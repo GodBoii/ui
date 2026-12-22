@@ -44,10 +44,6 @@ const meta = {
       options: ['vertical', 'none'],
       description: 'Whether people can drag the corner to change the height.',
     },
-    autoSize: {
-      control: 'boolean',
-      description: 'Grows and shrinks the field with its content. Needs `field-sizing` support.',
-    },
     rows: { control: { type: 'number', min: 1, max: 20 } },
   },
   decorators: [
@@ -91,14 +87,12 @@ export const AutoSize: StoryCase = {
   parameters: {
     docs: {
       description: {
-        story:
-          'Grows with the content as people type. Browsers without `field-sizing` keep `rows`.',
+        story: 'Grows and shrinks smoothly as people type.',
       },
     },
   },
   args: {
-    autoSize: true,
-    description: 'The field grows as you write.',
+    description: 'The field grows and shrinks as you write.',
   },
 }
 

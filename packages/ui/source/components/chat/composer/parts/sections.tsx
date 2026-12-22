@@ -6,6 +6,7 @@ import { Field } from '../../../fields/field/field.js'
 import { assertDefined } from '../../../internal/helpers/assert-defined.js'
 import { classNames } from '../../../internal/helpers/class-names.js'
 import { omitUndefined } from '../../../internal/helpers/omit-undefined.js'
+import { useAutoSizeTextarea } from '../../../internal/helpers/use-auto-size-textarea.js'
 import { useMessages } from '../../../internal/i18n/messages.js'
 import { composerContext, type ComposerState } from '../context.js'
 import { messages } from '../messages.js'
@@ -103,6 +104,7 @@ export const ComposerInput = forwardRef<HTMLTextAreaElement, ComposerInputProps>
   ) {
     const text = useMessages(messages)
     const composer = useComposer('Input')
+    const textareaRef = useAutoSizeTextarea(ref, { value: composer.value })
 
     function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>): void {
       onKeyDown?.(event)
@@ -122,7 +124,7 @@ export const ComposerInput = forwardRef<HTMLTextAreaElement, ComposerInputProps>
     return (
       <textarea
         {...omitUndefined(props)}
-        ref={ref}
+        ref={textareaRef}
         aria-label={ariaLabel ?? label ?? text.label}
         className={classNames('m4x-field__control', 'm4x-composer__input', className)}
         disabled={composer.disabled}

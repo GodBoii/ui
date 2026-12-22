@@ -11,7 +11,7 @@ import type {
 } from '../types.js'
 
 export const CardRoot = forwardRef<HTMLElement, CardProps>(function CardRoot(
-  { as: Element = 'div', autoSize = false, children, className, padding = 'default', ...props },
+  { as: Element = 'div', children, className, padding = 'default', ...props },
   ref,
 ) {
   const Component = Element as ElementType
@@ -21,13 +21,9 @@ export const CardRoot = forwardRef<HTMLElement, CardProps>(function CardRoot(
 
   return (
     <Component ref={ref} className={classes} {...props}>
-      {autoSize ? (
-        <AutoSize axis="vertical" className="m4x-card__size">
-          {children}
-        </AutoSize>
-      ) : (
-        children
-      )}
+      <AutoSize axis="vertical" className="m4x-card__size">
+        {children}
+      </AutoSize>
     </Component>
   )
 })

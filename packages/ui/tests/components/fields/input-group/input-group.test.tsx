@@ -200,16 +200,16 @@ describe('InputGroup', () => {
     )
   })
 
-  it('keeps the number of rows when auto size is turned off', () => {
+  it('keeps the number of rows while always growing with its content', () => {
     render(
       <InputGroup label="Message">
-        <InputGroup.Textarea autoSize={false} rows={5} />
+        <InputGroup.Textarea rows={5} />
       </InputGroup>,
     )
 
     const textarea = screen.getByRole('textbox', { name: 'Message' })
 
-    expect(textarea).not.toHaveClass('m4x-input-group__textarea--auto-size')
+    expect(textarea).toHaveClass('m4x-input-group__textarea--auto-size')
     expect(textarea).toHaveAttribute('rows', '5')
   })
 

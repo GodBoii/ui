@@ -1,6 +1,7 @@
 import { forwardRef, type MouseEvent } from 'react'
 
 import { classNames } from '../../../internal/helpers/class-names.js'
+import { useAutoSizeTextarea } from '../../../internal/helpers/use-auto-size-textarea.js'
 import { useInputGroup } from '../context.js'
 import type {
   InputGroupAddonProps,
@@ -44,7 +45,6 @@ export const InputGroupInput = forwardRef<HTMLInputElement, InputGroupInputProps
 export const InputGroupTextarea = forwardRef<HTMLTextAreaElement, InputGroupTextareaProps>(
   function InputGroupTextarea(
     {
-      autoSize = true,
       className,
       rows = 3,
       'aria-describedby': ariaDescribedBy,
@@ -54,11 +54,12 @@ export const InputGroupTextarea = forwardRef<HTMLTextAreaElement, InputGroupText
     ref,
   ) {
     const group = useInputGroup()
+    const textareaRef = useAutoSizeTextarea(ref, { value: props.value })
 
     return (
       <textarea
         {...props}
-        ref={ref}
+        ref={textareaRef}
         id={group.controlId}
         rows={rows}
         disabled={group.disabled}
@@ -67,7 +68,7 @@ export const InputGroupTextarea = forwardRef<HTMLTextAreaElement, InputGroupText
           'm4x-field__control',
           'm4x-input-group__control',
           'm4x-input-group__textarea',
-          autoSize && 'm4x-input-group__textarea--auto-size',
+          'm4x-input-group__textarea--auto-size',
           className,
         )}
         aria-describedby={joinIds(ariaDescribedBy, group.describedBy)}
