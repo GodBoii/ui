@@ -52,6 +52,12 @@ The icon sizes make a square button for a single icon. Give it an accessible nam
 
 <Demo name="disabled" />
 
+### Loading
+
+While an action runs, `loading` keeps the label, adds a spinner before it, and blocks presses. The button expands smoothly to make room for the spinner, then settles back when it ends.
+
+<Demo name="loading" />
+
 ### Long text
 
 A label longer than the room it has.
@@ -85,5 +91,6 @@ Renders a native `<button>` and forwards its attributes together with the Motion
 
 - Buttons default to `type="button"`, so they do not submit a form by accident.
 - A disabled button uses the native `disabled` attribute and leaves the tab order. Do not hide information that only a disabled button holds.
+- A loading button sets `aria-busy`, keeps its label, and does not accept presses until loading ends.
 - Hover and press animations respect the reduced motion preference.
 - The focus ring comes from the focus tokens and shows for keyboard focus.
