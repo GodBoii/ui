@@ -172,9 +172,9 @@
     inset-inline-start: var(--_inset);
     inline-size: calc(100% - var(--_inset) * 2);
     border-color: transparent;
-    background: var(--_activated-fill, var(--m4x-color-primary));
+    background: var(--_activated-fill, var(--m4x-color-surface));
     box-shadow: none;
-    color: var(--_activated-on, var(--m4x-color-on-primary));
+    color: var(--_activated-on, var(--m4x-color-text));
     cursor: default;
   }
 

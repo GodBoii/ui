@@ -39,8 +39,8 @@ export type SwipeButtonProps = Omit<HTMLAttributes<HTMLDivElement>, 'children' |
    */
   icon?: ReactNode | undefined
   /**
-   * Color the handle turns to when confirmed. `normal` uses the primary color (black in light
-   * mode, white in dark mode); `danger` and `success` use their status colors. Defaults to
+   * Color the handle turns to when confirmed. `normal` keeps the handle color (white in light
+   * mode, black in dark mode); `danger` and `success` use their status colors. Defaults to
    * `normal`.
    * @default `'normal'`
    */

@@ -46,7 +46,8 @@ const meta = {
     tone: {
       control: 'select',
       options: ['normal', 'danger', 'success'],
-      description: 'The color the handle turns to when confirmed.',
+      description:
+        'The color the handle turns to when confirmed: normal keeps the handle color, danger and success use status colors.',
     },
     onConfirm: { action: 'confirmed' },
   },
@@ -72,7 +73,7 @@ export const Tones: StoryCase = {
     docs: {
       description: {
         story:
-          'The confirmed handle uses the primary color by default: black in light mode and white in dark mode. Use a status tone for danger or success.',
+          'The confirmed handle keeps its handle color by default: white in light mode and black in dark mode. Use a status tone for danger or success.',
       },
     },
   },
