@@ -1,0 +1,80 @@
+---
+title: Swipe button
+description: Confirms a deliberate action by dragging its handle across the track.
+tags: [action, swipe, drag, confirm, pay]
+---
+
+## Usage
+
+```tsx
+import { SwipeButton } from '@dotm4x/ui'
+
+export function Example() {
+  return <SwipeButton onConfirm={() => pay()}>Slide to pay</SwipeButton>
+}
+```
+
+Use it for an action that should be deliberate, such as paying or deleting. The handle travels across the track and confirms when released past the threshold; releasing earlier returns it. The handle is a button too, so a click, Enter, or Space confirms without dragging.
+
+## Examples
+
+### Default
+
+Drag the handle to the end, or click it or press Enter, to confirm. The handle expands with the confirmed color and a check, then returns.
+
+<Demo name="default" />
+
+### Tones
+
+`tone` sets the color the handle turns to when confirmed. The default `normal` uses the primary color (black in light mode, white in dark mode), and `danger` and `success` use their status colors.
+
+<Demo name="tones" />
+
+### Variants
+
+`variant` uses the same visual variants as a button.
+
+<Demo name="variants" />
+
+### Sizes
+
+`size` makes it small, medium, or large.
+
+<Demo name="sizes" />
+
+### Loading
+
+Set `loading` while the confirmed action runs. The handle stays at the end with a spinner, blocks interaction, and returns when `loading` becomes false.
+
+<Demo name="loading" />
+
+### Disabled
+
+`disabled` stops it from dragging or confirming.
+
+<Demo name="disabled" />
+
+## Parts
+
+### SwipeButton
+
+Renders a track with a label and a handle button. It accepts the attributes of a `<div>` on the track, except `children` and `onClick`. The table lists the props `SwipeButton` adds or changes.
+
+<ApiProps of="SwipeButton" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+<Callout title="Dragging is optional">
+  The handle is a real button named by the visible label. It confirms with a click, Enter, or Space,
+  so people who cannot drag can still complete the action.
+</Callout>
+
+- Dragging follows the writing direction, so in RTL the handle travels to the left.
+- Escape cancels an in-progress drag and returns the handle to the start.
+- While loading, the handle is disabled with `aria-busy`, and the spinner is hidden from assistive technology because the label already names the action.
+- The focus ring shows on the track for keyboard focus.
+- Under reduced motion, the handle and fill move without easing.

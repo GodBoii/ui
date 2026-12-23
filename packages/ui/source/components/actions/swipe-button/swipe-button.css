@@ -1,0 +1,207 @@
+@layer m4x {
+  .m4x-swipe-button {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    min-inline-size: 16rem;
+    isolation: isolate;
+
+    --_inset: var(--m4x-spacing-1);
+    --_track-size: calc(var(--m4x-control-size-large) + var(--m4x-spacing-4));
+    --_handle-size: calc(var(--_track-size) - var(--_inset) * 2 - var(--m4x-border-width) * 2);
+    --_progress: 0;
+
+    min-block-size: var(--_track-size);
+    padding: 0;
+    border: var(--m4x-border-width) solid transparent;
+    border-radius: var(--m4x-radius-full);
+    background: transparent;
+    color: var(--m4x-color-text);
+
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: var(--m4x-line-height-normal);
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    overflow: hidden;
+
+    transition:
+      background-color var(--m4x-duration-medium) var(--m4x-easing-spring),
+      color var(--m4x-duration-medium) var(--m4x-easing-spring),
+      border-color var(--m4x-duration-medium) var(--m4x-easing-spring),
+      box-shadow var(--m4x-duration-medium) var(--m4x-easing-spring),
+      opacity var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-swipe-button:has(.m4x-swipe-button__handle:focus-visible) {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+  }
+
+  .m4x-swipe-button[data-disabled],
+  .m4x-swipe-button[data-loading] {
+    opacity: var(--m4x-opacity-disabled);
+    cursor: not-allowed;
+  }
+
+  .m4x-swipe-button__label {
+    box-sizing: border-box;
+    display: block;
+    inline-size: 100%;
+    padding-inline: calc(var(--_handle-size) + var(--_inset) * 2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .m4x-swipe-button__handle {
+    box-sizing: border-box;
+    position: absolute;
+    inset-block-start: var(--_inset);
+    inset-inline-start: calc(
+      var(--_inset) + var(--_progress) * (100% - var(--_handle-size) - var(--_inset) * 2)
+    );
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_handle-size);
+    block-size: var(--_handle-size);
+    padding: 0;
+    border: var(--m4x-border-width) solid var(--m4x-color-border);
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-surface);
+    color: var(--m4x-color-text);
+    box-shadow: var(--m4x-shadow-sm);
+    cursor: grab;
+    touch-action: pan-y;
+
+    --m4x-icon-size: var(--m4x-icon-size-standalone);
+
+    transition:
+      inset-inline-start var(--m4x-duration-medium) var(--m4x-easing-spring),
+      inline-size var(--m4x-duration-medium) var(--m4x-easing-spring),
+      background-color var(--m4x-duration-medium) var(--m4x-easing-spring),
+      color var(--m4x-duration-medium) var(--m4x-easing-spring),
+      border-color var(--m4x-duration-medium) var(--m4x-easing-spring),
+      box-shadow var(--m4x-duration-fast) var(--m4x-easing-standard),
+      scale var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-swipe-button__handle:active:not(:disabled) {
+    scale: 0.96;
+  }
+
+  .m4x-swipe-button__handle:focus-visible {
+    outline: none;
+  }
+
+  .m4x-swipe-button__handle:disabled {
+    cursor: not-allowed;
+  }
+
+  .m4x-swipe-button[data-dragging] .m4x-swipe-button__handle {
+    cursor: grabbing;
+    transition: none;
+  }
+
+  .m4x-swipe-button--primary,
+  .m4x-swipe-button--danger {
+    --_fill: var(--m4x-color-primary);
+    --_on: var(--m4x-color-on-primary);
+
+    border-color: var(--_fill);
+    background-color: var(--_fill);
+    box-shadow: 0 1px 2px color-mix(in srgb, var(--_fill) 24%, transparent);
+    color: var(--_on);
+  }
+
+  .m4x-swipe-button--primary {
+    background-image: var(--m4x-image-primary);
+  }
+
+  .m4x-swipe-button--danger {
+    /* The danger color is pale in dark mode, too pale to carry white. */
+    --_fill: oklch(from var(--m4x-color-danger) 0.58 min(calc(c * 1.8), 0.22) h);
+    --_on: var(--m4x-color-on-danger);
+  }
+
+  .m4x-swipe-button--secondary {
+    background: color-mix(in srgb, var(--m4x-color-text) var(--m4x-opacity-hover), transparent);
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-swipe-button--outline {
+    border-color: var(--m4x-color-input);
+    background: var(--m4x-color-input-background);
+    box-shadow: var(--m4x-shadow-sm);
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-swipe-button--ghost {
+    border-color: var(--m4x-color-border);
+    background: transparent;
+    color: var(--m4x-color-text);
+  }
+
+  .m4x-swipe-button--small {
+    --_track-size: calc(var(--m4x-control-size-large) + var(--m4x-spacing-2));
+  }
+
+  .m4x-swipe-button--medium {
+    --_track-size: calc(var(--m4x-control-size-large) + var(--m4x-spacing-4));
+  }
+
+  .m4x-swipe-button--large {
+    --_track-size: calc(var(--m4x-control-size-large) + var(--m4x-spacing-6));
+  }
+
+  .m4x-swipe-button[data-activated] {
+    cursor: default;
+  }
+
+  .m4x-swipe-button[data-activated] .m4x-swipe-button__handle {
+    inset-inline-start: var(--_inset);
+    inline-size: calc(100% - var(--_inset) * 2);
+    border-color: transparent;
+    background: var(--_activated-fill, var(--m4x-color-primary));
+    box-shadow: none;
+    color: var(--_activated-on, var(--m4x-color-on-primary));
+    cursor: default;
+  }
+
+  .m4x-swipe-button[data-tone='danger'][data-activated] .m4x-swipe-button__handle {
+    --_activated-fill: var(--m4x-color-danger);
+    --_activated-on: var(--m4x-color-text-inverse);
+  }
+
+  .m4x-swipe-button[data-tone='success'][data-activated] .m4x-swipe-button__handle {
+    --_activated-fill: var(--m4x-color-success);
+    --_activated-on: var(--m4x-color-text-inverse);
+  }
+
+  @media (hover: hover) {
+    .m4x-swipe-button__handle:hover:not(:disabled) {
+      box-shadow: var(--m4x-shadow-md);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-swipe-button,
+    .m4x-swipe-button__handle {
+      transition: none;
+    }
+
+    .m4x-swipe-button__handle:active:not(:disabled) {
+      scale: none;
+    }
+  }
+}

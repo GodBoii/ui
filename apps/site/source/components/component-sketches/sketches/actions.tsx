@@ -31,4 +31,12 @@ export const actions: Sketches = {
       </Row>
     </Panel>
   ),
+  'swipe-button': () => (
+    <Panel w={150}>
+      <span className="sketch-swipe-track">
+        <Mark d="right" />
+        <C s={12} ink className="sketch-swipe-knob" />
+      </span>
+    </Panel>
+  ),
 }
