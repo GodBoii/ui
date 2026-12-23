@@ -5,13 +5,22 @@ import { type ReactElement, useEffect, useRef, useState } from 'react'
 import { Check, Copy, MorphIcon } from '../../../icons/index.js'
 import { copyToClipboard } from '../../internal/helpers/clipboard.js'
 import { useMessages } from '../../internal/i18n/messages.js'
-import { Button } from '../button/button.js'
+import { Button, type ButtonSize } from '../button/button.js'
 
 import { messages } from './messages.js'
 import type { CopyButtonProps } from './types.js'
 
 import './copy-button.css'
 import '../../internal/styles/visually-hidden.css'
+
+const iconSizes: { [size in ButtonSize]: ButtonSize } = {
+  small: 'icon-small',
+  medium: 'icon',
+  large: 'icon-large',
+  icon: 'icon',
+  'icon-small': 'icon-small',
+  'icon-large': 'icon-large',
+}
 
 /** Copies text to the clipboard and confirms the action in place. */
 export function CopyButton({
@@ -76,7 +85,7 @@ export function CopyButton({
         onClick={() => {
           handleClick().catch(() => undefined)
         }}
-        size={size}
+        size={showLabel ? size : iconSizes[size]}
         type={type}
         variant={variant}
       >

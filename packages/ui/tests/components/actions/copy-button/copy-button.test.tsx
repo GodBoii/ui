@@ -67,6 +67,19 @@ describe('CopyButton', () => {
     expect(screen.queryByText('Copy')).not.toBeInTheDocument()
   })
 
+  it.each([
+    ['small', 'icon-small'],
+    ['medium', 'icon'],
+    ['large', 'icon-large'],
+  ] as const)(
+    'renders an icon-only %s copy button as the square %s icon size',
+    (size, iconSize) => {
+      render(<CopyButton showLabel={false} size={size} value="hello" />)
+
+      expect(screen.getByRole('button', { name: 'Copy' })).toHaveClass(`m4x-button--${iconSize}`)
+    },
+  )
+
   it('supports custom labels', () => {
     render(<CopyButton copiedLabel="Listo" label="Copiar" showLabel={false} value="hola" />)
 
