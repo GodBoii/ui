@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import type { ChangeEvent } from 'react'
+import type { ChangeEvent, SyntheticEvent } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 import { SearchField } from '../../../../source/components/fields/search-field/index.js'
@@ -43,14 +43,106 @@ describe('SearchField', () => {
     expect(field).toHaveValue('')
   })
 
-  it('submits the text with Enter', async () => {
+  it('submits the search without also submitting the enclosing form', async () => {
     const user = userEvent.setup()
     const onSubmit = vi.fn()
-    render(<SearchField onSubmit={onSubmit} />)
+    const onFormSubmit = vi.fn((event: SyntheticEvent<HTMLFormElement>) => {
+      event.preventDefault()
+    })
+    render(
+      <form onSubmit={onFormSubmit}>
+        <SearchField onSubmit={onSubmit} />
+        <button type="submit">Submit form</button>
+      </form>,
+    )
 
     await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'lamp{Enter}')
 
-    expect(onSubmit).toHaveBeenCalledWith('lamp')
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith('lamp')
+    expect(onFormSubmit).not.toHaveBeenCalled()
+
+    await user.click(screen.getByRole('button', { name: 'Submit form' }))
+    expect(onFormSubmit).toHaveBeenCalledOnce()
+  })
+
+  it('lets Enter submit the form when there is no search submit handler', async () => {
+    const user = userEvent.setup()
+    const onFormSubmit = vi.fn((event: SyntheticEvent<HTMLFormElement>) => {
+      event.preventDefault()
+    })
+    render(
+      <form onSubmit={onFormSubmit}>
+        <SearchField />
+        <button type="submit">Submit form</button>
+      </form>,
+    )
+
+    await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'lamp{Enter}')
+
+    expect(onFormSubmit).toHaveBeenCalledOnce()
+  })
+
+  it('leaves composing and unidentified key events alone', () => {
+    const onSubmit = vi.fn()
+    render(<SearchField defaultValue="lamp" onSubmit={onSubmit} />)
+    const field = screen.getByRole('searchbox', { name: 'Search' })
+
+    expect(fireEvent.keyDown(field, { key: 'Enter', isComposing: true })).toBe(true)
+    expect(fireEvent.keyDown(field, { key: 'Unidentified', code: 'Enter' })).toBe(true)
+    expect(onSubmit).not.toHaveBeenCalled()
+
+    expect(fireEvent.keyDown(field, { key: 'Enter' })).toBe(false)
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith('lamp')
+  })
+
+  it('respects a consumer cancelling Enter', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn()
+    const onFormSubmit = vi.fn((event: SyntheticEvent<HTMLFormElement>) => {
+      event.preventDefault()
+    })
+    render(
+      <form onSubmit={onFormSubmit}>
+        <SearchField
+          onSubmit={onSubmit}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') event.preventDefault()
+          }}
+        />
+        <button type="submit">Submit form</button>
+      </form>,
+    )
+
+    const field = screen.getByRole('searchbox', { name: 'Search' })
+    await user.type(field, 'lamp{Enter}')
+
+    expect(field).toHaveValue('lamp')
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(onFormSubmit).not.toHaveBeenCalled()
+  })
+
+  it('does not submit a disabled field', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn()
+    const onFormSubmit = vi.fn((event: SyntheticEvent<HTMLFormElement>) => {
+      event.preventDefault()
+    })
+    render(
+      <form onSubmit={onFormSubmit}>
+        <SearchField disabled onSubmit={onSubmit} />
+        <button type="submit">Submit form</button>
+      </form>,
+    )
+
+    const field = screen.getByRole('searchbox', { name: 'Search' })
+
+    await user.click(field)
+    await user.keyboard('{Enter}')
+
+    expect(field).toBeDisabled()
+    expect(field).not.toHaveFocus()
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(onFormSubmit).not.toHaveBeenCalled()
   })
 
   it('shows a spinner in place of the clear button while loading', () => {

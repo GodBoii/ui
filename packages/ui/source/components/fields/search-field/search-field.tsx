@@ -29,7 +29,7 @@ export type SearchFieldProps = Omit<
   value?: string | undefined
   /** Called with the text whenever it changes, typed or cleared. */
   onValueChange?: ((value: string) => void) | undefined
-  /** Called with the text when Enter is pressed. */
+  /** Called with the text when Enter is pressed, instead of submitting an enclosing form. */
   onSubmit?: ((value: string) => void) | undefined
   /** Shows a spinner in place of the clear button while the results load. */
   loading?: boolean | undefined
@@ -39,7 +39,7 @@ export type SearchFieldProps = Omit<
 
 /**
  * A search input with its icon, a clear button, and a spinner while results load. Escape clears
- * it when it has text, and Enter submits it.
+ * it when it has text, and Enter calls its submit handler if provided.
  */
 export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(function SearchField(
   {
@@ -98,12 +98,9 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
     if (event.key === 'Escape' && value !== '') {
       event.preventDefault()
       clear()
-    } else if (event.key === 'Enter') {
-      if (event.nativeEvent.isComposing) {
-        return
-      }
-
-      onSubmit?.(value)
+    } else if (event.key === 'Enter' && onSubmit && !event.nativeEvent.isComposing) {
+      event.preventDefault()
+      onSubmit(value)
     }
   }
 

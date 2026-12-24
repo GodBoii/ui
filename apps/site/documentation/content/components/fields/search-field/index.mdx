@@ -14,7 +14,7 @@ export function Example() {
 }
 ```
 
-A search field is an input for finding things. It renders a native `<input type="search">`, with a search icon before the text. Escape clears the text when there is some, and Enter calls `onSubmit`.
+A search field is an input for finding things. It renders a native `<input type="search">`, with a search icon before the text. Escape clears the text when there is some. If `onSubmit` is provided, Enter calls it with the current text instead of submitting an enclosing form. Otherwise, Enter keeps the native form behavior.
 
 ## Examples
 
