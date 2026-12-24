@@ -3,7 +3,6 @@ dist/
 coverage/
 .pnpm-store/
 storybook-static/
-.superpowers/
 pnpm-lock.yaml
 
 # Generated icon metadata (see packages/ui/scripts/generate-icons.ts)

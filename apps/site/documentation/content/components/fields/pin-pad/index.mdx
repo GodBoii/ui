@@ -1,0 +1,71 @@
+---
+title: PIN pad
+description: A touch and keyboard numeric keypad for entering a PIN or code.
+tags: [pin, code, keypad, payment, verification]
+styleSources: [fields/field/field.css]
+---
+
+## Usage
+
+```tsx
+import { PinPad } from '@dotm4x/ui'
+
+export function Example() {
+  return <PinPad label="Enter PIN" />
+}
+```
+
+A PIN pad shows a row of slots above a three-column keypad, with digits 1 to 9, a delete key, 0, and a backspace key. Both delete keys remove the last digit one at a time. The digits are masked with dots unless `mask` is off, and each mark animates in and out. Each key is a native button, so the pad works with touch, a pointer, and a keyboard.
+
+## Examples
+
+### Default
+
+Press the keys to fill the slots one digit at a time. Masking is on by default, and the marks animate in and out as digits are entered and deleted.
+
+<Demo name="default" />
+
+### Unmasked
+
+Set `mask` to `false` to show the digits in the slots.
+
+<Demo name="unmasked" />
+
+### Length
+
+Set `length` to the number of digits the code has.
+
+<Demo name="length" />
+
+### Controlled
+
+Pass `value` and `onValueChange` to keep the code in your own state. `onComplete` is called once when the code reaches its full length, so you can submit or verify it from there.
+
+<Demo name="controlled" />
+
+### Disabled
+
+A disabled pad shows its value and does not accept input.
+
+<Demo name="disabled" />
+
+## Parts
+
+### PinPad
+
+Renders a named group with a row of slots and a three-column keypad. It accepts the attributes of a `div`, and forwards `ref`, `className`, and other attributes to the outer element. The delete and backspace key names follow `LocaleProvider`.
+
+<ApiProps of="PinPad" />
+
+## Accessibility
+
+<Callout title="Give the pad a name">
+  Pass `label` for a visible name, or `aria-label` when no visible label is shown. Without a name,
+  assistive technology cannot tell which code the pad enters.
+</Callout>
+
+- The pad is one group named by its label. Each key is a native button with a name: digits are read as their digit, and the delete and backspace keys use translated names.
+- The slots are hidden from assistive technology; a polite status announces how many digits are entered and that the code is complete, without reading the digits themselves.
+- Tab moves between the keys, and Enter or Space presses the focused key. While focus is in the pad, digit keys enter digits and Backspace removes the last one.
+- Disabled keys use the native `disabled` attribute and leave the tab order.
+- The pad uses the same focus ring, radii, colors, and press response as the other controls in both light and dark modes.

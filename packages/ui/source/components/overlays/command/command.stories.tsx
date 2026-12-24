@@ -49,7 +49,7 @@ const groupedItems: CommandGroup[] = (() => {
 })()
 
 const meta = {
-  title: 'Components/Command',
+  title: 'Components/Overlays/Command',
   component: Command,
   tags: ['autodocs'],
   parameters: {

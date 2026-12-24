@@ -7,7 +7,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/TimePicker',
+  title: 'Components/Fields/TimePicker',
   component: TimePicker,
   tags: ['autodocs'],
   args: {

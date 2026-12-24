@@ -4,7 +4,7 @@ import { expect, userEvent, waitFor, within } from 'storybook/test'
 import { Toggle } from './toggle.js'
 
 const meta = {
-  title: 'Components/Toggle',
+  title: 'Components/Selection/Toggle',
   component: Toggle,
   tags: ['autodocs'],
   parameters: {

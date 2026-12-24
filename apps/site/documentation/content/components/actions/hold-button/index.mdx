@@ -1,0 +1,78 @@
+---
+title: Hold button
+description: Confirms a deliberate action after the button is held for a moment.
+tags: [action, hold, confirm, delete]
+---
+
+## Usage
+
+```tsx
+import { HoldButton } from '@dotm4x/ui'
+
+export function Example() {
+  return <HoldButton onConfirm={() => deleteProject()}>Hold to delete</HoldButton>
+}
+```
+
+Use it for an action that should be deliberate, such as deleting or paying. Press and hold until the fill reaches the end; `onConfirm` fires and the button returns to rest. Releasing early, leaving the button, pressing Escape, or blurring cancels the hold. It uses the same variants, sizes, tokens, and press response as `Button`.
+
+## Examples
+
+### Default
+
+Hold the button for its default duration to confirm, then it returns to rest.
+
+<Demo name="default" />
+
+### Variants
+
+`variant` uses the same visual variants as a button.
+
+<Demo name="variants" />
+
+### Sizes
+
+`size` makes it small, medium, or large.
+
+<Demo name="sizes" />
+
+### Duration
+
+`duration` sets how long the button must be held, in milliseconds. The default is 800.
+
+<Demo name="duration" />
+
+### Disabled
+
+`disabled` stops it from being used and cancels a hold in progress.
+
+<Demo name="disabled" />
+
+## Parts
+
+### HoldButton
+
+Renders a native `<button>` with the styles and press response of `Button`, plus a progress fill while holding. It forwards the attributes of a button and its ref. The table lists the props `HoldButton` adds or changes.
+
+<ApiProps of="HoldButton" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+<Callout title="Hold deliberately, with a way out">
+  The button keeps its visible label or `aria-label` as its accessible name. Holding Space or Enter
+  confirms from the keyboard, and releasing a key, blurring, or pressing Escape cancels. Assistive
+  technology activation confirms directly.
+</Callout>
+
+- It is a real `<button type="button">`, so it is reachable and operable by keyboard and does not submit a form by accident.
+- Holding Space or Enter starts the same progress as a pointer press; keyup, blur, Escape, or the window losing focus cancels it.
+- Assistive technology confirms by activating the button with a click, which has no pointer detail. A pointer press alone still needs a hold, and the click that follows a hold is suppressed.
+- Pointer press starts the hold, while pointerup, pointercancel, pointerleave, moving the pointer outside the button, or a context menu cancels it.
+- While disabled, the native disabled attribute blocks pointer and keyboard interaction and cancels any hold in progress.
+- Progress is rendered as a fill behind the label and marked `aria-hidden`, while `data-holding` marks the active state. The button keeps its name throughout.
+- Under reduced motion, the fill uses discrete steps instead of sliding, and the button's press movement is removed, so progress remains visible without decorative motion.
+- The focus ring comes from the focus tokens and shows for keyboard focus.

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ChoiceGrid } from './index.js'
 
 const meta = {
-  title: 'Components/ChoiceGrid',
+  title: 'Components/Selection/ChoiceGrid',
   component: ChoiceGrid,
   tags: ['autodocs'],
   parameters: {

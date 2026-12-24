@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { PasswordInput } from './password-input.js'
 
 const meta = {
-  title: 'Components/PasswordInput',
+  title: 'Components/Fields/PasswordInput',
   component: PasswordInput,
   tags: ['autodocs'],
   parameters: {

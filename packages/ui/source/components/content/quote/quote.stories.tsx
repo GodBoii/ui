@@ -6,7 +6,7 @@ import { Avatar } from '../avatar/index.js'
 import { Quote } from './index.js'
 
 const meta = {
-  title: 'Components/Quote',
+  title: 'Components/Content/Quote',
   component: Quote,
   tags: ['autodocs'],
   parameters: {

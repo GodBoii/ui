@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Reasoning',
+  title: 'Components/Agents/Reasoning',
   component: Reasoning,
   tags: ['autodocs'],
   argTypes: {

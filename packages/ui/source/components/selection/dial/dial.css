@@ -1,0 +1,175 @@
+@layer m4x {
+  .m4x-dial {
+    --_dial-diameter: var(--m4x-spacing-16);
+    --_dial-radius: 33%;
+
+    display: grid;
+    justify-items: center;
+    gap: var(--m4x-spacing-2);
+    inline-size: 100%;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+  }
+
+  .m4x-dial--small {
+    --_dial-diameter: var(--m4x-spacing-12);
+  }
+
+  .m4x-dial--medium {
+    --_dial-diameter: var(--m4x-spacing-16);
+  }
+
+  .m4x-dial--large {
+    --_dial-diameter: calc(var(--m4x-spacing-16) + var(--m4x-spacing-4));
+  }
+
+  .m4x-dial__header {
+    inline-size: 100%;
+  }
+
+  .m4x-dial__label {
+    color: var(--m4x-color-text);
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-semibold);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-dial__value {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    line-height: var(--m4x-line-height-normal);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .m4x-dial__description {
+    justify-self: stretch;
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-xs);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-dial__error {
+    justify-self: stretch;
+    color: var(--m4x-color-danger);
+    font-size: var(--m4x-font-size-xs);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-dial__control {
+    position: relative;
+    display: block;
+    inline-size: var(--_dial-diameter);
+    block-size: var(--_dial-diameter);
+    border-radius: var(--m4x-radius-full);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .m4x-dial__control:focus-visible {
+    outline: var(--m4x-focus-width) solid var(--m4x-color-focus);
+    outline-offset: var(--m4x-focus-offset);
+    box-shadow: 0 0 0 var(--m4x-focus-ring-width) var(--m4x-color-focus-ring);
+  }
+
+  .m4x-dial__svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .m4x-dial__track,
+  .m4x-dial__indicator {
+    fill: none;
+    stroke-width: var(--m4x-spacing-1);
+    vector-effect: non-scaling-stroke;
+  }
+
+  .m4x-dial__track {
+    stroke: var(--m4x-color-border);
+  }
+
+  .m4x-dial__indicator {
+    /* non-scaling-stroke measures dashes in CSS pixels, so match the rendered diameter. */
+    stroke: var(--m4x-color-primary);
+    stroke-dasharray: calc(var(--_dial-diameter) * var(--_dial-arc));
+    stroke-dashoffset: calc(var(--_dial-diameter) * var(--_dial-arc) * (1 - var(--_dial-fraction)));
+    stroke-linecap: round;
+    transition: stroke-dashoffset var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-dial__thumb-orbit {
+    position: absolute;
+    inset: 0;
+    rotate: var(--_dial-angle, -135deg);
+    pointer-events: none;
+    transition: rotate var(--m4x-duration-base) var(--m4x-easing-standard);
+  }
+
+  .m4x-dial__thumb {
+    position: absolute;
+    inset-block-start: calc(50% - var(--_dial-radius));
+    inset-inline-start: 50%;
+    inline-size: var(--m4x-spacing-4);
+    block-size: var(--m4x-spacing-4);
+    border-radius: var(--m4x-radius-full);
+    background: var(--m4x-color-primary);
+    translate: -50% -50%;
+    transition:
+      scale var(--m4x-duration-fast) var(--m4x-easing-standard),
+      background-color var(--m4x-duration-fast) var(--m4x-easing-standard);
+  }
+
+  .m4x-dial__control:active .m4x-dial__thumb {
+    scale: 1.05;
+  }
+
+  .m4x-dial[data-moving] .m4x-dial__control {
+    cursor: grabbing;
+  }
+
+  .m4x-dial[data-moving] .m4x-dial__indicator,
+  .m4x-dial[data-moving] .m4x-dial__thumb-orbit {
+    transition: none;
+  }
+
+  .m4x-dial[data-readonly] .m4x-dial__control {
+    cursor: default;
+  }
+
+  .m4x-dial[data-disabled] .m4x-dial__control {
+    cursor: not-allowed;
+  }
+
+  .m4x-dial[data-disabled] .m4x-dial__track {
+    stroke: var(--m4x-color-disabled);
+  }
+
+  .m4x-dial[data-disabled] .m4x-dial__indicator {
+    opacity: var(--m4x-opacity-disabled);
+  }
+
+  .m4x-dial[data-disabled] .m4x-dial__thumb {
+    background: var(--m4x-color-disabled);
+    box-shadow: none;
+  }
+
+  .m4x-dial[data-invalid] .m4x-dial__indicator {
+    stroke: var(--m4x-color-danger);
+  }
+
+  .m4x-dial[data-invalid] .m4x-dial__thumb {
+    background: var(--m4x-color-danger);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-dial__indicator,
+    .m4x-dial__thumb-orbit,
+    .m4x-dial__thumb {
+      transition: none;
+    }
+  }
+}

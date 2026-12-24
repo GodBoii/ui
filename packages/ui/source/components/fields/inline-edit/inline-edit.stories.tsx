@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { InlineEdit } from './index.js'
 
 const meta = {
-  title: 'Components/InlineEdit',
+  title: 'Components/Fields/InlineEdit',
   component: InlineEdit,
   tags: ['autodocs'],
   parameters: {

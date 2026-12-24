@@ -21,7 +21,7 @@ function CounterExample() {
 }
 
 const meta = {
-  title: 'Components/Textarea',
+  title: 'Components/Fields/Textarea',
   component: Textarea,
   tags: ['autodocs'],
   parameters: {

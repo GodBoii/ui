@@ -13,7 +13,7 @@ import { Toggle } from '../../selection/toggle/toggle.js'
 import { Toolbar } from './toolbar.js'
 
 const meta = {
-  title: 'Components/Toolbar',
+  title: 'Components/Actions/Toolbar',
   component: Toolbar,
   tags: ['autodocs'],
   parameters: {

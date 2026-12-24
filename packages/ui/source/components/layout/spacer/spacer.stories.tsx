@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Spacer } from './spacer.js'
 
 const meta = {
-  title: 'Layout/Spacer',
+  title: 'Components/Layout/Spacer',
   component: Spacer,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },

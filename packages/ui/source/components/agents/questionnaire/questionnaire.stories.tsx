@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Questionnaire',
+  title: 'Components/Agents/Questionnaire',
   component: Questionnaire,
   tags: ['autodocs'],
   args: { onSubmit: () => undefined },

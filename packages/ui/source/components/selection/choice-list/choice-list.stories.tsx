@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ChoiceList } from './choice-list.js'
 
 const meta = {
-  title: 'Components/ChoiceList',
+  title: 'Components/Selection/ChoiceList',
   component: ChoiceList,
   tags: ['autodocs'],
   parameters: {

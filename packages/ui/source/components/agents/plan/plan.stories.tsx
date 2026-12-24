@@ -14,7 +14,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Plan',
+  title: 'Components/Agents/Plan',
   component: Plan,
   tags: ['autodocs'],
   args: {

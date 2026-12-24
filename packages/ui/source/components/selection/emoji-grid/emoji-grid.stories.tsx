@@ -19,7 +19,7 @@ function RecentExample(): ReactElement {
 }
 
 const meta = {
-  title: 'Components/EmojiGrid',
+  title: 'Components/Selection/EmojiGrid',
   component: EmojiGrid,
   tags: ['autodocs'],
   parameters: {

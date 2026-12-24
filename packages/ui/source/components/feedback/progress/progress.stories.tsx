@@ -7,7 +7,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Progress',
+  title: 'Components/Feedback/Progress',
   component: Progress,
   tags: ['autodocs'],
   args: {

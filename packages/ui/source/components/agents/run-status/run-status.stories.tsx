@@ -12,7 +12,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Run Status',
+  title: 'Components/Agents/Run Status',
   component: RunStatus,
   tags: ['autodocs'],
   argTypes: {

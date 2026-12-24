@@ -6,7 +6,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Field',
+  title: 'Components/Fields/Field',
   component: Field,
   tags: ['autodocs'],
   args: {

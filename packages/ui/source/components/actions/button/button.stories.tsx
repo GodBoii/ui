@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
 
 import { CircleEllipsis, Plus, Search } from '../../../icons/index.js'
-import { Spinner } from '../../feedback/spinner/spinner.js'
 
 import { Button } from './button.js'
 
 const meta = {
-  title: 'Components/Button',
+  title: 'Components/Actions/Button',
   component: Button,
   tags: ['autodocs'],
   parameters: {
@@ -17,6 +17,7 @@ const meta = {
     variant: 'primary',
     size: 'medium',
     disabled: false,
+    loading: false,
   },
   argTypes: {
     variant: {
@@ -32,6 +33,10 @@ const meta = {
     disabled: {
       control: 'boolean',
       description: 'Whether the button is non-interactive.',
+    },
+    loading: {
+      control: 'boolean',
+      description: 'Whether the action is in progress.',
     },
     onClick: { action: 'clicked' },
   },
@@ -113,34 +118,35 @@ export const Icons: StoryCase = {
   ),
 }
 
+function LoadingDemo() {
+  const [loading, setLoading] = useState(false)
+
+  return (
+    <Button
+      loading={loading}
+      onClick={() => {
+        setLoading(true)
+        // Stands for a request to a server.
+        setTimeout(() => {
+          setLoading(false)
+        }, 1600)
+      }}
+    >
+      Save changes
+    </Button>
+  )
+}
+
 export const Loading: StoryCase = {
   parameters: {
     docs: {
       description: {
-        story: 'Buttons can show a loading state while an action is in progress.',
+        story:
+          'Click to show a loading state while an action is in progress. The label stays, the spinner appears before it, and the button expands smoothly, then settles back.',
       },
     },
   },
-  render: () => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-      <Button disabled aria-busy="true">
-        <Spinner size="small" />
-        Saving...
-      </Button>
-      <Button variant="secondary" disabled aria-busy="true">
-        <Spinner size="small" />
-        Secondary
-      </Button>
-      <Button variant="outline" disabled aria-busy="true">
-        <Spinner size="small" />
-        Loading
-      </Button>
-      <Button variant="danger" disabled aria-busy="true">
-        <Spinner size="small" />
-        Deleting...
-      </Button>
-    </div>
-  ),
+  render: () => <LoadingDemo />,
 }
 
 export const Disabled: StoryCase = {

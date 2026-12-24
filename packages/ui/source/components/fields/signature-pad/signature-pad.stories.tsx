@@ -6,7 +6,7 @@ import { Button } from '../../actions/button/index.js'
 import { type Signature, SignaturePad, signatureToImage } from './index.js'
 
 const meta = {
-  title: 'Components/SignaturePad',
+  title: 'Components/Fields/SignaturePad',
   component: SignaturePad,
   tags: ['autodocs'],
   parameters: {

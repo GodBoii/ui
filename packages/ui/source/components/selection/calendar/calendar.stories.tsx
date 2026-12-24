@@ -4,7 +4,7 @@ import { type ReactElement, type ReactNode, useState } from 'react'
 import { Calendar, type CalendarProps } from './calendar.js'
 
 const meta = {
-  title: 'Components/Calendar',
+  title: 'Components/Selection/Calendar',
   component: Calendar,
   tags: ['autodocs'],
   parameters: {

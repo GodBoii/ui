@@ -44,7 +44,7 @@ const money = (value: number): string => `$${value.toLocaleString()}`
 const thousands = (value: number): string => `$${String(value / 1000)}k`
 
 const meta = {
-  title: 'Components/Chart',
+  title: 'Components/Content/Chart',
   component: Chart,
   tags: ['autodocs'],
   parameters: {

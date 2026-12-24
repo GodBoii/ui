@@ -55,7 +55,7 @@ function ResultExample(): ReactElement {
 }
 
 const meta = {
-  title: 'Components/ImageCropper',
+  title: 'Components/Content/ImageCropper',
   component: ImageCropper,
   tags: ['autodocs'],
   parameters: {

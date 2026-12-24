@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { PhoneInput } from './index.js'
 
 const meta = {
-  title: 'Components/PhoneInput',
+  title: 'Components/Fields/PhoneInput',
   component: PhoneInput,
   tags: ['autodocs'],
   parameters: {

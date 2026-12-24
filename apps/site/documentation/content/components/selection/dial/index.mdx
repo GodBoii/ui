@@ -1,0 +1,101 @@
+---
+title: Dial
+description: Chooses a number in a range by turning a knob around a circular track.
+tags: [knob, rotary, volume]
+---
+
+## Usage
+
+```tsx
+import { Dial } from '@dotm4x/ui'
+
+export function Example() {
+  return <Dial label="Volume" defaultValue={40} showValue />
+}
+```
+
+Use a dial for a value that reads naturally as a rotary setting, such as volume, brightness, or temperature. The visible value and the number announced to assistive technology come from `format` or `formatValue`; keep the number in view with `showValue`. When space is tight or the value sits along a line, use `Slider`.
+
+## Examples
+
+### Default
+
+`showValue` keeps the number in view while people turn the knob or use the keyboard.
+
+<Demo name="default" />
+
+### Sizes
+
+Pick a diameter with `size`. Each size keeps the knob and the focus ring in proportion.
+
+<Demo name="sizes" />
+
+### Controlled
+
+Pass `value` and `onValueChange` to keep the chosen value in your component.
+
+<Demo name="controlled" />
+
+### Steps
+
+Choose any range and step interval. Page Up and Page Down move by `largeStep`.
+
+<Demo name="steps" />
+
+### Formatted value
+
+`format` formats the value with `Intl.NumberFormat`, and `formatValue` returns any text you need.
+
+<Demo name="formatted" />
+
+### With a description
+
+A description sits under the label and is read together with the dial.
+
+<Demo name="withDescription" />
+
+### Read only
+
+`readOnly` shows the value and keeps it in forms without allowing changes.
+
+<Demo name="readOnly" />
+
+### Disabled
+
+`disabled` keeps the value visible and stops the dial from responding.
+
+<Demo name="disabled" />
+
+## Parts
+
+### Dial
+
+Renders a `<div>` containing a focusable element with `role="slider"` and a circular SVG track. It forwards its ref and the attributes of a `<div>`, except `children`, `defaultValue`, `onChange`, `role`, `aria-valuemin`, `aria-valuemax`, and `aria-valuenow`, which the dial sets itself. `aria-valuetext` can override the formatted spoken value.
+
+<ApiProps of="Dial" />
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key                | Action                               |
+| ------------------ | ------------------------------------ |
+| Arrow keys         | Change by one step                   |
+| Page Up, Page Down | Change by `largeStep`                |
+| Home, End          | Smallest or largest value            |
+| Escape             | Restore the value from before a drag |
+
+## Accessibility
+
+<Callout title="Name the dial">
+  Pass `label`, or an `aria-label`. The knob has the `slider` role, so its range and current value
+  are announced along with the formatted value.
+</Callout>
+
+- Arrow keys change the value by one step, mirrored left and right in right-to-left layouts. Page Up and Page Down move by `largeStep`, and Home and End go to the boundaries.
+- Dragging follows the pointer directly with no easing. Releasing commits the value, and Escape restores the value from before the drag.
+- The description and the error are linked to the dial. A read-only dial stays focusable, and a disabled dial is skipped by the keyboard.
+- Hidden form input submits the current value under `name`, including when the dial is read only.
+- Movement transitions are removed while dragging and when the person prefers reduced motion.

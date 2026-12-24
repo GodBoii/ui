@@ -6,7 +6,7 @@ import { Button } from '../../actions/button/button.js'
 import { Card } from './card.js'
 
 const meta = {
-  title: 'Components/Card',
+  title: 'Components/Content/Card',
   component: Card,
   tags: ['autodocs'],
   parameters: {

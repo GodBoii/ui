@@ -6,7 +6,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Shortcut',
+  title: 'Components/Content/Shortcut',
   component: Shortcut,
   tags: ['autodocs'],
   args: {

@@ -10,7 +10,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/NumberFlow',
+  title: 'Components/Content/NumberFlow',
   component: NumberFlow,
   tags: ['autodocs'],
   args: {

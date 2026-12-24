@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { SearchField } from './search-field.js'
 
 const meta = {
-  title: 'Components/SearchField',
+  title: 'Components/Fields/SearchField',
   component: SearchField,
   tags: ['autodocs'],
   parameters: {

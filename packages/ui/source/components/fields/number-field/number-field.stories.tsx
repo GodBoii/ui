@@ -18,7 +18,7 @@ function ControlledExample() {
 }
 
 const meta = {
-  title: 'Components/NumberField',
+  title: 'Components/Fields/NumberField',
   component: NumberField,
   tags: ['autodocs'],
   parameters: {

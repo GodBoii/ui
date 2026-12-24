@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { VoiceRecorder } from './index.js'
 
 const meta = {
-  title: 'Components/VoiceRecorder',
+  title: 'Components/Fields/VoiceRecorder',
   component: VoiceRecorder,
   tags: ['autodocs'],
   parameters: {

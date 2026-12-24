@@ -30,7 +30,7 @@ function Example({ disabled, items, orientation }: ExampleProps): ReactElement {
 const tasks = ['Write the brief', 'Draw the screens', 'Build the page', 'Ship it']
 
 const meta = {
-  title: 'Components/Sortable',
+  title: 'Components/Content/Sortable',
   component: Example,
   tags: ['autodocs'],
   parameters: {

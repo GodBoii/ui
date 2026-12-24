@@ -7,7 +7,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Switch',
+  title: 'Components/Selection/Switch',
   component: Switch,
   tags: ['autodocs'],
   args: {

@@ -5,7 +5,7 @@ import { Bold, Italic, Underline } from '../../../icons/index.js'
 import { ToggleGroup } from './toggle-group.js'
 
 const meta = {
-  title: 'Components/ToggleGroup',
+  title: 'Components/Selection/ToggleGroup',
   component: ToggleGroup,
   tags: ['autodocs'],
   parameters: {

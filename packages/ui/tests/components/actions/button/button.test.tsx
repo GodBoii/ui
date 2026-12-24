@@ -100,6 +100,38 @@ describe('Button', () => {
     expect(onClick).not.toHaveBeenCalled()
   })
 
+  it('shows a spinner, keeps its label, and blocks clicks while loading', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+
+    render(
+      <Button loading onClick={onClick}>
+        Save
+      </Button>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Save' })
+
+    expect(button).toBeDisabled()
+    expect(button).toHaveAttribute('aria-busy', 'true')
+    expect(button).toHaveAttribute('data-loading', '')
+    expect(screen.getByRole('status', { hidden: true })).toBeInTheDocument()
+
+    await user.click(button)
+
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
+  it('does not mark an idle button as busy', () => {
+    render(<Button>Save</Button>)
+
+    const button = screen.getByRole('button', { name: 'Save' })
+
+    expect(button).not.toHaveAttribute('aria-busy')
+    expect(button).not.toHaveAttribute('data-loading')
+    expect(screen.queryByRole('status', { hidden: true })).not.toBeInTheDocument()
+  })
+
   it('supports long labels', () => {
     render(<Button>Continue to checkout</Button>)
 
@@ -127,6 +159,31 @@ describe('Button', () => {
     )
 
     const link = screen.getByRole('link', { name: 'Continue' })
+    link.focus()
+    await user.keyboard('{Enter}')
+
+    expect(onClick).not.toHaveBeenCalled()
+    expect(onElementClick).not.toHaveBeenCalled()
+  })
+
+  it('does not activate a loading rendered link with the keyboard', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    const onElementClick = vi.fn()
+
+    render(
+      <Button loading onClick={onClick} render={<a href="#target" onClick={onElementClick} />}>
+        Continue
+      </Button>,
+    )
+
+    const link = screen.getByRole('link', { name: 'Continue' })
+
+    expect(link).toHaveAttribute('aria-disabled', 'true')
+    expect(link).toHaveAttribute('aria-busy', 'true')
+    expect(link).toHaveAttribute('data-loading', '')
+    expect(screen.getByRole('status', { hidden: true })).toBeInTheDocument()
+
     link.focus()
     await user.keyboard('{Enter}')
 

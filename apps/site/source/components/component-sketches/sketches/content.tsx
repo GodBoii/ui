@@ -203,6 +203,20 @@ export const content: Sketches = {
       ))}
     </Col>
   ),
+  kanban: () => (
+    <Row gap={8} w={150} style={{ position: 'relative', alignItems: 'flex-start' }}>
+      <Panel w={70}>
+        <B w={26} ink />
+        <B w={44} h={20} r="xs" />
+        <B w={40} h={20} r="xs" />
+      </Panel>
+      <Panel w={70}>
+        <B w={22} ink />
+        <B w={40} h={20} r="xs" />
+      </Panel>
+      <B w={40} h={16} r="xs" ink className="sketch-kanban-card" />
+    </Row>
+  ),
   disclosure: () => (
     <Col gap={8} w={130}>
       <Row gap={6}>

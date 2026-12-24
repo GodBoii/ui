@@ -133,6 +133,17 @@ export const selection: Sketches = {
       <C s={14} ink className="sketch__knob sketch-knob" />
     </span>
   ),
+  dial: () => (
+    <svg className="sketch__dial" viewBox="0 0 48 48">
+      <path className="sketch__dial-track" d="M10.6 37.4A19 19 0 1 1 37.4 37.4" />
+      <path
+        className="sketch__dial-range sketch-dial-range"
+        d="M10.6 37.4A19 19 0 1 1 37.4 37.4"
+        pathLength={100}
+      />
+      <circle cx="24" cy="5" r="4.5" className="sketch__dial-knob sketch-dial-knob" />
+    </svg>
+  ),
   switch: () => (
     <Col gap={10} w="auto">
       <Row gap={8}>

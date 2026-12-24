@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ColorSwatch } from './color-swatch.js'
 
 const meta = {
-  title: 'Components/ColorSwatch',
+  title: 'Components/Content/ColorSwatch',
   component: ColorSwatch,
   tags: ['autodocs'],
   parameters: {

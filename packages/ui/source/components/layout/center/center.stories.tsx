@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Center } from './center.js'
 
 const meta = {
-  title: 'Layout/Center',
+  title: 'Components/Layout/Center',
   component: Center,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },

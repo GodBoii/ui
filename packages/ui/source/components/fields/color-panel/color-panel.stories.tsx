@@ -22,7 +22,7 @@ const palette = [
 const stack = { display: 'grid', gap: '1rem' } as const
 
 const meta = {
-  title: 'Components/ColorPanel',
+  title: 'Components/Fields/ColorPanel',
   component: ColorPanel,
   tags: ['autodocs'],
   parameters: {

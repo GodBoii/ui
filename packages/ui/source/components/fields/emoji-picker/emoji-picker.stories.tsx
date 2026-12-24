@@ -15,7 +15,7 @@ function ControlledExample(): ReactElement {
 }
 
 const meta = {
-  title: 'Components/EmojiPicker',
+  title: 'Components/Fields/EmojiPicker',
   component: EmojiPicker,
   tags: ['autodocs'],
   parameters: {

@@ -7,7 +7,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/DateRangePicker',
+  title: 'Components/Fields/DateRangePicker',
   component: DateRangePicker,
   tags: ['autodocs'],
   args: {

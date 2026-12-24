@@ -27,6 +27,12 @@ export type ButtonProps = Omit<HTMLMotionProps<'button'>, 'disabled' | 'children
    */
   disabled?: boolean | undefined
   /**
+   * Shows a spinner before the label and blocks presses while an action is in progress. The label
+   * stays visible. Defaults to `false`.
+   * @default `false`
+   */
+  loading?: boolean | undefined
+  /**
    * Element to render with the button's styles and interactions instead of a `button`, such as a
    * link. The button's children become its content; the element's own children are ignored.
    */

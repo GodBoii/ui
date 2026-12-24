@@ -11,7 +11,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Fieldset',
+  title: 'Components/Fields/Fieldset',
   component: Fieldset,
   tags: ['autodocs'],
   render: (args) => (

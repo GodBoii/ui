@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { TableOfContents } from './table-of-contents.js'
 
 const meta = {
-  title: 'Components/TableOfContents',
+  title: 'Components/Navigation/TableOfContents',
   component: TableOfContents,
   tags: ['autodocs'],
   parameters: {

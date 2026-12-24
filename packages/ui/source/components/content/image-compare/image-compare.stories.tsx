@@ -25,7 +25,7 @@ function ControlledExample(): ReactElement {
 }
 
 const meta = {
-  title: 'Components/ImageCompare',
+  title: 'Components/Content/ImageCompare',
   component: ImageCompare,
   tags: ['autodocs'],
   parameters: {

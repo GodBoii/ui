@@ -5,7 +5,7 @@ import { CodeBlock } from './code-block.js'
 import { useHighlightedCode } from './highlighter.js'
 
 const meta = {
-  title: 'Components/CodeBlock',
+  title: 'Components/Content/CodeBlock',
   component: CodeBlock,
   tags: ['autodocs'],
   parameters: {

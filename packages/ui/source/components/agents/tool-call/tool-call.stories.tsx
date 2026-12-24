@@ -12,7 +12,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Tool Call',
+  title: 'Components/Agents/Tool Call',
   component: ToolCall,
   tags: ['autodocs'],
   argTypes: {

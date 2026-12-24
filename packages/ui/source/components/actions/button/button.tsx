@@ -8,6 +8,7 @@ import {
 } from 'react'
 
 import { springInteractive } from '../../../styles/motion.js'
+import { Spinner } from '../../feedback/spinner/index.js'
 
 import { getMotionComponent } from './helpers/motion.js'
 import type { ButtonProps } from './types.js'
@@ -25,6 +26,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     variant = 'primary',
     size = 'medium',
     disabled = false,
+    loading = false,
     render,
     className,
     children,
@@ -37,11 +39,21 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   ref,
 ) {
   const reduceMotion = useReducedMotion()
-  const motionDisabled = disabled || reduceMotion
+  const inactive = disabled || loading
+  const motionDisabled = inactive || reduceMotion
 
   const classes = ['m4x-button', `m4x-button--${variant}`, `m4x-button--${size}`, className]
     .filter(Boolean)
     .join(' ')
+
+  const content = (
+    <>
+      <span aria-hidden="true" className="m4x-button__spinner">
+        {loading ? <Spinner aria-hidden="true" size="small" /> : null}
+      </span>
+      <span className="m4x-button__content">{children}</span>
+    </>
+  )
 
   if (isValidElement(render)) {
     const element = render as ReactElement<{ [key: string]: unknown }>
@@ -61,15 +73,17 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         {...props}
         {...elementProps}
         {...(element.type === 'button' && elementProps.type === undefined ? { type } : {})}
+        {...(loading ? { 'aria-busy': true } : {})}
         // The rendered element keeps its own ref when the button was given none.
         ref={ref ?? (elementProps.ref as typeof ref)}
-        aria-disabled={disabled ? true : (elementProps['aria-disabled'] as boolean | undefined)}
+        aria-disabled={inactive ? true : (elementProps['aria-disabled'] as boolean | undefined)}
+        data-loading={loading ? '' : undefined}
         className={mergedClassName}
         whileHover={motionDisabled ? undefined : whileHover}
         whileTap={motionDisabled ? undefined : whileTap}
         transition={transition ?? springInteractive}
         onClick={(event: MouseEvent) => {
-          if (disabled) {
+          if (inactive) {
             event.preventDefault()
             event.stopPropagation()
 
@@ -80,7 +94,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           handlePropsClick?.(event)
         }}
       >
-        <span className="m4x-button__content">{children}</span>
+        {content}
       </Component>
     )
   }
@@ -90,12 +104,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {...props}
       ref={ref}
       type={type}
-      disabled={disabled}
+      disabled={inactive}
+      {...(loading ? { 'aria-busy': true } : {})}
+      data-loading={loading ? '' : undefined}
       className={classes}
       {...(motionDisabled ? {} : { whileHover, whileTap })}
       transition={transition ?? springInteractive}
     >
-      <span className="m4x-button__content">{children}</span>
+      {content}
     </motion.button>
   )
 })

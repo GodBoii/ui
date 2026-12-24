@@ -12,7 +12,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Checkpoint',
+  title: 'Components/Agents/Checkpoint',
   component: Checkpoint,
   tags: ['autodocs'],
   decorators: [

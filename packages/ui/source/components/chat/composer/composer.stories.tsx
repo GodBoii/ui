@@ -16,7 +16,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Composer',
+  title: 'Components/Chat/Composer',
   component: Composer,
   tags: ['autodocs'],
   argTypes: {

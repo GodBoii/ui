@@ -5,7 +5,7 @@ import { Shortcut } from '../../content/shortcut/shortcut.js'
 import { DropdownMenu } from './dropdown-menu.js'
 
 const meta = {
-  title: 'Components/DropdownMenu',
+  title: 'Components/Overlays/DropdownMenu',
   component: DropdownMenu,
   tags: ['autodocs'],
   parameters: {

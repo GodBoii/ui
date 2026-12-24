@@ -1,0 +1,95 @@
+@layer m4x {
+  .m4x-pin-pad__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--m4x-spacing-4);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+
+  .m4x-pin-pad__display {
+    display: flex;
+    justify-content: center;
+    max-inline-size: 100%;
+  }
+
+  .m4x-pin-pad__slots {
+    display: flex;
+    gap: var(--m4x-spacing-2);
+    max-inline-size: 100%;
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family-mono);
+    user-select: none;
+  }
+
+  .m4x-pin-pad__slot {
+    --_slot-size: var(--m4x-control-size-large);
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 1 var(--_slot-size);
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 0;
+    inline-size: var(--_slot-size);
+    aspect-ratio: 1;
+    border: var(--m4x-border-width) solid var(--m4x-color-input);
+    border-radius: var(--m4x-radius-field);
+    background: var(--m4x-color-input-background);
+    box-shadow: var(--m4x-shadow-sm);
+    font-size: var(--m4x-font-size-lg);
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-pin-pad__slot::before {
+    content: attr(data-char);
+    display: inline-block;
+    opacity: 0;
+    scale: 0.4;
+    translate: 0 25%;
+    transition:
+      opacity var(--m4x-duration-fast) var(--m4x-easing-standard),
+      scale var(--m4x-duration-base) var(--m4x-easing-spring),
+      translate var(--m4x-duration-base) var(--m4x-easing-spring);
+  }
+
+  .m4x-pin-pad__slot[data-filled]::before {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+
+  .m4x-pin-pad[data-disabled] .m4x-pin-pad__slot {
+    border-color: var(--m4x-color-border-disabled);
+    background: var(--m4x-color-disabled);
+    box-shadow: none;
+    color: var(--m4x-color-on-disabled);
+  }
+
+  .m4x-pin-pad__keypad {
+    --_key-size: calc(var(--m4x-control-size-large) + var(--m4x-spacing-1));
+
+    display: grid;
+    grid-template-columns: repeat(3, var(--_key-size));
+    gap: var(--m4x-spacing-2);
+  }
+
+  .m4x-pin-pad .m4x-pin-pad__key {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--_key-size);
+    padding: 0;
+    font-family: var(--m4x-font-family);
+    font-size: var(--m4x-font-size-lg);
+    font-weight: var(--m4x-font-weight-medium);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .m4x-pin-pad__slot::before {
+      transition: none;
+    }
+  }
+}

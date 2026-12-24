@@ -63,7 +63,7 @@ function ControlledExample() {
 }
 
 const meta = {
-  title: 'Components/Carousel',
+  title: 'Components/Content/Carousel',
   component: Carousel,
   tags: ['autodocs'],
   parameters: {

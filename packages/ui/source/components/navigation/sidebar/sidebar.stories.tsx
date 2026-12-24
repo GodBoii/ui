@@ -18,7 +18,7 @@ import { assertDefined } from '../../internal/helpers/assert-defined.js'
 import { Sidebar } from './sidebar.js'
 
 const meta = {
-  title: 'Components/Sidebar',
+  title: 'Components/Navigation/Sidebar',
   component: Sidebar,
   tags: ['autodocs'],
   parameters: {

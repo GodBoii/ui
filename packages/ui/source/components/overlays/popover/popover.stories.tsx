@@ -17,7 +17,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Popover',
+  title: 'Components/Overlays/Popover',
   component: Popover,
   tags: ['autodocs'],
 } satisfies Meta<typeof Popover>

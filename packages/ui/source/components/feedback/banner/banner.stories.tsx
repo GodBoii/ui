@@ -7,7 +7,7 @@ import { Button } from '../../actions/button/index.js'
 import { Banner } from './index.js'
 
 const meta = {
-  title: 'Components/Banner',
+  title: 'Components/Feedback/Banner',
   component: Banner,
   tags: ['autodocs'],
   parameters: {

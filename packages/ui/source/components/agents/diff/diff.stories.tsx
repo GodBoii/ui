@@ -12,7 +12,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Diff',
+  title: 'Components/Agents/Diff',
   component: Diff,
   tags: ['autodocs'],
   decorators: [

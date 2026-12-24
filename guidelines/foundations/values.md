@@ -170,7 +170,7 @@ What a control takes on of the text color while it is pointed at or pressed, and
 | ----------- | ----- |
 | Pointed at  | 5%    |
 | Pressed     | 9%    |
-| Unavailable | 50%   |
+| Unavailable | 70%   |
 
 ## Pictures
 

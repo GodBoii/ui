@@ -26,7 +26,7 @@ const week = [
 ]
 
 const meta = {
-  title: 'Components/CursorCard',
+  title: 'Components/Overlays/CursorCard',
   component: CursorCard,
   tags: ['autodocs'],
   parameters: {

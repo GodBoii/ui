@@ -16,7 +16,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Dialog',
+  title: 'Components/Overlays/Dialog',
   component: Dialog,
   tags: ['autodocs'],
 } satisfies Meta<typeof Dialog>

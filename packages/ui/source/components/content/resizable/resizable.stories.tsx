@@ -31,7 +31,7 @@ function Content({ children }: { children: ReactNode }) {
 }
 
 const meta = {
-  title: 'Components/Resizable',
+  title: 'Components/Content/Resizable',
   component: Resizable,
   tags: ['autodocs'],
   parameters: {

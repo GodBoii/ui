@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Typing',
+  title: 'Components/Chat/Typing',
   component: Typing,
   tags: ['autodocs'],
   argTypes: {

@@ -46,7 +46,7 @@ const pairs: [AnimatedIconComponent, AnimatedIconComponent][] = [
 const row = { display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center' } as const
 
 const meta = {
-  title: 'Foundations/Icon animation',
+  title: 'Icons/Icon animation',
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',

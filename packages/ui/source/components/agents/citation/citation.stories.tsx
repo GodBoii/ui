@@ -12,7 +12,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Citation',
+  title: 'Components/Agents/Citation',
   component: Citation,
   tags: ['autodocs'],
   args: {

@@ -40,7 +40,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Model Picker',
+  title: 'Components/Agents/Model Picker',
   component: ModelPicker,
   tags: ['autodocs'],
   args: { models },

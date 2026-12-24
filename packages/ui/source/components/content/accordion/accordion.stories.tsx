@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Accordion } from './accordion.js'
 
 const meta = {
-  title: 'Components/Accordion',
+  title: 'Components/Content/Accordion',
   component: Accordion,
   tags: ['autodocs'],
   parameters: {

@@ -115,6 +115,10 @@ export interface DragReorderItemProps<TValue> extends Omit<
   dragControls?: ReturnType<typeof useDragControls> | undefined
   /** Whether the item itself starts a pointer drag. Defaults to `true`. */
   dragListener?: boolean | undefined
+  /** Called when a pointer drag of the item starts. */
+  onDragStart?: (() => void) | undefined
+  /** Called when a pointer drag of the item ends. */
+  onDragEnd?: (() => void) | undefined
 }
 
 /** Internal item primitive over Motion's `Reorder.Item`. Tracks dragging and drag constraints. */
@@ -124,6 +128,8 @@ export function DragReorderItem<TValue>({
   children,
   dragControls,
   dragListener,
+  onDragEnd,
+  onDragStart,
   value,
   ...props
 }: DragReorderItemProps<TValue>): ReactNode {
@@ -148,9 +154,11 @@ export function DragReorderItem<TValue>({
       transition={reduceMotion ? { duration: 0 } : springLayout}
       onDragEnd={() => {
         setDragging(false)
+        onDragEnd?.()
       }}
       onDragStart={() => {
         setDragging(true)
+        onDragStart?.()
       }}
     >
       {children}

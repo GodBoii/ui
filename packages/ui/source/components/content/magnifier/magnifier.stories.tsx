@@ -26,7 +26,7 @@ const image = {
 } as const
 
 const meta = {
-  title: 'Components/Magnifier',
+  title: 'Components/Content/Magnifier',
   component: Magnifier,
   tags: ['autodocs'],
   parameters: {

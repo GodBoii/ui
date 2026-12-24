@@ -11,7 +11,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/AvatarGroup',
+  title: 'Components/Content/AvatarGroup',
   component: AvatarGroup,
   tags: ['autodocs'],
   args: {

@@ -15,7 +15,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/ScrollArea',
+  title: 'Components/Content/ScrollArea',
   component: ScrollArea,
   tags: ['autodocs'],
   args: {

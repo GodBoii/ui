@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Split } from './split.js'
 
 const meta = {
-  title: 'Layout/Split',
+  title: 'Components/Layout/Split',
   component: Split,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },

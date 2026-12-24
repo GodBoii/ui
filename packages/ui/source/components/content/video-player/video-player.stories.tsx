@@ -20,7 +20,7 @@ const captions = vtt(
 )
 
 const meta = {
-  title: 'Components/VideoPlayer',
+  title: 'Components/Content/VideoPlayer',
   component: VideoPlayer,
   tags: ['autodocs'],
   parameters: {

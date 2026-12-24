@@ -8,7 +8,7 @@ import { NavigationMenu } from '../navigation-menu/navigation-menu.js'
 import { Header } from './header.js'
 
 const meta = {
-  title: 'Components/Header',
+  title: 'Components/Navigation/Header',
   component: Header,
   tags: ['autodocs'],
   parameters: {

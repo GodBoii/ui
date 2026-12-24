@@ -66,7 +66,7 @@ function WizardExample() {
 }
 
 const meta = {
-  title: 'Components/Stepper',
+  title: 'Components/Navigation/Stepper',
   component: Stepper,
   tags: ['autodocs'],
   parameters: {

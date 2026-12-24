@@ -63,7 +63,7 @@ const items: TreeNode[] = [
 ]
 
 const meta = {
-  title: 'Components/Tree',
+  title: 'Components/Navigation/Tree',
   component: Tree,
   tags: ['autodocs'],
   parameters: {

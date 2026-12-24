@@ -82,7 +82,7 @@ function PaymentDataTable(props: DataTableProps<Payment>): ReactElement {
 }
 
 const meta = {
-  title: 'Components/DataTable',
+  title: 'Components/Content/DataTable',
   component: PaymentDataTable,
   tags: ['autodocs'],
   parameters: {

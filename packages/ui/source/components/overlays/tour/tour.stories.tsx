@@ -48,7 +48,7 @@ function Example(): ReactElement {
 }
 
 const meta = {
-  title: 'Components/Tour',
+  title: 'Components/Overlays/Tour',
   component: Tour,
   tags: ['autodocs'],
   parameters: {

@@ -13,7 +13,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Approval',
+  title: 'Components/Agents/Approval',
   component: Approval,
   tags: ['autodocs'],
   argTypes: {

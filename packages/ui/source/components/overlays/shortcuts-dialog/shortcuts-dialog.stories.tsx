@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ShortcutsDialog } from './shortcuts-dialog.js'
 
 const meta = {
-  title: 'Components/Shortcuts Dialog',
+  title: 'Components/Overlays/Shortcuts Dialog',
   component: ShortcutsDialog,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },
