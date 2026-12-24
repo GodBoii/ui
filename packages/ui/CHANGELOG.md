@@ -1,5 +1,24 @@
 # @dotm4x/ui
 
+## 2.1.0
+
+### Minor Changes
+
+- d0fdbaf: Add a `loading` state to `Button`: it keeps its label, smoothly shows a spinner before it, and blocks presses while an action runs.
+- 995290b: Add `Countdown`, a timer that counts down to a target moment with rolling digits through `NumberFlow`, localized units, sizes, and an `onComplete` callback.
+- 995290b: Add `Dial`, a rotary control for choosing a value in a range with pointer drag, keyboard support, RTL mirroring, formatting, validation, and a hidden form input.
+- 995290b: Add `HoldButton`, a deliberate button that confirms after holding it for a duration, with pointer and keyboard hold, cancel on release or Escape, and reduced motion support.
+- 995290b: Add `Kanban`, a board of columns and cards using `Sortable` for drag and keyboard reordering. Cards and columns can be reordered, cards move between columns, cards support custom content and actions, columns support WIP limits, collapse, search and filtering, optional counts, render virtualization, empty states, drag lifecycle callbacks, and controlled or uncontrolled CRUD helpers with built-in add, edit, and remove controls.
+- 995290b: Add `MeterRing`, the circular counterpart of `Meter`, with sizes, variants, formatted values, and an accessible meter role.
+- 995290b: Add `PinPad`, a numeric keypad with masked or visible digits, localized keys, enter and exit dot animations, and delete keys that remove one digit at a time.
+- 995290b: Extend `Sortable` with a controller ref for `drop()` and the `announce`, `onGrabChange`, `onDragStart`, and `onDragEnd` props, so parent boards can own announcements, keyboard and pointer lifecycle, and release a picked-up item.
+- d37ae7c: Add `SwipeButton`, an action whose handle is dragged across the track to confirm, with click and keyboard alternatives, `normal`, `danger`, and `success` confirmed tones, loading and disabled states, RTL support, and reduced motion.
+
+### Patch Changes
+
+- bf94f3a: Make an icon-only `CopyButton` use the square icon sizes of `Button` instead of the wider text sizes.
+- 995290b: Raise the default `--m4x-opacity-disabled` token from 50% to 70%, so disabled and loading controls using it stay legible in light mode.
+
 ## 2.0.0
 
 ### Major Changes
