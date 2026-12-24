@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 import { Check, Plus, Search, X } from '../../icons/index.js'
 
 const meta = {
-  title: 'Foundations/Icons',
+  title: 'Icons/Icons',
   parameters: {
     layout: 'centered',
     docs: {

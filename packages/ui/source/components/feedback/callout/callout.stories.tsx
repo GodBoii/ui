@@ -7,7 +7,7 @@ import { Button } from '../../actions/button/button.js'
 import { Callout } from './callout.js'
 
 const meta = {
-  title: 'Components/Callout',
+  title: 'Components/Feedback/Callout',
   component: Callout,
   tags: ['autodocs'],
   parameters: {

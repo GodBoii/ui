@@ -12,7 +12,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Trace',
+  title: 'Components/Agents/Trace',
   component: Trace,
   tags: ['autodocs'],
   argTypes: {

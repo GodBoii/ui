@@ -35,7 +35,7 @@ function ClearableSearchExample() {
 }
 
 const meta = {
-  title: 'Components/Input',
+  title: 'Components/Fields/Input',
   component: Input,
   tags: ['autodocs'],
   parameters: {

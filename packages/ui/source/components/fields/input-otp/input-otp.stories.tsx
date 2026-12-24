@@ -36,7 +36,7 @@ function VerifyExample() {
 }
 
 const meta = {
-  title: 'Components/InputOTP',
+  title: 'Components/Fields/InputOTP',
   component: InputOTP,
   tags: ['autodocs'],
   parameters: {

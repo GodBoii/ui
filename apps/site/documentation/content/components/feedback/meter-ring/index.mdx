@@ -1,0 +1,72 @@
+---
+title: MeterRing
+description: A ring that shows how much of a known range an amount takes.
+tags: [gauge, capacity, usage, circular]
+---
+
+## Usage
+
+```tsx
+import { MeterRing } from '@dotm4x/ui'
+
+export function Example() {
+  return <MeterRing showValue label="Storage used" value={62} />
+}
+```
+
+A meter ring shows an amount within a range that you know, such as the storage used or a battery level. It is the circular counterpart of [meter](/documentation/components/meter). For a task that moves towards its end, use [progress](/documentation/components/progress) instead.
+
+## Examples
+
+### Default
+
+Use it for an amount within known limits, with the value in the middle of the ring.
+
+<Demo name="default" />
+
+### Sizes
+
+The size sets the diameter and stroke of the ring.
+
+<Demo name="sizes" />
+
+### Levels
+
+Choose the color by what the amount means, and say it in the label too.
+
+<Demo name="levels" />
+
+### Format
+
+`format` takes the options of `Intl.NumberFormat`. Without it, the number is the percent of the range.
+
+<Demo name="format" />
+
+### Changing value
+
+A new value animates from the previous one.
+
+<Demo name="animated" />
+
+## Parts
+
+### MeterRing
+
+It accepts the attributes of a `div`. `ref` is forwarded to the element with the `meter` role.
+
+<ApiProps of="MeterRing" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+<Callout title="Always give it a label">
+  The label says what the amount is. Write one, or pass `aria-label`.
+</Callout>
+
+- The ring has the `meter` role, with `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and `aria-valuetext`.
+- The value and label are written as text, so the amount does not depend on color alone.
+- Color alone does not say that a level is bad. Say it in words as well.
+- With the reduced motion preference, changes do not animate.

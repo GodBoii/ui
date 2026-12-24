@@ -6,7 +6,7 @@ import { Card } from '../card/index.js'
 import { InfiniteCanvas, useInfiniteCanvas } from './index.js'
 
 const meta = {
-  title: 'Components/InfiniteCanvas',
+  title: 'Components/Content/InfiniteCanvas',
   component: InfiniteCanvas,
   tags: ['autodocs'],
   parameters: {

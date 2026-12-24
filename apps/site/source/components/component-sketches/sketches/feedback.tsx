@@ -1,4 +1,6 @@
-import { B, Btn, C, Col, Lines, Mark, Panel, Row } from '../pieces.tsx'
+import { Fragment } from 'react'
+
+import { B, Btn, C, Col, Lines, Mark, Panel, Row, times } from '../pieces.tsx'
 import type { Sketches } from '../types.ts'
 
 export const feedback: Sketches = {
@@ -24,6 +26,30 @@ export const feedback: Sketches = {
       </Row>
     </Panel>
   ),
+  countdown: () => (
+    <Row gap={5} w={150} style={{ alignItems: 'flex-start' }}>
+      {times(3).map((unit) => (
+        <Fragment key={unit}>
+          {unit > 0 && (
+            <Col gap={4} style={{ paddingBlockStart: 4 }}>
+              <C s={3} ink />
+              <C s={3} ink />
+            </Col>
+          )}
+          <Col gap={5} w={32} style={{ alignItems: 'center' }}>
+            <span className="sketch__roll sketch__roll--tall">
+              <span className={`sketch-count sketch-delay-${String(unit * 2)}`}>
+                <B w={16} h={20} r="xs" ink />
+                <B w={16} h={20} r="xs" />
+                <B w={16} h={20} r="xs" ink />
+              </span>
+            </span>
+            <B w={18} h={4} />
+          </Col>
+        </Fragment>
+      ))}
+    </Row>
+  ),
   empty: () => (
     <Col gap={7} w="auto" style={{ alignItems: 'center' }}>
       <span className="sketch__drop sketch-bob" style={{ inlineSize: 40, blockSize: 34 }} />
@@ -43,6 +69,21 @@ export const feedback: Sketches = {
           <B key={part} h={8} r="xs" ink={on} className={part === 3 ? 'sketch-fill' : ''} />
         ))}
       </Row>
+    </Col>
+  ),
+  'meter-ring': () => (
+    <Col gap={7} w="auto" style={{ alignItems: 'center' }}>
+      <svg className="sketch__meter-ring" viewBox="0 0 44 44">
+        <circle className="sketch__meter-ring-track" cx="22" cy="22" r="16" />
+        <circle
+          className="sketch__meter-ring-arc sketch-meter-ring"
+          cx="22"
+          cy="22"
+          r="16"
+          pathLength={100}
+        />
+      </svg>
+      <B w={42} ink />
     </Col>
   ),
   progress: () => (

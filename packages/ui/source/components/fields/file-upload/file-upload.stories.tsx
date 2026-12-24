@@ -9,7 +9,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/FileUpload',
+  title: 'Components/Fields/FileUpload',
   component: FileUpload,
   tags: ['autodocs'],
   argTypes: {

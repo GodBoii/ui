@@ -1,0 +1,45 @@
+@layer m4x {
+  .m4x-hold-button {
+    --_duration: var(--m4x-duration-slow);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+  }
+
+  /* @private */
+  .m4x-hold-button__progress {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, currentColor calc(var(--m4x-opacity-pressed) * 2), transparent);
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  /* @private */
+  .m4x-hold-button:dir(rtl) .m4x-hold-button__progress {
+    transform-origin: right;
+  }
+
+  /* @private */
+  .m4x-hold-button[data-holding] .m4x-hold-button__progress {
+    animation: m4x-hold-button-progress var(--_duration) linear forwards;
+  }
+
+  @keyframes m4x-hold-button-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* @private */
+    .m4x-hold-button[data-holding] .m4x-hold-button__progress {
+      animation-timing-function: steps(4, end);
+    }
+  }
+}

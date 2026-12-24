@@ -52,7 +52,7 @@ function ControlledExample() {
 }
 
 const meta = {
-  title: 'Components/HoverCard',
+  title: 'Components/Overlays/HoverCard',
   component: HoverCard,
   tags: ['autodocs'],
   parameters: {

@@ -14,7 +14,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Terminal Output',
+  title: 'Components/Agents/Terminal Output',
   component: TerminalOutput,
   tags: ['autodocs'],
   argTypes: {

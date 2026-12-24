@@ -1,0 +1,67 @@
+---
+title: Countdown
+description: Shows the time remaining until a target moment, ticking each second.
+tags: [timer, countdown, deadline]
+---
+
+## Usage
+
+```tsx
+import { Countdown } from '@dotm4x/ui'
+
+export function Example() {
+  return <Countdown to={new Date('2027-01-01T00:00:00Z')} label="Offer ends in" />
+}
+```
+
+Use a countdown for a deadline people are waiting for, such as an offer ending, a code expiring, or when a resend becomes available. It counts down to `to`, stops at zero, and calls `onComplete` once. For a wait of unknown length, use [Progress](/documentation/components/progress) or [Spinner](/documentation/components/spinner).
+
+## Examples
+
+### Default
+
+Pass the target moment as a `Date` or a timestamp in milliseconds. The countdown ticks each second and shows hours, minutes, and seconds; the digits roll to their next value like [Number flow](/documentation/components/number-flow).
+
+<Demo name="default" />
+
+### Sizes
+
+`size` makes the countdown small, medium, or large.
+
+<Demo name="sizes" />
+
+### Days
+
+Set `showDays` to add a days unit. Without it, hours count the whole remaining time, so two days read as 48 hours.
+
+<Demo name="withDays" />
+
+### Completed
+
+A target in the past shows zero, and no timer keeps running.
+
+<Demo name="completed" />
+
+## Parts
+
+### Countdown
+
+Renders a `<div>` with the `timer` role and forwards its ref. It accepts the attributes of a `<div>`, except `children` and `role`. The table lists the props `Countdown` adds.
+
+<ApiProps of="Countdown" />
+
+## Types
+
+<ApiTypes />
+
+## Accessibility
+
+<Callout title="Name what is counting down">
+  A visible `label` names the countdown. Without one, pass `aria-label` or `aria-labelledby`; the
+  default name is "Time remaining".
+</Callout>
+
+- The element has the `timer` role and does not announce every second, so people can read it when it suits them.
+- Units have visible labels, so the remaining time does not depend on the format or color alone.
+- When the target is reached, the values show zero and the timer stops. Use `onComplete` for a side effect, not as the only signal that time ran out.
+- The digits roll to their next value like Number flow. With the reduced motion preference, changes happen without rolling.

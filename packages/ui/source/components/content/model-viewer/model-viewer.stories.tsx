@@ -7,7 +7,7 @@ const shoe =
   'https://modelviewer.dev/shared-assets/models/glTF-Sample-Assets/Models/MaterialsVariantsShoe/glTF-Binary/MaterialsVariantsShoe.glb'
 
 const meta = {
-  title: 'Components/ModelViewer',
+  title: 'Components/Content/ModelViewer',
   component: ModelViewer,
   tags: ['autodocs'],
   parameters: {

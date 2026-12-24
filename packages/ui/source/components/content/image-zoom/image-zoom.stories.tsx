@@ -55,7 +55,7 @@ function ControlledExample() {
 }
 
 const meta = {
-  title: 'Components/ImageZoom',
+  title: 'Components/Content/ImageZoom',
   component: ImageZoom,
   tags: ['autodocs'],
   parameters: {

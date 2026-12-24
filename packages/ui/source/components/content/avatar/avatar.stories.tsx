@@ -7,7 +7,7 @@ import { Avatar } from './avatar.js'
 const avatarSizes = ['small', 'medium', 'large', 'extra-large'] as const
 
 const meta = {
-  title: 'Components/Avatar',
+  title: 'Components/Content/Avatar',
   component: Avatar,
   tags: ['autodocs'],
   parameters: {

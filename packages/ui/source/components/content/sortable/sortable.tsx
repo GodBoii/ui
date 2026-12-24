@@ -1,11 +1,15 @@
 import type { MotionStyle } from 'motion/react'
 import {
   createContext,
+  type ForwardedRef,
+  forwardRef,
   type HTMLAttributes,
   type ReactElement,
   type ReactNode,
+  type Ref,
   type RefObject,
   useContext,
+  useImperativeHandle,
   useLayoutEffect,
   useRef,
   useState,
@@ -33,6 +37,12 @@ import './sortable.css'
 /** Axis along which the items are ordered. */
 export type SortableOrientation = 'horizontal' | 'vertical'
 
+/** Imperative controls for a `Sortable` list. */
+export interface SortableController {
+  /** Releases the item picked up by keyboard or assistive technology. */
+  drop: () => void
+}
+
 type NativeListProps = Omit<
   HTMLAttributes<HTMLUListElement>,
   | 'children'
@@ -54,10 +64,28 @@ export type SortableProps<TValue> = NativeListProps & {
   /** The items, in their order. Each one must be different from the others. */
   value: readonly TValue[]
   /**
+   * Announces picking up, moving, dropping, and cancelling in a live region. Turn it off when
+   * a parent announces for a group of lists.
+   * @default `true`
+   */
+  announce?: boolean | undefined
+  /**
    * Keeps the order as it is.
    * @default `false`
    */
   disabled?: boolean | undefined
+  /**
+   * Called with the value of the item when a pointer drag starts.
+   */
+  onDragStart?: ((value: TValue) => void) | undefined
+  /**
+   * Called with the value of the item when a pointer drag ends.
+   */
+  onDragEnd?: ((value: TValue) => void) | undefined
+  /**
+   * Called when an item is picked up or released, with its value or `null`.
+   */
+  onGrabChange?: ((value: TValue | null) => void) | undefined
   /**
    * Axis of the list. Defaults to `vertical`.
    * @default `'vertical'`
@@ -90,6 +118,8 @@ interface SortableState {
   grabbed: unknown
   orientation: SortableOrientation
   drop: () => void
+  dragEnd: (value: unknown) => void
+  dragStart: (value: unknown) => void
   grab: (value: unknown, label: string) => void
   keyDown: (key: string, value: unknown, label: string) => boolean
   moving: { current: boolean }
@@ -99,15 +129,22 @@ const SortableContext = createContext<SortableState | null>(null)
 
 const nothing = Symbol('nothing')
 
-function SortableRoot<TValue>({
-  children,
-  className,
-  disabled = false,
-  onValueChange,
-  orientation = 'vertical',
-  value,
-  ...props
-}: SortableProps<TValue>): ReactElement {
+function SortableRoot<TValue>(
+  {
+    announce = true,
+    children,
+    className,
+    disabled = false,
+    onDragEnd,
+    onDragStart,
+    onGrabChange,
+    onValueChange,
+    orientation = 'vertical',
+    value,
+    ...props
+  }: SortableProps<TValue>,
+  ref: ForwardedRef<SortableController>,
+): ReactElement {
   const text = useMessages(messages)
 
   const [grabbed, setGrabbed] = useState<unknown>(nothing)
@@ -115,6 +152,12 @@ function SortableRoot<TValue>({
   const bounds = useRef<HTMLElement | null>(null)
   const before = useRef<readonly TValue[]>(value)
   const moving = useRef(false)
+  const dragEndRef = useRef(onDragEnd)
+  dragEndRef.current = onDragEnd
+  const dragStartRef = useRef(onDragStart)
+  dragStartRef.current = onDragStart
+  const grabChangeRef = useRef(onGrabChange)
+  grabChangeRef.current = onGrabChange
 
   function place(order: readonly TValue[], item: unknown): string {
     return text.place(order.indexOf(item as TValue) + 1, order.length)
@@ -125,21 +168,38 @@ function SortableRoot<TValue>({
     onValueChange(next)
   }
 
+  function notifyGrab(next: unknown): void {
+    setGrabbed(next)
+    grabChangeRef.current?.(next === nothing ? null : (next as TValue))
+  }
+
+  function tell(message: string): void {
+    if (announce) {
+      setAnnouncement(message)
+    }
+  }
+
   const context: SortableState = {
     bounds,
     disabled,
     grabbed: disabled ? nothing : grabbed,
     orientation,
     moving,
+    dragEnd(item) {
+      dragEndRef.current?.(item as TValue)
+    },
+    dragStart(item) {
+      dragStartRef.current?.(item as TValue)
+    },
     grab(item, label) {
       before.current = value
-      setGrabbed(item)
-      setAnnouncement(text.pickedUp(label, place(value, item)))
+      notifyGrab(item)
+      tell(text.pickedUp(label, place(value, item)))
     },
     drop() {
       if (grabbed !== nothing) {
-        setGrabbed(nothing)
-        setAnnouncement(text.dropped)
+        notifyGrab(nothing)
+        tell(text.dropped)
       }
     },
     keyDown(key, item, label) {
@@ -148,9 +208,9 @@ function SortableRoot<TValue>({
       }
 
       if (key === 'Escape') {
-        setGrabbed(nothing)
-        setAnnouncement(text.cancelled(label, place(before.current, item)))
+        tell(text.cancelled(label, place(before.current, item)))
         move([...before.current])
+        notifyGrab(nothing)
 
         return true
       }
@@ -170,13 +230,23 @@ function SortableRoot<TValue>({
 
       if (target !== from && target >= 0 && target < value.length) {
         const next = reorderValues(value, item as TValue, target)
-        setAnnouncement(text.moved(label, place(next, item)))
+        tell(text.moved(label, place(next, item)))
         move(next)
       }
 
       return true
     },
   }
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      drop: () => {
+        context.drop()
+      },
+    }),
+    [context],
+  )
 
   return (
     <SortableContext.Provider value={context}>
@@ -191,9 +261,11 @@ function SortableRoot<TValue>({
       >
         {children}
       </DragReorderGroup>
-      <span aria-live="assertive" className="m4x-visually-hidden" role="status">
-        {announcement}
-      </span>
+      {announce && (
+        <span aria-live="assertive" className="m4x-visually-hidden" role="status">
+          {announcement}
+        </span>
+      )}
     </SortableContext.Provider>
   )
 }
@@ -228,6 +300,12 @@ function SortableItem<TValue>({
       className={classNames('m4x-sortable__item', className)}
       dragControls={controls}
       dragListener={false}
+      onDragEnd={() => {
+        context.dragEnd(value)
+      }}
+      onDragStart={() => {
+        context.dragStart(value)
+      }}
       value={value}
     >
       <button
@@ -276,16 +354,25 @@ function SortableItem<TValue>({
   )
 }
 
-type SortableRootComponent = typeof SortableRoot
+type SortableRootComponent = <TValue>(
+  props: SortableProps<TValue> & { ref?: Ref<SortableController> },
+) => ReactElement
 
 /** The list and its item. */
-export interface SortableComponent extends SortableRootComponent {
+export interface SortableItemComponent {
   Item: typeof SortableItem
 }
+
+/** The list and its item. */
+export type SortableComponent = SortableRootComponent & SortableItemComponent
 
 /**
  * A list that people put in order. Each item has a handle: they drag it, or press Space on it, move
  * the item with the arrow keys, and press Space again. Escape puts it back. It is built on the
  * library's internal reorder drag primitive.
  */
-export const Sortable: SortableComponent = Object.assign(SortableRoot, { Item: SortableItem })
+const SortableRootWithRef = forwardRef(SortableRoot) as SortableRootComponent
+
+export const Sortable: SortableComponent = Object.assign(SortableRootWithRef, {
+  Item: SortableItem,
+})

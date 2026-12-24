@@ -17,7 +17,7 @@ function ControlledExample(): ReactElement {
 }
 
 const meta = {
-  title: 'Components/TagsInput',
+  title: 'Components/Fields/TagsInput',
   component: TagsInput,
   tags: ['autodocs'],
   parameters: {

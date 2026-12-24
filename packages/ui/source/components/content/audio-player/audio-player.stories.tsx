@@ -7,7 +7,7 @@ const artwork =
   'https://image.mux.com/BV3YZtogl89mg9VcNBhhnHm02Y34zI1nlMuMQfAbl3dM/thumbnail.webp?time=20&width=160&height=160&fit_mode=smartcrop'
 
 const meta = {
-  title: 'Components/AudioPlayer',
+  title: 'Components/Content/AudioPlayer',
   component: AudioPlayer,
   tags: ['autodocs'],
   parameters: {

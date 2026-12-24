@@ -21,6 +21,7 @@ import { prefersRtl, usePointerDrag } from '../../internal/primitives/drag/index
 
 import type { SwipeButtonProps } from './types.js'
 
+import '../../internal/styles/mirrored.css'
 import './swipe-button.css'
 
 export type { SwipeButtonProps, SwipeButtonSize, SwipeButtonTone } from './types.js'
@@ -68,6 +69,7 @@ export const SwipeButton = forwardRef<HTMLDivElement, SwipeButtonProps>(function
   const trackRef = useRef<HTMLDivElement | null>(null)
   const handleRef = useRef<HTMLButtonElement | null>(null)
   const resetTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const onConfirmRef = useRef(onConfirm)
   const drag = usePointerDrag()
   const [activated, setActivated] = useState(false)
   const inactive = disabled || loading || activated
@@ -79,6 +81,7 @@ export const SwipeButton = forwardRef<HTMLDivElement, SwipeButtonProps>(function
 
   progressRef.current = progress
   loadingRef.current = loading
+  onConfirmRef.current = onConfirm
 
   const setProgress = useCallback((next: number) => {
     progressRef.current = next
@@ -111,7 +114,7 @@ export const SwipeButton = forwardRef<HTMLDivElement, SwipeButtonProps>(function
     setDragging(false)
     setProgress(1)
     setActivated(true)
-    onConfirm?.()
+    onConfirmRef.current?.()
 
     // The confirmed state holds for a moment, or until a loading state takes over.
     clearTimeout(resetTimerRef.current)
@@ -121,7 +124,7 @@ export const SwipeButton = forwardRef<HTMLDivElement, SwipeButtonProps>(function
         setProgress(0)
       }
     }, SUCCESS_TIMEOUT)
-  }, [onConfirm, setProgress])
+  }, [setProgress])
 
   function handlePointerDown(event: PointerEvent<HTMLButtonElement>) {
     if (inactive || event.button !== 0 || !event.isPrimary) {
@@ -191,7 +194,7 @@ export const SwipeButton = forwardRef<HTMLDivElement, SwipeButtonProps>(function
     '--_progress': String(progress),
   }
 
-  let handleContent = icon ?? <ChevronRight aria-hidden="true" />
+  let handleContent = icon ?? <ChevronRight aria-hidden="true" className="m4x-mirrored" />
 
   if (loading) {
     handleContent = <Spinner aria-hidden="true" size="medium" />

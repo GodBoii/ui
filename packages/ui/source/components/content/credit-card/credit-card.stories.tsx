@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CreditCard } from './index.js'
 
 const meta = {
-  title: 'Components/Credit Card',
+  title: 'Components/Content/Credit Card',
   component: CreditCard,
   tags: ['autodocs'],
   parameters: {

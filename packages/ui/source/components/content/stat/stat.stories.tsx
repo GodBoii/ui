@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Stat } from './index.js'
 
 const meta = {
-  title: 'Components/Stat',
+  title: 'Components/Content/Stat',
   component: Stat,
   tags: ['autodocs'],
   parameters: {

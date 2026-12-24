@@ -6,7 +6,7 @@ import { ChevronDown, Minus, Plus } from '../../../icons/index.js'
 import { Collapsible } from './collapsible.js'
 
 const meta = {
-  title: 'Components/Collapsible',
+  title: 'Components/Content/Collapsible',
   component: Collapsible,
   tags: ['autodocs'],
   parameters: {

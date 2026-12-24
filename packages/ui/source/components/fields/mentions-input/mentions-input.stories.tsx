@@ -115,7 +115,7 @@ function RemoteExample() {
 }
 
 const meta = {
-  title: 'Components/MentionsInput',
+  title: 'Components/Fields/MentionsInput',
   component: MentionsInput,
   tags: ['autodocs'],
   parameters: {

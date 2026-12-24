@@ -6,7 +6,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Skeleton',
+  title: 'Components/Feedback/Skeleton',
   component: Skeleton,
   tags: ['autodocs'],
   args: {

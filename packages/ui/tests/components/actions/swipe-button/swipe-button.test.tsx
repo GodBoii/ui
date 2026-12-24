@@ -43,6 +43,7 @@ describe('SwipeButton', () => {
     expect(track).toHaveAttribute('data-tone', 'normal')
     expect(handle).toHaveAttribute('type', 'button')
     expect(handle).not.toHaveAttribute('aria-busy')
+    expect(handle.querySelector('.m4x-mirrored')).toBeInTheDocument()
     expect(container.querySelector('.m4x-swipe-button__fill')).toBeNull()
   })
 

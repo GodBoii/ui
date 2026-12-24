@@ -14,7 +14,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Empty',
+  title: 'Components/Feedback/Empty',
   component: Empty,
   tags: ['autodocs'],
   argTypes: {

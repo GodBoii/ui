@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SkipLink } from './skip-link.js'
 
 const meta = {
-  title: 'Components/Skip Link',
+  title: 'Components/Navigation/Skip Link',
   component: SkipLink,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },

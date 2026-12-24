@@ -15,7 +15,7 @@ function ControlledExample() {
 }
 
 const meta = {
-  title: 'Components/Rating',
+  title: 'Components/Selection/Rating',
   component: Rating,
   tags: ['autodocs'],
   parameters: {

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ColorPicker } from './index.js'
 
 const meta = {
-  title: 'Components/ColorPicker',
+  title: 'Components/Fields/ColorPicker',
   component: ColorPicker,
   tags: ['autodocs'],
   parameters: {

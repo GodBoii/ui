@@ -42,7 +42,7 @@ function Preview(args: RichTextEditorProps): ReactElement {
 }
 
 const meta = {
-  title: 'Components/RichTextEditor',
+  title: 'Components/Fields/RichTextEditor',
   component: RichTextEditor,
   tags: ['autodocs'],
   parameters: {

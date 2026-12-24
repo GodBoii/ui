@@ -8,7 +8,7 @@ const logo = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3
 const link = 'https://github.com/dotm4x/ui'
 
 const meta = {
-  title: 'Components/QRCode',
+  title: 'Components/Content/QRCode',
   component: QRCode,
   tags: ['autodocs'],
   parameters: {

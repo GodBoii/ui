@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { SwipeButton } from './swipe-button.js'
 
 const meta = {
-  title: 'Components/SwipeButton',
+  title: 'Components/Actions/SwipeButton',
   component: SwipeButton,
   tags: ['autodocs'],
   parameters: {
@@ -62,7 +62,7 @@ export const Default: StoryCase = {
     docs: {
       description: {
         story:
-          'Drag the handle past the threshold, or click it or press Enter, to confirm. The handle expands with the success color and a check, then returns.',
+          'Drag the handle past the threshold, or click it or press Enter, to confirm. The handle expands with the confirmed color and a check, then returns.',
       },
     },
   },

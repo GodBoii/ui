@@ -6,7 +6,7 @@ import { Bell, Home, Play, Plus, Search, UserRound } from '../../../icons/index.
 import { BottomNavigation } from './index.js'
 
 const meta = {
-  title: 'Components/BottomNavigation',
+  title: 'Components/Navigation/BottomNavigation',
   component: BottomNavigation,
   tags: ['autodocs'],
   parameters: {

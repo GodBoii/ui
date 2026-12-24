@@ -259,6 +259,36 @@ export const fields: Sketches = {
       <Typed w={60} />
     </Field>
   ),
+  'pin-pad': () => (
+    <Col gap={8} w={104}>
+      <Row gap={4} w="auto">
+        {times(4).map((slot) => (
+          <span key={slot} className="sketch__slot" style={{ inlineSize: 19, blockSize: 22 }}>
+            {slot < 3 && (
+              <C
+                s={6}
+                ink
+                className={
+                  slot === 0 ? 'sketch-digit' : `sketch-digit sketch-delay-${String(slot * 3)}`
+                }
+              />
+            )}
+          </span>
+        ))}
+      </Row>
+      <span className="sketch__grid" style={{ '--_columns': 3 } as object}>
+        {times(12).map((key) => (
+          <B
+            key={key}
+            w={22}
+            h={15}
+            r="xs"
+            className={`sketch-press sketch-delay-${String((key % 4) + 1)}`}
+          />
+        ))}
+      </span>
+    </Col>
+  ),
   'rich-text-editor': () => (
     <Panel w={150}>
       <Row gap={4}>

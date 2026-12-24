@@ -231,6 +231,35 @@
     inset-inline-start: calc(55% - 7px);
   }
 
+  .sketch__dial {
+    inline-size: 52px;
+    block-size: 52px;
+    overflow: visible;
+  }
+
+  .sketch__dial-track,
+  .sketch__dial-range {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .sketch__dial-track {
+    stroke: var(--_soft);
+  }
+
+  .sketch__dial-range {
+    stroke: var(--_ink);
+    stroke-dasharray: 100;
+    stroke-dashoffset: 65;
+  }
+
+  .sketch__dial-knob {
+    fill: var(--_ink);
+    transform-origin: 24px 24px;
+    rotate: -45deg;
+  }
+
   .sketch__tile {
     display: grid;
     place-items: center;
@@ -383,6 +412,59 @@
     border: 1px solid var(--_line);
     border-radius: var(--m4x-radius-sm);
     background: var(--_ground);
+  }
+
+  .sketch__meter-ring {
+    inline-size: 44px;
+    block-size: 44px;
+    fill: none;
+    stroke-width: 4;
+  }
+
+  .sketch__meter-ring-track {
+    stroke: var(--_soft);
+  }
+
+  .sketch__meter-ring-arc {
+    stroke: var(--_ink);
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 70;
+    transform: rotate(-90deg);
+    transform-origin: center;
+  }
+
+  .sketch-hold-button {
+    position: relative;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    inline-size: 104px;
+    block-size: 24px;
+    overflow: hidden;
+    border-radius: var(--m4x-radius-sm);
+    background: var(--_soft);
+  }
+
+  .sketch-hold-button__fill {
+    position: absolute;
+    inset: 0;
+    background: var(--_ink);
+    opacity: 0.2;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .sketch .sketch-hold-button__label {
+    position: relative;
+    z-index: 1;
+    background: var(--_ground);
+  }
+
+  .sketch-kanban-card {
+    position: absolute;
+    inset-block-start: 27px;
+    inset-inline-start: 9px;
   }
 
   .sketch__roll {
@@ -1138,6 +1220,14 @@
       animation: sketch-knob 2.2s ease-in-out infinite;
     }
 
+    .sketch-dial-range {
+      animation: sketch-dial-range 2.2s ease-in-out infinite;
+    }
+
+    .sketch-dial-knob {
+      animation: sketch-dial-knob 2.2s ease-in-out infinite;
+    }
+
     .sketch-type {
       animation: sketch-type 2.2s steps(9) infinite;
     }
@@ -1208,6 +1298,18 @@
 
     .sketch-progress {
       animation: sketch-progress 2.4s linear infinite;
+    }
+
+    .sketch-meter-ring {
+      animation: sketch-meter-ring 2.4s ease-in-out infinite;
+    }
+
+    .sketch-hold-button__fill {
+      animation: sketch-hold-progress 2.4s ease-in-out infinite;
+    }
+
+    .sketch-kanban-card {
+      animation: sketch-kanban-card 2.6s ease-in-out infinite;
     }
 
     .sketch-turn {
@@ -1589,6 +1691,18 @@
     }
   }
 
+  @keyframes sketch-dial-range {
+    50% {
+      stroke-dashoffset: 25;
+    }
+  }
+
+  @keyframes sketch-dial-knob {
+    50% {
+      rotate: 45deg;
+    }
+  }
+
   @keyframes sketch-type {
     30% {
       inline-size: 0;
@@ -1720,6 +1834,32 @@
 
     75% {
       inline-size: 10%;
+    }
+  }
+
+  @keyframes sketch-meter-ring {
+    40%,
+    65% {
+      stroke-dashoffset: 20;
+    }
+  }
+
+  @keyframes sketch-hold-progress {
+    0%,
+    100% {
+      transform: scaleX(0);
+    }
+
+    55%,
+    80% {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes sketch-kanban-card {
+    35%,
+    65% {
+      translate: 78px 32px;
     }
   }
 

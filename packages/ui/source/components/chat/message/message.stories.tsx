@@ -18,7 +18,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Message',
+  title: 'Components/Chat/Message',
   component: Message,
   tags: ['autodocs'],
   argTypes: {

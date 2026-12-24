@@ -1,0 +1,152 @@
+---
+title: Kanban
+description: A board of columns with cards that move within and between columns.
+tags: [board, drag and drop, workflow, planning]
+---
+
+## Usage
+
+```tsx
+import { Kanban, moveKanbanCard, moveKanbanColumn, type KanbanColumn } from '@dotm4x/ui'
+import { useState } from 'react'
+
+const initialColumns: KanbanColumn[] = [
+  {
+    id: 'todo',
+    title: 'To do',
+    cards: [
+      { id: 'brief', title: 'Write the brief', description: 'Goals and scope.' },
+      { id: 'research', title: 'Review the research' },
+    ],
+  },
+  {
+    id: 'done',
+    title: 'Done',
+    cards: [],
+  },
+]
+
+export function Example() {
+  const [columns, setColumns] = useState(initialColumns)
+
+  return (
+    <Kanban
+      aria-label="Project board"
+      columns={columns}
+      onColumnMove={(move) => {
+        setColumns((current) => moveKanbanColumn(current, move))
+      }}
+      onMove={(move) => {
+        setColumns((current) => moveKanbanCard(current, move))
+      }}
+    />
+  )
+}
+```
+
+A kanban board shows work in columns, such as stages of a project or a workflow. Each column is a `Sortable` list, so people drag a card by its handle to reorder it within a column or move it to another column. The columns are a horizontal `Sortable` list too: drag a column by its handle in the header, or pick it up with the keyboard and move it.
+
+Each column and card needs a unique `id`. Pass `columns` with `onMove` and `onColumnMove` to keep the board controlled and update it with the helpers, or pass `defaultColumns` to let the board keep its own state, including column order. A controlled board without `onMove` keeps cards in place, one without `onColumnMove` keeps columns in place, and `disabled` keeps everything in place.
+
+## Cards, limits, and drag callbacks
+
+- `renderCard` replaces the card content with badges, metadata, or actions. Buttons inside the content do not start a drag; only the card handle does.
+- `limit` on a column is its WIP maximum. `moveKanbanCard` and `addKanbanCard` refuse changes that would exceed it, `canMove` can veto a move before it is applied on both controlled and uncontrolled boards, and a full column's count shows `current / limit`.
+- `onMoveStart` and `onMoveEnd` report the beginning and end of a card or column drag, including cancelled drags. The board announces moves and cancellations in one polite live region.
+- `searchable` shows a search field that filters cards by title. `filter` narrows the cards with your own predicate. While either is active, card and column movement is read-only; counts show the matching cards unless the column has a limit.
+- `collapsible` adds a toggle to each column header. Use `defaultCollapsedColumns` for uncontrolled collapse state, or `collapsedColumns` with `onCollapsedColumnsChange` for controlled state. A collapsed column stays out of drops and is skipped when moving a card across columns with the keyboard.
+- `showCount` can hide the count. `virtualize` applies CSS `content-visibility` to cards to defer off-screen rendering while keeping every card in the DOM for drag and keyboard use.
+- `emptyState`, `noResultsState`, and `columnEmptyState` replace the default board empty state, search no-results state, and empty-column placeholder.
+
+## Data helpers
+
+The package exports pure, immutable helpers for board state:
+
+- `moveKanbanCard(columns, move, canMove?)` moves a card and respects limits.
+- `moveKanbanColumn(columns, move)` moves a column.
+- `addKanbanCard(columns, columnId, card, index?)`, `updateKanbanCard(columns, cardId, changes)`, and `removeKanbanCard(columns, cardId)`.
+- `addKanbanColumn(columns, column, index?)`, `updateKanbanColumn(columns, columnId, changes)`, and `removeKanbanColumn(columns, columnId)`.
+
+No-op and invalid operations return the same columns array. Use these with your own dialogs, or pass `onAddCard`, `onEditCard`, `onRemoveCard`, `onAddColumn`, `onEditColumn`, and `onRemoveColumn` to show built-in controls that call your handlers.
+
+## Examples
+
+### Default
+
+Drag a card or column by its handle, or focus a handle and move it with the keyboard.
+
+<Demo name="default" />
+
+### Empty column
+
+An empty column still accepts a card. Drag one over the column header or the space below it.
+
+<Demo name="emptyColumn" />
+
+### Move callback
+
+`onMove` receives the card id, source column id, destination column id, and destination index.
+
+<Demo name="callback" />
+
+### Disabled
+
+`disabled` keeps every card and column in place and disables their handles.
+
+<Demo name="disabled" />
+
+### Rich cards
+
+`renderCard` replaces the default card content. Buttons inside it stay independent from the drag handle.
+
+<Demo name="richCards" />
+
+### Editable board
+
+The optional add, edit, and remove callbacks show controls that work with the exported data helpers.
+
+<Demo name="editable" />
+
+### Search, limits, and collapsed columns
+
+Search by card title, collapse columns, reorder columns, and see a full column refuse more cards.
+
+<Demo name="searchColumns" />
+
+## Parts
+
+### Kanban
+
+Renders a group of labelled card lists. It forwards its ref and the attributes of a `div`. Give it an `aria-label` that says what the board holds.
+
+<ApiProps of="Kanban" />
+
+## Types
+
+<ApiTypes />
+
+## Keyboard
+
+| Key               | Action                                                                            |
+| ----------------- | --------------------------------------------------------------------------------- |
+| Space, Enter      | Pick up or drop the focused card or column                                        |
+| Arrow up, down    | Reorder the picked card within its column                                         |
+| Arrow left, right | Move the picked card to the previous or next column, or reorder the picked column |
+| Home, End         | Move the picked card or column to the start or end of its list                    |
+| Escape            | Put the picked card or column back where it was                                   |
+
+Horizontal arrows follow the reading direction, so they mirror in right-to-left layouts. Collapsed columns are skipped when moving a picked card to another column.
+
+## Accessibility
+
+<Callout title="Name the board">
+  Give the board an `aria-label`, so people know which workflow the columns belong to.
+</Callout>
+
+- Every column is a list labelled by its heading, and every card is an item in that list. Columns themselves form a labelled list with a reorder handle in each header.
+- Space or Enter on a card handle picks its card up. Up and Down reorder it within the column, Home and End take it to the ends, and Space or Enter drops it. Escape restores the order it had before it was picked up.
+- While a card is picked up, Left and Right move it to the previous or next column, mirrored in right-to-left layouts. A column handle uses Left and Right to reorder columns. Moves are announced by the board and focus follows the card.
+- The board has one polite live region. It announces picking up, moving, reordering, dropping, and cancelling in one place, including moves between columns. The text is translated with the rest of the library.
+- While dragging over another column, that column is outlined and a line shows the drop position. Under reduced motion, transitions are removed while the target remains visible.
+- Collapsed columns expose `aria-expanded` and control their card region. Search has an accessible name, and filters keep the board in a read-only state so the visible order never diverges from the data.
+- Disabled boards keep cards and columns readable and disable every reorder handle and mutation control.

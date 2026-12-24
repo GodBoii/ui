@@ -15,7 +15,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Combobox',
+  title: 'Components/Fields/Combobox',
   component: Combobox,
   tags: ['autodocs'],
 } satisfies Meta<typeof Combobox>

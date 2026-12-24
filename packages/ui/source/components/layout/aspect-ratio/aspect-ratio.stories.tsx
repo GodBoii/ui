@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { AspectRatio } from './aspect-ratio.js'
 
 const meta = {
-  title: 'Layout/AspectRatio',
+  title: 'Components/Layout/AspectRatio',
   component: AspectRatio,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },

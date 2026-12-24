@@ -11,7 +11,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Sheet',
+  title: 'Components/Overlays/Sheet',
   component: Sheet,
   tags: ['autodocs'],
 } satisfies Meta<typeof Sheet>

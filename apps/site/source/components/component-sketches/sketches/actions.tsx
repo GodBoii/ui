@@ -19,6 +19,12 @@ export const actions: Sketches = {
       </Row>
     </Panel>
   ),
+  'hold-button': () => (
+    <span className="sketch-hold-button">
+      <span className="sketch-hold-button__fill" />
+      <B w={36} h={5} className="sketch-hold-button__label" />
+    </span>
+  ),
   toolbar: () => (
     <Panel w="auto">
       <Row gap={6}>

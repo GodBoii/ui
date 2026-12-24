@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Sticky } from './sticky.js'
 
 const meta = {
-  title: 'Layout/Sticky',
+  title: 'Components/Layout/Sticky',
   component: Sticky,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },

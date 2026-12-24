@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { CheckboxGroup } from './checkbox-group.js'
 
 const meta = {
-  title: 'Components/CheckboxGroup',
+  title: 'Components/Selection/CheckboxGroup',
   component: CheckboxGroup,
   tags: ['autodocs'],
   parameters: {

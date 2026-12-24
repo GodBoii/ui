@@ -10,7 +10,7 @@ import { Input } from '../input/input.js'
 import { ControlGroup } from './control-group.js'
 
 const meta = {
-  title: 'Components/ControlGroup',
+  title: 'Components/Fields/ControlGroup',
   component: ControlGroup,
   tags: ['autodocs'],
   parameters: {

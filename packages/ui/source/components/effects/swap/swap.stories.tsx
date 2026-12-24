@@ -6,7 +6,7 @@ import { Button } from '../../actions/button/button.js'
 import { Swap } from './swap.js'
 
 const meta = {
-  title: 'Components/Swap',
+  title: 'Components/Effects/Swap',
   component: Swap,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },

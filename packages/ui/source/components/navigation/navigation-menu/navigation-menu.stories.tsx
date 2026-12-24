@@ -6,7 +6,7 @@ import { Button } from '../../actions/button/button.js'
 import { NavigationMenu } from './navigation-menu.js'
 
 const meta = {
-  title: 'Components/NavigationMenu',
+  title: 'Components/Navigation/NavigationMenu',
   component: NavigationMenu,
   tags: ['autodocs'],
   parameters: {

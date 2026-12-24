@@ -7,7 +7,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Slider',
+  title: 'Components/Selection/Slider',
   component: Slider,
   tags: ['autodocs'],
   args: {

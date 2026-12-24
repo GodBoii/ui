@@ -6,7 +6,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Spinner',
+  title: 'Components/Feedback/Spinner',
   component: Spinner,
   tags: ['autodocs'],
   args: {

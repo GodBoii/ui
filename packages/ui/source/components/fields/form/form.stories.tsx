@@ -32,7 +32,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Form',
+  title: 'Components/Fields/Form',
   component: Form,
   tags: ['autodocs'],
   render: (args) => (

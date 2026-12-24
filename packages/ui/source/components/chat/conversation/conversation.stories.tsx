@@ -19,7 +19,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Conversation',
+  title: 'Components/Chat/Conversation',
   component: Conversation,
   tags: ['autodocs'],
   argTypes: {

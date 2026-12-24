@@ -15,7 +15,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Pagination',
+  title: 'Components/Navigation/Pagination',
   component: Pagination,
   tags: ['autodocs'],
   args: {

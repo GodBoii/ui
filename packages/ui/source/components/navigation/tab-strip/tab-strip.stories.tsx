@@ -14,7 +14,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Tab Strip',
+  title: 'Components/Navigation/Tab Strip',
   component: TabStrip,
   tags: ['autodocs'],
   args: {

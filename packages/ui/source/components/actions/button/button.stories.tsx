@@ -6,7 +6,7 @@ import { CircleEllipsis, Plus, Search } from '../../../icons/index.js'
 import { Button } from './button.js'
 
 const meta = {
-  title: 'Components/Button',
+  title: 'Components/Actions/Button',
   component: Button,
   tags: ['autodocs'],
   parameters: {

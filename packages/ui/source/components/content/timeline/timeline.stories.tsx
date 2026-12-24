@@ -5,7 +5,7 @@ import { CheckCircle, CircleX, Info, TriangleAlert } from '../../../icons/index.
 import { Timeline } from './timeline.js'
 
 const meta = {
-  title: 'Components/Timeline',
+  title: 'Components/Content/Timeline',
   component: Timeline,
   tags: ['autodocs'],
   parameters: {

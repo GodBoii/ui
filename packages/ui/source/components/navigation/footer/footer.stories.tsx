@@ -7,7 +7,7 @@ import { Link } from '../link/link.js'
 import { Footer } from './footer.js'
 
 const meta = {
-  title: 'Components/Footer',
+  title: 'Components/Navigation/Footer',
   component: Footer,
   tags: ['autodocs'],
   parameters: {

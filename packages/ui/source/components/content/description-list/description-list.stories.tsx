@@ -6,7 +6,7 @@ import { Badge } from '../badge/index.js'
 import { DescriptionList } from './index.js'
 
 const meta = {
-  title: 'Components/DescriptionList',
+  title: 'Components/Content/DescriptionList',
   component: DescriptionList,
   tags: ['autodocs'],
   parameters: {

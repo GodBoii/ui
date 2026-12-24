@@ -83,7 +83,7 @@ function ControlledExample() {
 }
 
 const meta = {
-  title: 'Components/Lightbox',
+  title: 'Components/Content/Lightbox',
   component: Lightbox,
   tags: ['autodocs'],
   parameters: {

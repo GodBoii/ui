@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Label } from './index.js'
 
 const meta = {
-  title: 'Components/Label',
+  title: 'Components/Fields/Label',
   component: Label,
   tags: ['autodocs'],
   parameters: {

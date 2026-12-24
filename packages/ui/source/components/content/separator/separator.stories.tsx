@@ -6,7 +6,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/Separator',
+  title: 'Components/Content/Separator',
   component: Separator,
   tags: ['autodocs'],
   args: {

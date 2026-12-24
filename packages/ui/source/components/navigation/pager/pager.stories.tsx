@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Pager } from './pager.js'
 
 const meta = {
-  title: 'Components/Pager',
+  title: 'Components/Navigation/Pager',
   component: Pager,
   tags: ['autodocs'],
   parameters: {

@@ -12,7 +12,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Context Meter',
+  title: 'Components/Agents/Context Meter',
   component: ContextMeter,
   tags: ['autodocs'],
   argTypes: {

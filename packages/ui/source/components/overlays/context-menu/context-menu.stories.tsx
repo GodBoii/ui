@@ -7,7 +7,7 @@ import { Shortcut } from '../../content/shortcut/shortcut.js'
 import { ContextMenu } from './context-menu.js'
 
 const meta = {
-  title: 'Components/ContextMenu',
+  title: 'Components/Overlays/ContextMenu',
   component: ContextMenu,
   tags: ['autodocs'],
   parameters: {

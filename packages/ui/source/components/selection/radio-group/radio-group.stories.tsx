@@ -7,7 +7,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/RadioGroup',
+  title: 'Components/Selection/RadioGroup',
   component: RadioGroup,
   tags: ['autodocs'],
   args: {

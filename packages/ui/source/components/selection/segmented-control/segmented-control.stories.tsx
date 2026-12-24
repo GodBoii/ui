@@ -28,7 +28,7 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
-  title: 'Components/SegmentedControl',
+  title: 'Components/Selection/SegmentedControl',
   component: SegmentedControl,
   tags: ['autodocs'],
   args: {

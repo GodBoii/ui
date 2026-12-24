@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { AboutDialog } from './about-dialog.js'
 
 const meta = {
-  title: 'Components/About Dialog',
+  title: 'Components/Overlays/About Dialog',
   component: AboutDialog,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },

@@ -15,7 +15,7 @@ const meta = {
       },
     },
   },
-  title: 'Components/Markdown',
+  title: 'Components/Content/Markdown',
   component: Markdown,
   tags: ['autodocs'],
   argTypes: {

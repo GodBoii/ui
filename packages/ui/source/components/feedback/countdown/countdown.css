@@ -1,0 +1,74 @@
+@layer m4x {
+  .m4x-countdown {
+    --_countdown-gap: var(--m4x-spacing-3);
+    --_countdown-value-size: var(--m4x-font-size-2xl);
+    --_countdown-label-size: var(--m4x-font-size-xs);
+
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--m4x-spacing-1);
+    color: var(--m4x-color-text);
+    font-family: var(--m4x-font-family);
+    line-height: var(--m4x-line-height-tight);
+  }
+
+  .m4x-countdown--small {
+    --_countdown-gap: var(--m4x-spacing-2);
+    --_countdown-value-size: var(--m4x-font-size-lg);
+  }
+
+  .m4x-countdown--medium {
+    --_countdown-gap: var(--m4x-spacing-3);
+    --_countdown-value-size: var(--m4x-font-size-2xl);
+  }
+
+  .m4x-countdown--large {
+    --_countdown-gap: var(--m4x-spacing-4);
+    --_countdown-value-size: var(--m4x-font-size-3xl);
+    --_countdown-label-size: var(--m4x-font-size-sm);
+  }
+
+  .m4x-countdown__label {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--m4x-font-size-sm);
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: var(--m4x-line-height-normal);
+  }
+
+  .m4x-countdown__units {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--_countdown-gap);
+    white-space: nowrap;
+  }
+
+  .m4x-countdown__unit {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--m4x-spacing-1);
+  }
+
+  .m4x-countdown__value {
+    font-family: var(--m4x-font-family-display);
+    font-size: var(--_countdown-value-size);
+    font-weight: var(--m4x-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--m4x-line-height-tight);
+  }
+
+  .m4x-countdown__unit-label {
+    color: var(--m4x-color-text-muted);
+    font-size: var(--_countdown-label-size);
+    font-weight: var(--m4x-font-weight-regular);
+    line-height: var(--m4x-line-height-tight);
+  }
+
+  .m4x-countdown__separator {
+    color: var(--m4x-color-text-subtle);
+    font-size: var(--_countdown-value-size);
+    font-weight: var(--m4x-font-weight-medium);
+    line-height: var(--m4x-line-height-tight);
+  }
+}

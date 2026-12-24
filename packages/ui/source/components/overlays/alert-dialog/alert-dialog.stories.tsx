@@ -52,7 +52,7 @@ function AsyncExample() {
 }
 
 const meta = {
-  title: 'Components/AlertDialog',
+  title: 'Components/Overlays/AlertDialog',
   component: AlertDialog,
   tags: ['autodocs'],
   parameters: {

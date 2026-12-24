@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Paragraph } from './paragraph.js'
 
 const meta = {
-  title: 'Text/Paragraph',
+  title: 'Components/Text/Paragraph',
   component: Paragraph,
   tags: ['autodocs'],
   parameters: { layout: 'centered' },

@@ -5,7 +5,7 @@ import { CodeBlock } from '../code-block/code-block.js'
 import { Disclosure } from './disclosure.js'
 
 const meta = {
-  title: 'Components/Disclosure',
+  title: 'Components/Content/Disclosure',
   component: Disclosure,
   tags: ['autodocs'],
   parameters: {

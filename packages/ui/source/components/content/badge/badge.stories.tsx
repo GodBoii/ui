@@ -15,7 +15,7 @@ const variants: BadgeVariant[] = [
 ]
 
 const meta = {
-  title: 'Components/Badge',
+  title: 'Components/Content/Badge',
   component: Badge,
   tags: ['autodocs'],
   parameters: {

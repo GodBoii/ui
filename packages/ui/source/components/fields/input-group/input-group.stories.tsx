@@ -37,7 +37,7 @@ function MessageExample() {
 }
 
 const meta = {
-  title: 'Components/InputGroup',
+  title: 'Components/Fields/InputGroup',
   component: InputGroup,
   tags: ['autodocs'],
   parameters: {

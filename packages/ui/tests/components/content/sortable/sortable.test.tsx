@@ -1,10 +1,11 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { type ReactElement, useState } from 'react'
+import { createRef, type ReactElement, useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
 import {
   Sortable,
+  type SortableController,
   type SortableProps,
 } from '../../../../source/components/content/sortable/index.js'
 
@@ -103,5 +104,49 @@ describe('Sortable', () => {
     render(<Example disabled />)
 
     expect(getHandle('One').disabled).toBe(true)
+  })
+
+  it('can turn off its own announcements and report grab changes', async () => {
+    const user = userEvent.setup()
+    const onGrabChange = vi.fn()
+    render(<Example announce={false} onGrabChange={onGrabChange} />)
+
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+
+    await user.tab()
+    await user.keyboard(' ')
+
+    expect(onGrabChange).toHaveBeenLastCalledWith('One')
+
+    await user.keyboard(' ')
+
+    expect(onGrabChange).toHaveBeenLastCalledWith(null)
+  })
+
+  it('can drop a picked up item through its controller ref', async () => {
+    const user = userEvent.setup()
+    const controller = createRef<SortableController>()
+
+    render(
+      <Sortable<string>
+        ref={controller}
+        aria-label="Tasks"
+        value={['One', 'Two']}
+        onValueChange={() => undefined}
+      >
+        <Sortable.Item label="One" value="One" />
+        <Sortable.Item label="Two" value="Two" />
+      </Sortable>,
+    )
+
+    await user.tab()
+    await user.keyboard(' ')
+    expect(getHandle('One')).toHaveAttribute('aria-pressed', 'true')
+
+    act(() => {
+      controller.current?.drop()
+    })
+
+    expect(getHandle('One')).toHaveAttribute('aria-pressed', 'false')
   })
 })
